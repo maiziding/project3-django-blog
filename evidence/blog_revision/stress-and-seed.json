@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "case": "long_title_and_author_wrap",
+      "viewport": "1440x900",
+      "title_characters": 156,
+      "username_characters": 127,
+      "passed": true
+    },
+    {
+      "case": "long_title_and_author_wrap",
+      "viewport": "390x844",
+      "title_characters": 156,
+      "username_characters": 127,
+      "passed": true
+    },
+    {
+      "case": "long_title_and_author_wrap",
+      "viewport": "320x780",
+      "title_characters": 156,
+      "username_characters": 127,
+      "passed": true
+    },
+    {
+      "case": "no_automatic_animation",
+      "passed": true
+    },
+    {
+      "case": "demo_command_repeat_preserves_existing_posts",
+      "counts": [
+        3,
+        5,
+        5
+      ],
+      "output": [
+        "新增 2 篇演示文章；已有内容保持不变。\n",
+        "新增 0 篇演示文章；已有内容保持不变。\n"
+      ],
+      "passed": true
+    }
+  ]
+}

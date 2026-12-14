@@ -1,2 +1,2 @@
 {% extends 'base.html' %}{% block title %}注册 · 随手记{% endblock %}{% block content %}
-<section class="auth-page"><p class="section-label">开始记录</p><h1>给文字一个住处。</h1><p class="muted">创建账户后，就可以发布第一篇文章。</p><form method="post">{% csrf_token %}{% include 'shared/form_fields.html' %}<button class="button" type="submit">创建账户</button></form><p class="auth-switch">已有账户？<a href="{% url 'accounts:login' %}">前往登录</a></p></section>{% endblock %}
+<section class="auth-page"><h1>注册账户</h1><p class="muted">注册后可以写文章，已有文章无需登录即可阅读。</p><form method="post" action="{{ request.path }}">{% csrf_token %}{% include 'shared/form_fields.html' %}<button class="button" type="submit">创建账户</button></form><p class="auth-switch">已有账户？<a href="{% url 'accounts:login' %}">登录</a></p></section>{% endblock %}

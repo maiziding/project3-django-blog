@@ -1,0 +1,46 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_admin_can_create_an_article (blogs.tests.BlogFlowTests.test_admin_can_create_an_article) ... ok
+test_anonymous_writes_redirect_to_login (blogs.tests.BlogFlowTests.test_anonymous_writes_redirect_to_login) ... ok
+test_article_html_is_escaped (blogs.tests.BlogFlowTests.test_article_html_is_escaped) ... ok
+test_author_can_edit_without_changing_owner_or_created_time (blogs.tests.BlogFlowTests.test_author_can_edit_without_changing_owner_or_created_time) ... ok
+test_blank_and_long_inputs_do_not_create_posts (blogs.tests.BlogFlowTests.test_blank_and_long_inputs_do_not_create_posts) ... ok
+test_empty_index (blogs.tests.BlogFlowTests.test_empty_index) ... ok
+test_index_and_detail_are_public (blogs.tests.BlogFlowTests.test_index_and_detail_are_public) ... ok
+test_invalid_edit_keeps_existing_content (blogs.tests.BlogFlowTests.test_invalid_edit_keeps_existing_content) ... ok
+test_missing_post_returns_404 (blogs.tests.BlogFlowTests.test_missing_post_returns_404) ... ok
+test_new_post_assigns_current_user (blogs.tests.BlogFlowTests.test_new_post_assigns_current_user) ... ok
+test_order_uses_creation_time_then_id (blogs.tests.BlogFlowTests.test_order_uses_creation_time_then_id) ... ok
+test_other_user_cannot_get_or_post_edit (blogs.tests.BlogFlowTests.test_other_user_cannot_get_or_post_edit) ... ok
+test_csrf_rejection_is_logged (blogs.tests_security.SecurityTests.test_csrf_rejection_is_logged) ... ok
+test_deleted_article_returns_404_before_form_binding (blogs.tests_security.SecurityTests.test_deleted_article_returns_404_before_form_binding) ... ok
+test_duplicate_username_does_not_register_or_login (blogs.tests_security.SecurityTests.test_duplicate_username_does_not_register_or_login) ... ok
+test_external_login_redirect_is_rejected (blogs.tests_security.SecurityTests.test_external_login_redirect_is_rejected) ... ok
+test_failed_login_has_audit_event_without_password (blogs.tests_security.SecurityTests.test_failed_login_has_audit_event_without_password) ... ok
+test_foreign_origin_rejected (blogs.tests_security.SecurityTests.test_foreign_origin_rejected) ... ok
+test_invalid_csrf_edit (blogs.tests_security.SecurityTests.test_invalid_csrf_edit) ... ok
+test_invalid_form_log_identifies_fields_without_content (blogs.tests_security.SecurityTests.test_invalid_form_log_identifies_fields_without_content) ... ok
+test_logged_out_session_cannot_write (blogs.tests_security.SecurityTests.test_logged_out_session_cannot_write) ... ok
+test_login_and_logout_are_audited (blogs.tests_security.SecurityTests.test_login_and_logout_are_audited) ... ok
+test_login_does_not_grant_ownership (blogs.tests_security.SecurityTests.test_login_does_not_grant_ownership) ... ok
+test_login_returns_to_internal_edit_page (blogs.tests_security.SecurityTests.test_login_returns_to_internal_edit_page) ... ok
+test_login_rotates_session_id (blogs.tests_security.SecurityTests.test_login_rotates_session_id) ... ok
+test_logout_requires_post_and_csrf (blogs.tests_security.SecurityTests.test_logout_requires_post_and_csrf) ... ok
+test_mismatched_passwords_do_not_create_user (blogs.tests_security.SecurityTests.test_mismatched_passwords_do_not_create_user) ... ok
+test_missing_csrf_edit (blogs.tests_security.SecurityTests.test_missing_csrf_edit) ... ok
+test_missing_csrf_new (blogs.tests_security.SecurityTests.test_missing_csrf_new) ... ok
+test_old_csrf_rejected_after_login (blogs.tests_security.SecurityTests.test_old_csrf_rejected_after_login) ... ok
+test_other_user_rejected_before_form_binding (blogs.tests_security.SecurityTests.test_other_user_rejected_before_form_binding) ... ok
+test_permission_log_identifies_method_and_route (blogs.tests_security.SecurityTests.test_permission_log_identifies_method_and_route) ... ok
+test_unexpected_error_keeps_stack_and_redacts_submitted_values (blogs.tests_security.SecurityTests.test_unexpected_error_keeps_stack_and_redacts_submitted_values) ... ok
+test_valid_csrf_allows_owner_write (blogs.tests_security.SecurityTests.test_valid_csrf_allows_owner_write) ... ok
+test_login_and_post_logout (accounts.tests.AccountFlowTests.test_login_and_post_logout) ... ok
+test_signup_logs_in_new_user (accounts.tests.AccountFlowTests.test_signup_logs_in_new_user) ... ok
+test_wrong_password_does_not_login (accounts.tests.AccountFlowTests.test_wrong_password_does_not_login) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 8.135s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

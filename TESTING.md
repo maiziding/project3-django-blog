@@ -1,6 +1,6 @@
 # 测试与过程记录
 
-2026-12-14 使用 Windows、Python 3.14.6、Django 5.2.20 验证。当前 37 个测试方法全部通过；另有 6 个请求探针和 10 项编辑器浏览器检查通过。一个方法中可能包含多个输入组合，数量按测试方法统计。
+2026-12-14 使用 Windows、Python 3.14.6、Django 5.2.20 验证。当前 37 个测试方法全部通过；本次博客修订另有 28 项浏览器流程、5 项长内容与演示命令检查通过。早期请求探针和编辑器检查保留在历史记录中。一个方法中可能包含多个输入组合，数量按测试方法统计。
 
 ## 结果与证据入口
 
@@ -82,3 +82,12 @@ Remove-Item Env:BLOG_TEST_EVIDENCE
 ## GitHub 全新环境复现
 
 已完成新克隆、新环境和锁定依赖安装，37 项测试与 6 个请求探针通过。实际运行提交、命令输出和页面检查见 [复现证据](evidence/remote_reproduction_20261214/README.md)。
+
+## 博客页面修订
+
+- [最终37项复测](evidence/stage4_security/blog_revision_final/summary.json)
+- [28项浏览器流程](evidence/blog_revision/summary.json)
+- [长标题、长用户名与演示命令](evidence/blog_revision/stress-and-seed.json)
+- [三篇示例内容修改与本人文章校验](evidence/blog_revision/content_changes.json)
+
+第一轮结果为36/37：登录失败的页面已经显示正确错误，但旧测试仍在查找旧版提示语。修改为核对 `invalid_login`、具体错误文本、alert 区域和未登录状态后，37项通过。原始失败输出保留在 `evidence/stage4_security/blog_revision/`，没有删去失败用例。

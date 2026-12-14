@@ -20,5 +20,8 @@ class AccountFlowTests(TestCase):
     def test_wrong_password_does_not_login(self):
         get_user_model().objects.create_user(username='reader', password='Local-test-9!Frost')
         response = self.client.post(reverse('accounts:login'), {'username': 'reader', 'password': 'wrong'})
-        self.assertContains(response, '请检查下面标出的内容')
+        form = response.context['form']
+        self.assertEqual(form.errors.as_data()['__all__'][0].code, 'invalid_login')
+        self.assertContains(response, str(form.non_field_errors()[0]))
+        self.assertContains(response, 'role="alert"')
         self.assertNotIn('_auth_user_id', self.client.session)

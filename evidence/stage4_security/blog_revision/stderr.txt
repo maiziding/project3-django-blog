@@ -1,0 +1,56 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_admin_can_create_an_article (blogs.tests.BlogFlowTests.test_admin_can_create_an_article) ... ok
+test_anonymous_writes_redirect_to_login (blogs.tests.BlogFlowTests.test_anonymous_writes_redirect_to_login) ... ok
+test_article_html_is_escaped (blogs.tests.BlogFlowTests.test_article_html_is_escaped) ... ok
+test_author_can_edit_without_changing_owner_or_created_time (blogs.tests.BlogFlowTests.test_author_can_edit_without_changing_owner_or_created_time) ... ok
+test_blank_and_long_inputs_do_not_create_posts (blogs.tests.BlogFlowTests.test_blank_and_long_inputs_do_not_create_posts) ... ok
+test_empty_index (blogs.tests.BlogFlowTests.test_empty_index) ... ok
+test_index_and_detail_are_public (blogs.tests.BlogFlowTests.test_index_and_detail_are_public) ... ok
+test_invalid_edit_keeps_existing_content (blogs.tests.BlogFlowTests.test_invalid_edit_keeps_existing_content) ... ok
+test_missing_post_returns_404 (blogs.tests.BlogFlowTests.test_missing_post_returns_404) ... ok
+test_new_post_assigns_current_user (blogs.tests.BlogFlowTests.test_new_post_assigns_current_user) ... ok
+test_order_uses_creation_time_then_id (blogs.tests.BlogFlowTests.test_order_uses_creation_time_then_id) ... ok
+test_other_user_cannot_get_or_post_edit (blogs.tests.BlogFlowTests.test_other_user_cannot_get_or_post_edit) ... ok
+test_csrf_rejection_is_logged (blogs.tests_security.SecurityTests.test_csrf_rejection_is_logged) ... ok
+test_deleted_article_returns_404_before_form_binding (blogs.tests_security.SecurityTests.test_deleted_article_returns_404_before_form_binding) ... ok
+test_duplicate_username_does_not_register_or_login (blogs.tests_security.SecurityTests.test_duplicate_username_does_not_register_or_login) ... ok
+test_external_login_redirect_is_rejected (blogs.tests_security.SecurityTests.test_external_login_redirect_is_rejected) ... ok
+test_failed_login_has_audit_event_without_password (blogs.tests_security.SecurityTests.test_failed_login_has_audit_event_without_password) ... ok
+test_foreign_origin_rejected (blogs.tests_security.SecurityTests.test_foreign_origin_rejected) ... ok
+test_invalid_csrf_edit (blogs.tests_security.SecurityTests.test_invalid_csrf_edit) ... ok
+test_invalid_form_log_identifies_fields_without_content (blogs.tests_security.SecurityTests.test_invalid_form_log_identifies_fields_without_content) ... ok
+test_logged_out_session_cannot_write (blogs.tests_security.SecurityTests.test_logged_out_session_cannot_write) ... ok
+test_login_and_logout_are_audited (blogs.tests_security.SecurityTests.test_login_and_logout_are_audited) ... ok
+test_login_does_not_grant_ownership (blogs.tests_security.SecurityTests.test_login_does_not_grant_ownership) ... ok
+test_login_returns_to_internal_edit_page (blogs.tests_security.SecurityTests.test_login_returns_to_internal_edit_page) ... ok
+test_login_rotates_session_id (blogs.tests_security.SecurityTests.test_login_rotates_session_id) ... ok
+test_logout_requires_post_and_csrf (blogs.tests_security.SecurityTests.test_logout_requires_post_and_csrf) ... ok
+test_mismatched_passwords_do_not_create_user (blogs.tests_security.SecurityTests.test_mismatched_passwords_do_not_create_user) ... ok
+test_missing_csrf_edit (blogs.tests_security.SecurityTests.test_missing_csrf_edit) ... ok
+test_missing_csrf_new (blogs.tests_security.SecurityTests.test_missing_csrf_new) ... ok
+test_old_csrf_rejected_after_login (blogs.tests_security.SecurityTests.test_old_csrf_rejected_after_login) ... ok
+test_other_user_rejected_before_form_binding (blogs.tests_security.SecurityTests.test_other_user_rejected_before_form_binding) ... ok
+test_permission_log_identifies_method_and_route (blogs.tests_security.SecurityTests.test_permission_log_identifies_method_and_route) ... ok
+test_unexpected_error_keeps_stack_and_redacts_submitted_values (blogs.tests_security.SecurityTests.test_unexpected_error_keeps_stack_and_redacts_submitted_values) ... ok
+test_valid_csrf_allows_owner_write (blogs.tests_security.SecurityTests.test_valid_csrf_allows_owner_write) ... ok
+test_login_and_post_logout (accounts.tests.AccountFlowTests.test_login_and_post_logout) ... ok
+test_signup_logs_in_new_user (accounts.tests.AccountFlowTests.test_signup_logs_in_new_user) ... ok
+test_wrong_password_does_not_login (accounts.tests.AccountFlowTests.test_wrong_password_does_not_login) ... FAIL
+
+======================================================================
+FAIL: test_wrong_password_does_not_login (accounts.tests.AccountFlowTests.test_wrong_password_does_not_login)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ChatGPT输出\代码\Project3_Django博客_20261214\project\accounts\tests.py", line 23, in test_wrong_password_does_not_login
+    self.assertContains(response, '请检查下面标出的内容')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Couldn't find '请检查下面标出的内容' in the following response
+b'<!doctype html>\n<html lang="zh-CN">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#29443d">\n<title>\xe7\x99\xbb\xe5\xbd\x95 \xc2\xb7 \xe9\x9a\x8f\xe6\x89\x8b\xe8\xae\xb0</title>\n<link rel="stylesheet" href="/static/css/site.css?v=blog-3"><script src="/static/js/forms.js?v=blog-3" defer></script></head>\n<body><a class="skip-link" href="#main">\xe8\xb7\xb3\xe5\x88\xb0\xe6\xad\xa3\xe6\x96\x87</a>\n<header class="site-header"><div class="header-inner">\n<a class="brand" href="/"><strong>\xe9\x9a\x8f\xe6\x89\x8b\xe8\xae\xb0</strong><span>maiziding \xe7\x9a\x84\xe5\x8d\x9a\xe5\xae\xa2</span></a>\n<nav aria-label="\xe4\xb8\xbb\xe5\xaf\xbc\xe8\x88\xaa"><a href="/">\xe5\x85\xa8\xe9\x83\xa8\xe6\x96\x87\xe7\xab\xa0</a><a href="/posts/new/">\xe5\x86\x99\xe6\x96\x87\xe7\xab\xa0</a></nav>\n<div class="account-nav"><a href="/accounts/login/">\xe7\x99\xbb\xe5\xbd\x95</a><a href="/accounts/signup/">\xe6\xb3\xa8\xe5\x86\x8c\xe8\xb4\xa6\xe6\x88\xb7</a></div>\n</div></header>\n<main id="main" tabindex="-1">\n<section class="auth-page"><h1>\xe7\x99\xbb\xe5\xbd\x95</h1><p class="muted">\xe7\x99\xbb\xe5\xbd\x95\xe5\x90\x8e\xe5\x8f\xaf\xe4\xbb\xa5\xe5\x8f\x91\xe5\xb8\x83\xe5\x92\x8c\xe7\xbc\x96\xe8\xbe\x91\xe8\x87\xaa\xe5\xb7\xb1\xe7\x9a\x84\xe6\x96\x87\xe7\xab\xa0\xe3\x80\x82</p><form method="post" action="/accounts/login/"><input type="hidden" name="csrfmiddlewaretoken" value="zTLcFj7idqwL5SePJ9JK0OsDO8Jx1EsuNBHhF4LoSL0qhEAzAHlIcpXR95uCEScw"><div class="error-summary" role="alert" tabindex="-1" data-form-errors><p>\xe8\xaf\xb7\xe4\xbf\xae\xe6\x94\xb9\xe4\xbb\xa5\xe4\xb8\x8b\xe5\x86\x85\xe5\xae\xb9\xe5\x90\x8e\xe5\x86\x8d\xe6\x8f\x90\xe4\xba\xa4\xef\xbc\x9a</p><ul><li>\xe8\xaf\xb7\xe8\xbe\x93\xe5\x85\xa5\xe4\xb8\x80\xe4\xb8\xaa\xe6\xad\xa3\xe7\xa1\xae\xe7\x9a\x84\xe7\x94\xa8\xe6\x88\xb7\xe5\x90\x8d\xe5\x92\x8c\xe5\xaf\x86\xe7\xa0\x81\xe3\x80\x82\xe6\xb3\xa8\xe6\x84\x8f\xef\xbc\x8c\xe4\xb8\xa4\xe8\x80\x85\xe9\x83\xbd\xe5\x8c\xba\xe5\x88\x86\xe5\xa4\xa7\xe5\xb0\x8f\xe5\x86\x99\xe3\x80\x82</li></ul></div>\n<div class="field"><label for="id_username">\xe7\x94\xa8\xe6\x88\xb7\xe5\x90\x8d:</label><input type="text" name="username" value="reader" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username"></div><div class="field"><label for="id_password">\xe5\xaf\x86\xe7\xa0\x81:</label><input type="password" name="password" autocomplete="current-password" required id="id_password"></div>\n<input type="hidden" name="next" value=""><button class="button" type="submit">\xe7\x99\xbb\xe5\xbd\x95</button></form><p class="auth-switch">\xe8\xbf\x98\xe6\xb2\xa1\xe6\x9c\x89\xe8\xb4\xa6\xe6\x88\xb7\xef\xbc\x9f<a href="/accounts/signup/">\xe6\xb3\xa8\xe5\x86\x8c\xe8\xb4\xa6\xe6\x88\xb7</a></p></section></main>\n<footer class="page-footer"><a href="/">\xe9\x9a\x8f\xe6\x89\x8b\xe8\xae\xb0</a><a href="/posts/new/">\xe5\x86\x99\xe6\x96\x87\xe7\xab\xa0</a></footer>\n</body></html>\n'
+
+----------------------------------------------------------------------
+Ran 37 tests in 7.104s
+
+FAILED (failures=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

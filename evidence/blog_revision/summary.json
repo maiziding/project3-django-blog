@@ -1,0 +1,11 @@
+{
+  "checks": 28,
+  "passed": 28,
+  "page_errors": [],
+  "main_articles_unchanged_during_checks": true,
+  "main_post_count": 4,
+  "main_article_digest": "8d142f83b2b2c2359d46bef3192693b9842cb0840979e45773ebf47c955ad53c",
+  "isolated_database": true,
+  "isolated_posts": 3,
+  "capture": "Original headless Microsoft Edge screenshots; device_scale_factor=1; mobile viewport emulation."
+}
