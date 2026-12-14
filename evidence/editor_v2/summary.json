@@ -1,0 +1,19 @@
+{
+  "checks": 10,
+  "passed": 10,
+  "page_errors": [],
+  "all_article_hashes_unchanged": true,
+  "post_ids_checked": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "capture": "headless Edge; sample text entered without submitting",
+  "source_sha256": {
+    "templates/base.html": "7ab4273a5557603a73d581bfe3b4806804fc113cd3091d099f9a871f47ccea83",
+    "templates/blogs/form.html": "305f0a7c2922d7a7a1cf354c9400faa8def1854f4d086bbf7b9171f3c2471544",
+    "static/css/site.css": "63061248a2e1ca1322b96bf50ded15c4512441938af1b73cb38a679e14c482b4",
+    "static/js/editor.js": "46adf91057321290fb6fd70d2cd1fa50652baeae8a0ab2bcca7db65191a212c1"
+  }
+}

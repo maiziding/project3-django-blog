@@ -69,3 +69,65 @@ textarea { resize:vertical; min-height:260px; line-height:1.9; }
 .messages p { margin:0; }
 @media(max-width:1000px) { .site-shell { grid-template-columns:206px minmax(0,1fr); } .sidebar { padding:38px 24px; } .page-heading { align-items:flex-start; flex-direction:column; } .post-card { grid-template-columns:minmax(0,1fr) auto; } .post-card time { grid-column:1/-1; } }
 @media(max-width:640px) { .site-shell { display:block; } .sidebar { padding:20px; border-right:0; border-bottom:1px solid var(--line); gap:16px; } .brand { font-size:21px; } .site-note,.sidebar-footer { display:none; } nav { display:flex; gap:12px; } nav a { padding:4px 12px; } .account-nav { margin-top:0; gap:8px 20px; } .signed-in { width:auto; } main { padding:30px 20px 20px; } .post-card { padding:20px; gap:12px; } h2 { font-size:19px; } .empty-state { padding:34px 0; } .auth-page { margin-top:0; } }
+
+/* 写作界面：压缩工具区，将空间留给正文。 */
+[hidden] { display:none !important; }
+.site-shell { grid-template-columns:220px minmax(0,1fr); }
+.sidebar { position:sticky; top:0; align-self:start; height:100dvh; padding:36px 26px; overflow-y:auto; }
+.sidebar-footer { padding-top:36px; }
+main { padding-top:32px; }
+.writing-space { max-width:920px; margin:0 auto; }
+.editor-toolbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); background:var(--paper); }
+.editor-location { display:flex; align-items:center; gap:24px; min-width:0; }
+.editor-location a { font-size:14px; white-space:nowrap; }
+.editor-location h1 { margin:0; font-size:22px; line-height:1.5; letter-spacing:0; }
+.editor-commands { display:flex; align-items:center; justify-content:flex-end; gap:16px; }
+.save-status { font-size:13px; color:var(--muted); white-space:nowrap; }
+.save-status.is-dirty { color:#8a510c; }
+.editor-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 20px; color:var(--muted); font-size:12px; margin:16px 0 20px; }
+.editor-meta strong { font-weight:500; color:var(--ink); }
+.editor-switch { display:flex; gap:4px; margin-bottom:12px; }
+.editor-switch button { padding:7px 18px; min-height:40px; border:1px solid transparent; border-radius:5px; background:transparent; color:var(--muted); cursor:pointer; }
+.editor-switch button[aria-pressed="true"] { color:var(--blue); background:white; border-color:var(--line); font-weight:600; }
+.writing-paper { background:white; border:1px solid var(--line); border-radius:8px; padding:28px 34px 20px; }
+.editor-form.writing-paper { max-width:none; }
+.writing-paper .field { margin-bottom:22px; scroll-margin-top:110px; }
+.writing-paper .field label { font-size:13px; font-weight:500; color:var(--muted); }
+.writing-paper #id_title { border:0; border-bottom:1px solid var(--line); border-radius:0; padding:6px 0 16px; font-size:25px; font-weight:600; line-height:1.5; }
+.writing-paper #id_text { border:0; padding:6px 0; border-radius:0; min-height:320px; font-size:16px; line-height:1.95; }
+.has-editor-js #id_text { overflow:hidden; resize:none; }
+.writing-paper .field-invalid #id_title,.writing-paper .field-invalid #id_text { border-bottom:2px solid var(--error); }
+.writing-paper .help-text { font-size:12px; margin-top:6px; }
+.editor-bottom { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:16px; font-size:12px; color:var(--muted); }
+.editor-footnote { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; margin:16px 0; }
+.preview-note { margin:0 0 20px; color:var(--muted); font-size:12px; }
+.reading-preview h2 { font-size:26px; margin:0 0 24px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+.preview-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.95; }
+@media(max-width:1100px) { .editor-toolbar { gap:12px; } .editor-commands { gap:10px; } .editor-location { gap:14px; } .writing-paper { padding:24px; } }
+@media(max-width:1024px) {
+  .site-shell { display:block; }
+  .sidebar { position:static; flex-direction:row; flex-wrap:wrap; align-items:center; height:auto; padding:18px 24px; gap:16px 28px; border-right:0; border-bottom:1px solid var(--line); overflow:visible; }
+  .brand { font-size:21px; }
+  .brand-mark { width:34px; height:36px; font-size:24px; }
+  .site-note,.sidebar-footer { display:none; }
+  nav { width:auto; display:flex; gap:6px; }
+  nav a { border:0; padding:7px 10px; font-size:14px; }
+  .account-nav { margin:0 0 0 auto; align-items:center; gap:12px; font-size:12px; }
+  .signed-in { width:auto; }
+  main { padding:20px 28px; }
+}
+@media(max-width:640px) {
+  .sidebar { padding:16px 18px; gap:12px 18px; }
+  .account-nav { width:100%; margin-left:0; }
+  main { padding:12px 16px 20px; }
+  .editor-toolbar { flex-wrap:wrap; padding:12px 0; gap:8px; }
+  .editor-location { width:100%; justify-content:space-between; }
+  .editor-location h1 { font-size:19px; }
+  .editor-commands { width:100%; justify-content:space-between; }
+  .editor-commands .button { min-height:42px; padding:8px 18px; font-size:14px; }
+  .editor-meta { margin:12px 0 16px; font-size:11px; }
+  .writing-paper { padding:20px 18px 16px; }
+  .writing-paper #id_title { font-size:21px; }
+  .writing-paper #id_text { font-size:16px; }
+  .keyboard-hint { display:none; }
+}

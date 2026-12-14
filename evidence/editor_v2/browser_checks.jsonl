@@ -1,0 +1,10 @@
+{"timestamp_utc": "2026-12-14T11:42:35.544063+00:00", "case": "initial_editor_ready", "passed": true}
+{"timestamp_utc": "2026-12-14T11:42:35.666986+00:00", "case": "long_text_auto_height_and_count", "passed": true, "characters": 1853}
+{"timestamp_utc": "2026-12-14T11:42:35.883719+00:00", "case": "save_remains_visible_when_scrolling", "passed": true}
+{"timestamp_utc": "2026-12-14T11:42:35.976857+00:00", "case": "preview_roundtrip_keeps_input", "passed": true}
+{"timestamp_utc": "2026-12-14T11:42:36.104993+00:00", "case": "preview_treats_html_as_text", "passed": true}
+{"timestamp_utc": "2026-12-14T11:42:36.271595+00:00", "case": "save_from_preview_reveals_invalid_field", "passed": true}
+{"timestamp_utc": "2026-12-14T11:42:36.791089+00:00", "case": "responsive_editor", "passed": true, "width": 900}
+{"timestamp_utc": "2026-12-14T11:42:36.979558+00:00", "case": "responsive_editor", "passed": true, "width": 390}
+{"timestamp_utc": "2026-12-14T11:42:37.109694+00:00", "case": "responsive_editor", "passed": true, "width": 320}
+{"timestamp_utc": "2026-12-14T11:42:37.429757+00:00", "case": "unsaved_changes_guard_cancelled_navigation", "passed": true}

@@ -1,6 +1,6 @@
 {% load static %}<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}随手记{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}"></head>
+<title>{% block title %}随手记{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}?v=editor-2">{% block scripts %}{% endblock %}</head>
 <body><a class="skip-link" href="#main">跳到正文</a><div class="site-shell">
 <aside class="sidebar"><a class="brand" href="{% url 'blogs:index' %}"><span class="brand-mark" aria-hidden="true">记</span><span>随手记</span></a>
 <p class="site-note">把想法写下来，<br>也把日子留下来。</p>

@@ -1,4 +1,19 @@
-{% extends 'base.html' %}{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}{% block content %}
-<div class="page-topline"><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">返回</a><span class="muted">{{ user.username }}</span></div>
-<header class="form-heading"><h1>{% if post %}编辑文章{% else %}写一篇文章{% endif %}</h1><p class="muted">{% if post %}改好以后，记得保存。{% else %}把此刻值得记录的事写下来。{% endif %}</p></header>
-<form class="editor-form" method="post">{% csrf_token %}{% include 'shared/form_fields.html' %}<div class="form-actions"><button class="button" type="submit">{% if post %}保存修改{% else %}发布文章{% endif %}</button><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">取消</a></div></form>{% endblock %}
+{% extends 'base.html' %}{% load static %}
+{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}
+{% block scripts %}<script src="{% static 'js/editor.js' %}?v=editor-2" defer></script>{% endblock %}
+{% block content %}
+<section class="writing-space" data-editor data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
+  <header class="editor-toolbar">
+    <div class="editor-location"><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">返回{% if post %}文章{% else %}首页{% endif %}</a><h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1></div>
+    <div class="editor-commands"><span class="save-status" role="status" aria-live="polite">{% if form.errors %}请检查填写内容{% elif post %}内容未修改{% else %}尚未发布{% endif %}</span><button class="button" type="submit" form="article-editor">{% if post %}保存修改{% else %}发布文章{% endif %}</button></div>
+  </header>
+  <div class="editor-meta"><span>作者 <strong>{{ user.username }}</strong></span><span>正文按原样保存，保留段落与换行</span></div>
+  <div class="editor-switch" hidden aria-label="切换编辑和预览"><button type="button" data-mode="write" aria-pressed="true">编辑</button><button type="button" data-mode="preview" aria-pressed="false">预览</button></div>
+  <form id="article-editor" class="editor-form writing-paper" method="post">{% csrf_token %}
+    {% include 'shared/form_fields.html' %}
+    <div class="editor-bottom"><span data-word-count>正文最多 20,000 个字符</span><span class="keyboard-hint">Ctrl + Enter 保存</span></div>
+  </form>
+  <section class="writing-paper reading-preview" data-preview hidden aria-label="文章预览"><p class="preview-note">阅读预览</p><h2 data-preview-title></h2><div class="preview-text" data-preview-text></div></section>
+  <p class="editor-footnote">保存成功后会回到文章页。<a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">取消编辑</a></p>
+</section>
+{% endblock %}
