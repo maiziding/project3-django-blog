@@ -1,0 +1,3 @@
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3.1
+[notice] To update, run: D:\ChatGPT输出\代码\Project3_远端全新复现_20261214\environment\Scripts\python.exe -m pip install --upgrade pip

@@ -102,3 +102,7 @@ python -m venv .venv
 默认配置用于本机开发。正式部署时需设置 `DJANGO_DEBUG=0`、独立的 `DJANGO_SECRET_KEY` 和 `DJANGO_ALLOWED_HOSTS`，并配置 HTTPS、静态文件和应用服务。
 
 实现依据：[Django 表单](https://docs.djangoproject.com/en/5.2/topics/forms/modelforms/)、[认证](https://docs.djangoproject.com/en/5.2/topics/auth/default/)、[CSRF](https://docs.djangoproject.com/en/5.2/ref/csrf/)、[测试客户端](https://docs.djangoproject.com/en/5.2/topics/testing/tools/)。
+
+## 远端全新环境复现
+
+2026-12-14 从 GitHub 重新克隆，在新环境安装依赖后完成数据库初始化、37 项测试、6 个请求探针和 7 个页面／资源检查。演示数据重复初始化新增 0 篇。完整命令与输出见 [远端复现记录](evidence/remote_reproduction_20261214/README.md)。

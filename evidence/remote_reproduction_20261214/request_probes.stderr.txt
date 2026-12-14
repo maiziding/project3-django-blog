@@ -1,0 +1,1 @@
+Forbidden (CSRF token missing.): /posts/1/edit/

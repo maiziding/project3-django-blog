@@ -1,0 +1,315 @@
+{
+  "verified_utc": "2026-12-14T12:02:34.103613+00:00",
+  "repository": "https://github.com/maiziding/project3-django-blog",
+  "tested_commit": "037e2c86451960bc1474e1609c25aed968f7a85d",
+  "fresh_remote_clone": true,
+  "new_isolated_environment": true,
+  "dependency_install_completed": true,
+  "tests_passed": 37,
+  "request_probes_passed": 6,
+  "superuser_created": true,
+  "seed_first_created": 2,
+  "seed_second_created": 0,
+  "http_checks": [
+    {
+      "path": "/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    },
+    {
+      "path": "/posts/1/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    },
+    {
+      "path": "/accounts/signup/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    },
+    {
+      "path": "/accounts/login/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    },
+    {
+      "path": "/admin/login/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    },
+    {
+      "path": "/static/css/site.css",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    },
+    {
+      "path": "/static/js/editor.js",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_found": true
+    }
+  ],
+  "git_clean_after": true,
+  "application_sha256": {
+    "Blog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Blog/logging.py": "5363d3a19ff685ac9ded7cb556ca98265a4389a018934b4683323ed7dee0291d",
+    "Blog/settings.py": "294995a6eedd9efd7bd8c52698db3928d9f13a452c5f6d679924cf8f7297042c",
+    "Blog/testing.py": "6c61e7821a18adbf13c3b250015b743bd3a8be52d105ceaed21f127812548ab9",
+    "Blog/urls.py": "6b0f3c9c3ec47b82cbfea011beaf74cf592100d68ae97b25208c4ca0eb2265cf",
+    "Blog/wsgi.py": "8bee69d318f3377de722923c719e87c526d8666afd7c65e19701998284420a34",
+    "accounts/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "accounts/apps.py": "4d215242dce2e96b4ff4149833e4982ad3ece73b122732be41ab3554d6aedc9f",
+    "accounts/signals.py": "977e7b35bc1668cebe7a77f902c4fd4633fb538bcb6838528490476341c3975d",
+    "accounts/tests.py": "2db8def78b2fd629c195cb3d104f2649fbfcf62c66d44a56b655f65eadd3d5a4",
+    "accounts/urls.py": "2d7aaab7e8a281d309aebb58572675bf77cf77099a3f1e4b67a2836cf422b665",
+    "accounts/views.py": "d187b2d3193714721c128d08554d470e00970e7e34fc80288cdc41b7cf4240db",
+    "blogs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blogs/admin.py": "6ea7e1e7fe372867afc4178d01115856ae343d448ca5e0dba4424be92b44a261",
+    "blogs/apps.py": "69a8b9ba679d33cd6fe774a32cdcee76ae5d2aace057d39d55b6c841e6142038",
+    "blogs/forms.py": "f0b0b6d920eb82b812d119f0ba6f14d5245543847cc73436333cb34ff421ea49",
+    "blogs/management/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "blogs/management/commands/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "blogs/management/commands/seed_demo.py": "d9d4e5b50d9bc57a4f4b1d54c9b728434e77ac226437be2286bea4cbf14d5f36",
+    "blogs/migrations/0001_initial.py": "5b2e1c7c8bc90710b879395b2125e5bf3d08a1f715d6a8c8a0add101b778ee2c",
+    "blogs/migrations/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "blogs/models.py": "1c634b0d4a33263ad8103a15c7128a5043ea94afd4dd26322ddca20c205b1419",
+    "blogs/tests.py": "600a86cd52020b8cd93cad5d149caa4bff8cc1dad59eaa1c9174dad45d971d29",
+    "blogs/tests_security.py": "e6725975bfd3bdadc0b2341f90762aa1da05639a1bc7fc270383128a8fd310f5",
+    "blogs/urls.py": "7ac96ff9ffedf560eacd24e2244aa4f20d775cb539b56db7ea25dcdcdb0b5d9d",
+    "blogs/views.py": "279e4de000841563598eeabbbe1e482e4b18dad9f2612bc66a6e8cf68fed30aa",
+    "manage.py": "05144eb05406867ecb6bd8a67036355c79b258de41ed06854cfd54669a2641a4",
+    "requirements-lock.txt": "74f435011f52b330ea93a5b29cb3d2fc642567a99077291ec5edbf9bfa4c7d4c",
+    "requirements.txt": "c1505a574e50213232af7877ec41294a0d4d47ef645100c47c6cb05fc0b9c7e2",
+    "static/css/site.css": "fb3bda60b998059d42217bdb11a5a280c07e1bf8341a69dc7aaf863708771ec0",
+    "static/js/editor.js": "882532c0d44a96b9ca00d7d5506ab62002846f761ddbe1c384ec85c971723300",
+    "templates/accounts/login.html": "c10c9d3907b248c90df9b15677be29b80e8877e5a294ae864f0ea93e9f1c7f21",
+    "templates/accounts/signup.html": "9ffcdee09504c2ec55b23517f29d123f905de5edf9fca7d84e6aacfce50c0d11",
+    "templates/base.html": "0618f3fedd71b134413c638a1bae96412b0c6f485ac8d0a9c661b382a9a43dff",
+    "templates/blogs/detail.html": "f8437d5faa4ec68d8c7db5266c189c5d376a412283f129fbefe392c0bf270de8",
+    "templates/blogs/form.html": "7cb4eecdeb7b1a0463949e67b4a3e7f8b52b6220cc579d7670a79d9438befadd",
+    "templates/blogs/index.html": "2503681af611b17cdcf28460151f2daff845f0dc5c412897ac233f038642b163",
+    "templates/errors/403.html": "4d29f7a0dfa5131d41e23aef50a28fa4de8c307dd267fafcd4a7efc196c14c14",
+    "templates/errors/404.html": "eafc5a1ccaeee1f0989b3cc3cf2a03626a5617f18abd0c59185df87caf0d6c33",
+    "templates/errors/500.html": "42733a99181c2b66ecb8631bdf13617afa2dc233f894bb1b01609c49abdbd7b8",
+    "templates/errors/csrf.html": "cba0ab4f231308a6a906f93d74b6fb7aebe2aa8db45c2cffcfe64d9f373162db",
+    "templates/shared/form_fields.html": "bb0721d7a7b912c9d4a2741c1b086b4ddc98c5ad744ceaf2a5233fcef73b08cc",
+    "tools/security_probe.py": "5cc8b6faa0ffcb252565de0b6e2d7b0d19725dab6036352306a37f0a3191100e"
+  },
+  "commands": [
+    {
+      "label": "clone",
+      "command": [
+        "D:/Git/cmd/git.exe",
+        "-c",
+        "http.proxy=http://127.0.0.1:7897",
+        "-c",
+        "http.sslBackend=openssl",
+        "-c",
+        "http.version=HTTP/1.1",
+        "clone",
+        "https://github.com/maiziding/project3-django-blog.git",
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\project"
+      ],
+      "started_utc": "2026-12-14T12:01:06.742801+00:00",
+      "finished_utc": "2026-12-14T12:01:21.977474+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "commit",
+      "command": [
+        "D:/Git/cmd/git.exe",
+        "rev-parse",
+        "HEAD"
+      ],
+      "started_utc": "2026-12-14T12:01:21.978468+00:00",
+      "finished_utc": "2026-12-14T12:01:22.079193+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "clean_before",
+      "command": [
+        "D:/Git/cmd/git.exe",
+        "status",
+        "--porcelain"
+      ],
+      "started_utc": "2026-12-14T12:01:22.080356+00:00",
+      "finished_utc": "2026-12-14T12:01:22.919346+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "create_environment",
+      "command": [
+        "C:\\Users\\liaoj\\Documents\\Codex\\2026-12-07\\pdf-86-95\\work\\project3_env\\Scripts\\python.exe",
+        "-m",
+        "venv",
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment"
+      ],
+      "started_utc": "2026-12-14T12:01:23.077404+00:00",
+      "finished_utc": "2026-12-14T12:01:37.119651+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "install",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\project\\requirements-lock.txt"
+      ],
+      "started_utc": "2026-12-14T12:01:37.121206+00:00",
+      "finished_utc": "2026-12-14T12:02:06.208348+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "versions",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "started_utc": "2026-12-14T12:02:06.209423+00:00",
+      "finished_utc": "2026-12-14T12:02:07.355453+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "migrate",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "migrate",
+        "--noinput"
+      ],
+      "started_utc": "2026-12-14T12:02:07.356554+00:00",
+      "finished_utc": "2026-12-14T12:02:09.583041+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "system_check",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "check"
+      ],
+      "started_utc": "2026-12-14T12:02:09.584022+00:00",
+      "finished_utc": "2026-12-14T12:02:11.148991+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "migration_check",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-14T12:02:11.150843+00:00",
+      "finished_utc": "2026-12-14T12:02:12.740569+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "tests",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "test",
+        "blogs",
+        "accounts",
+        "--verbosity",
+        "2",
+        "--testrunner",
+        "Blog.testing.EvidenceRunner"
+      ],
+      "started_utc": "2026-12-14T12:02:12.741774+00:00",
+      "finished_utc": "2026-12-14T12:02:21.694050+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "request_probes",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "tools/security_probe.py",
+        "--out",
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\verification\\request_probes"
+      ],
+      "started_utc": "2026-12-14T12:02:21.713956+00:00",
+      "finished_utc": "2026-12-14T12:02:25.009835+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "superuser",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "createsuperuser",
+        "--noinput",
+        "--username",
+        "reproduction_admin",
+        "--email",
+        ""
+      ],
+      "started_utc": "2026-12-14T12:02:25.016066+00:00",
+      "finished_utc": "2026-12-14T12:02:26.942801+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "seed_first",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "seed_demo",
+        "--username",
+        "reproduction_admin"
+      ],
+      "started_utc": "2026-12-14T12:02:26.943999+00:00",
+      "finished_utc": "2026-12-14T12:02:28.569251+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "seed_second",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "seed_demo",
+        "--username",
+        "reproduction_admin"
+      ],
+      "started_utc": "2026-12-14T12:02:28.570283+00:00",
+      "finished_utc": "2026-12-14T12:02:30.191099+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "database_counts",
+      "command": [
+        "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\environment\\Scripts\\python.exe",
+        "manage.py",
+        "shell",
+        "-c",
+        "from blogs.models import BlogPost; from django.contrib.auth import get_user_model; print('COUNTS',BlogPost.objects.count(),get_user_model().objects.filter(is_superuser=True).count())"
+      ],
+      "started_utc": "2026-12-14T12:02:30.192366+00:00",
+      "finished_utc": "2026-12-14T12:02:31.714981+00:00",
+      "returncode": 0
+    },
+    {
+      "label": "clean_after",
+      "command": [
+        "D:/Git/cmd/git.exe",
+        "status",
+        "--porcelain"
+      ],
+      "started_utc": "2026-12-14T12:02:33.975190+00:00",
+      "finished_utc": "2026-12-14T12:02:34.102593+00:00",
+      "returncode": 0
+    }
+  ],
+  "result_location": "D:\\ChatGPT输出\\代码\\Project3_远端全新复现_20261214\\verification"
+}
