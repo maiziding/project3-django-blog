@@ -1,0 +1,24 @@
+{
+  "archived_utc": "2026-12-14T11:48:56.997861+00:00",
+  "captured_at": null,
+  "source_filename": "codex-clipboard-91cb23e1-850e-45d1-be8f-33aedb69e3ee.png",
+  "archived_filename": "01_本人首页.png",
+  "sha256": "41220d4b71314f8ddbf670391cc63c0b11ba1d855fd705a5f167e22f28f45290",
+  "dimensions": [
+    1754,
+    1324
+  ],
+  "provenance": "original screenshot attached by user; bytes unchanged",
+  "observed": [
+    "homepage",
+    "logged-in username maiziding",
+    "4 posts displayed",
+    "first card authored by local_admin"
+  ],
+  "intended_use": "homepage display evidence",
+  "still_needed": [
+    "own article detail screenshot",
+    "visible article title author and creation time"
+  ],
+  "quality_note": "browser address not visible; article detail is not shown"
+}

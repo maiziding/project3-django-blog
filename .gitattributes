@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.zip binary
+# 保存实际运行产生的证据文件字节。
+evidence/** -text

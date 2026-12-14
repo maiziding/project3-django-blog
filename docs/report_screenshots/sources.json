@@ -1,0 +1,113 @@
+{
+  "site_commit": "7996367ffdca7892766482eba3d9c4ce4600a89a",
+  "article_data_unchanged": true,
+  "observed_post_count": 4,
+  "chronological_ids": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "classification": "real page captures via browser automation plus separately preserved user screenshot",
+  "records": [
+    {
+      "file": "docs/manual_screenshots/02_本人编辑页.png",
+      "source": "user_attached_original",
+      "captured_utc": null,
+      "archived_utc": "2026-12-14T11:51:58.646347+00:00",
+      "sha256": "1914e0e5d0b9c85e0a6825f3e4187c33c319cff57fd2ada3db1e22da7c17f25b",
+      "bytes_unchanged": true,
+      "claim": "author editing page with loaded saved article; not proof of a new submission"
+    },
+    {
+      "file": "docs/report_screenshots/01_首页.png",
+      "source": "automated_browser_authentic_page_capture",
+      "captured_utc": "2026-12-14T11:52:00.629621+00:00",
+      "url": "http://127.0.0.1:8000/",
+      "http_status": 200,
+      "role": "anonymous",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "device_scale_factor": 1,
+      "browser": "Microsoft Edge",
+      "browser_version": "159.0.4402.55",
+      "claim": "public home page and chronological article list",
+      "post_processing": "none",
+      "sha256": "127761a917000598490b817179192d749daec9406623faf3c184a098f9224d45"
+    },
+    {
+      "file": "docs/report_screenshots/02_文章详情.png",
+      "source": "automated_browser_authentic_page_capture",
+      "captured_utc": "2026-12-14T11:52:00.891484+00:00",
+      "url": "http://127.0.0.1:8000/posts/4/",
+      "http_status": 200,
+      "role": "anonymous",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "device_scale_factor": 1,
+      "browser": "Microsoft Edge",
+      "browser_version": "159.0.4402.55",
+      "claim": "saved article readable without signing in; maiziding shown as author",
+      "post_processing": "none",
+      "sha256": "bab37bccd2f72a14e2756fd0f4879bb1b2b12482cfa78162a7396c7d247fa31a"
+    },
+    {
+      "file": "docs/report_screenshots/05_手机文章详情.png",
+      "source": "automated_browser_authentic_page_capture",
+      "captured_utc": "2026-12-14T11:52:01.059198+00:00",
+      "url": "http://127.0.0.1:8000/posts/4/",
+      "http_status": 200,
+      "role": "anonymous",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "device_scale_factor": 1,
+      "browser": "Microsoft Edge",
+      "browser_version": "159.0.4402.55",
+      "claim": "article heading and body readable at mobile viewport",
+      "post_processing": "none",
+      "sha256": "d5b73bc1b8a8db7e52f25f0f737af6a90f67736c61af0c00f93df90c245e9108"
+    },
+    {
+      "file": "docs/report_screenshots/03_不同作者编辑被拒绝.png",
+      "source": "automated_browser_authentic_page_capture",
+      "captured_utc": "2026-12-14T11:52:02.058277+00:00",
+      "url": "http://127.0.0.1:8000/posts/4/edit/",
+      "http_status": 403,
+      "role": "authenticated local_admin, not article owner",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "device_scale_factor": 1,
+      "browser": "Microsoft Edge",
+      "browser_version": "159.0.4402.55",
+      "claim": "front-end owner check rejects different author, including an admin account",
+      "post_processing": "none",
+      "sha256": "790cd6c643f618955041560421caefb5d79adc4430b8a25b6a9b4f8f8c15ca67"
+    },
+    {
+      "file": "docs/report_screenshots/04_后台文章管理.png",
+      "source": "automated_browser_authentic_page_capture",
+      "captured_utc": "2026-12-14T11:52:03.338955+00:00",
+      "url": "http://127.0.0.1:8000/admin/blogs/blogpost/",
+      "http_status": 200,
+      "role": "authenticated local_admin, staff superuser",
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "device_scale_factor": 1,
+      "browser": "Microsoft Edge",
+      "browser_version": "159.0.4402.55",
+      "claim": "admin list shows stored posts, owners and creation times",
+      "post_processing": "none",
+      "sha256": "3f931ab94411cfaf2cd5af97486a5d902d9a2f4fad1c5185b4e0b85546d674f1"
+    }
+  ]
+}

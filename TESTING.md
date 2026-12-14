@@ -1,57 +1,80 @@
-# 基础验证记录
+# 测试与过程记录
 
-2026-12-14 在 Python 3.14.6、Django 5.2.20 下执行。数据库迁移、系统检查和迁移一致性检查通过，15 个基础测试全部通过。
+2026-12-14 使用 Windows、Python 3.14.6、Django 5.2.20 验证。当前 37 个测试方法全部通过；另有 6 个请求探针和 10 项编辑器浏览器检查通过。一个方法中可能包含多个输入组合，数量按测试方法统计。
 
-## 自动化测试
+## 结果与证据入口
 
-运行 `python manage.py test blogs accounts --verbosity 2`。实际输出见 [tests.txt](evidence/stage3_basic/tests.txt)，环境、命令和源文件校验值见 [manifest.json](evidence/stage3_basic/manifest.json)。测试使用独立临时数据库。
+| 阶段 | 结果 | 原始记录 |
+|---|---|---|
+| 核心功能 | 15/15 | [基础测试输出](evidence/stage3_basic/tests.txt) |
+| 新增专项检查，修复前 | 16/22，6 项失败 | [逐项结果与断言堆栈](evidence/stage4_security/before/checks.jsonl) |
+| 日志修复后，全部测试 | 37/37 | [完整复测](evidence/stage4_security/after/checks.jsonl) |
+| 编辑页优化后，全部测试 | 37/37 | [最新功能复测](evidence/stage4_security/editor_v2/checks.jsonl) |
+| 请求探针 | 6/6 | [状态码与数据摘要](evidence/stage4_security/probes/requests.jsonl) |
+| 编辑页浏览器检查 | 10/10 | [交互与布局记录](evidence/editor_v2/browser_checks.jsonl) |
 
-| 检查 | 实际结果 |
+运行命令、起止时间、退出码和源文件校验值在各阶段 `summary.json` 或 `manifest.json` 中。历史校验值对应当次运行文件的实际字节，当前源文件的换行规范由 `.gitattributes` 统一。早期记录保留原样。
+
+## 功能与权限检查
+
+| 内容 | 实际行为 |
 |---|---|
-| 首页与详情公开访问 | 通过 |
-| 空首页提示 | 通过 |
-| 创建时间排序、同时间按主键排序 | 通过 |
-| 未登录访问和提交写操作 | 跳转登录，记录数不变 |
-| 发布时伪造作者字段 | 作者仍为当前用户 |
-| 作者编辑标题、正文 | 成功，作者与创建时间不变 |
-| 他人 GET/POST 编辑请求 | 403，原记录未改变 |
-| 空白或超长标题、正文 | 表单报错，不新增文章 |
-| 无效编辑表单 | 原正文保持不变 |
-| 不存在的文章 | 404 |
-| 正文包含脚本标签 | 转义显示 |
-| 超级用户通过后台新增 | 成功 |
-| 注册 | 创建账户并登录 |
-| 登录与 POST 退出 | 成功 |
-| 错误密码 | 提示错误，未登录 |
+| 首页、详情与空列表 | 公开可读；空列表显示引导 |
+| 时间顺序 | 按创建时间、编号依次升序 |
+| 未登录访问写操作 | 跳转登录，文章不改变 |
+| 正常发布与编辑 | 保存后跳转详情；作者和创建时间保持正确 |
+| 伪造作者、其他用户编辑 | 作者字段由服务端决定；越权 GET/POST 返回 403，表单未绑定 |
+| 空白或超长输入 | 显示错误，不新增或改写记录 |
+| 不存在或已删除的文章 | 404 |
+| 正文中的脚本标签 | 作为文本转义显示 |
+| 注册、登录、退出 | 正常流程通过；重复用户名、错误密码和密码不一致被处理 |
+| CSRF | 缺失、错误、登录前旧令牌和外站 Origin 被拒绝；有效令牌可保存 |
+| 会话与跳转 | 登录轮换会话；退出后的旧会话不能写入；站外 next 地址被拒绝 |
+| 构造保存异常 | 返回 500，记录脱敏堆栈，无新增文章 |
 
-一个测试方法可包含多个输入组合，表格按 15 个测试方法归纳。预期的拒绝响应计为通过。
+CSRF 用例显式启用 `enforce_csrf_checks=True`。普通客户端默认放宽 CSRF，因此同时保留有效令牌的正常路径和无效令牌的拒绝路径。
 
-## 浏览器实际操作
+## 首轮失败、原因与修改
 
-使用本机 Edge 经真实 HTTP 请求执行：超级用户登录后台、新增两篇文章；前台注册；发布第三篇文章；编辑第三篇正文；检查桌面及 390 像素宽度下的页面。脚本核对了数据库内容。
+首轮 22 项专项检查中，文章权限、CSRF 和会话处理通过，6 项失败集中在日志：登录成功、失败和退出缺少事件；表单错误、权限拒绝和 CSRF 事件缺少定位字段；构造异常中的输入值进入堆栈。
 
-[browser_checks.jsonl](evidence/stage3_basic/browser_checks.jsonl) 包含 7 条操作或布局检查、1 条完成汇总。页面预览见 [docs/previews](docs/previews)。这些截图由自动化浏览器采集，不写成学生手动操作。文章采用实际创建时间。本机保留 3 篇演示文章，数据库和凭据不在代码包中。
+修复时连接 Django 认证信号，复用日志上下文记录 method、route、用户和文章编号；表单错误只记录字段名；格式化消息与堆栈前替换已知敏感请求值。复测的 22 项专项检查全部通过，原有 15 项也通过。
 
-## 实际调试记录
+[专项分析](docs/security_review.md)逐项列出首轮现象、修改和验证。堆栈用例通过 mock 故意抛出包含临时哨兵文本的异常，是构造故障对照，没有使用真实密码。
 
-首次浏览器检查在后台保存第一篇文章后，核对数据库的语句触发：
+[探针事件日志](evidence/stage4_security/probes/events.jsonl)保留了实际拒绝事件和脱敏堆栈；请求状态与数据库内容摘要可以相互核对。
 
-`django.core.exceptions.SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.`
+## 浏览器与本人操作
 
-同步浏览器工具运行时，当前线程具有活动事件循环，Django 阻止直接在其中执行同步数据库查询。问题发生在外部验证脚本，后台保存请求已成功。
+核心阶段由 Edge 自动执行后台建文、注册、发布和编辑，保留 [7 条检查及 1 条汇总](evidence/stage3_basic/browser_checks.jsonl)。之后又检查了长文自动高度、滚动保存栏、预览往返、HTML 文本预览、无效字段定位、900/390/320 像素布局和未保存提醒，见 [编辑页调整记录](docs/editor_review.md)。
 
-修正时将核对查询交由独立线程执行，保留首次已保存的文章，未关闭 Django 异步安全保护。复测后完成后台建文、注册、发布、编辑和布局检查。上述异常文字为实际终端输出摘录，首次完整堆栈未另存，因此不标为完整原始日志。
+本人使用 maiziding 账户完成注册、发布文章和保存正文修改，并提出编辑页优化意见、提交原始截图。注册、发布及修改的数据库核验信息保存在 [本人操作证据](evidence/stage6_manual/)，正文使用校验值记录。页面截图的角色、地址和采集方式见 [截图说明](docs/report_screenshots/README.md)。
 
-## 后续专项检查
+后台演示建文、自动化测试、请求探针和自动截图由工具执行；它们与本人操作分开记录。
 
-CSRF 缺失或失效、登录跳转地址、重复用户名、会话变化、日志字段和敏感信息检查，留待下一阶段逐项执行。当前 15 个基础测试不能替代这些检查。
+## 验证脚本的调试记录
 
-## 权限与异常专项检查（已完成）
+第一次浏览器验证在后台保存文章后，数据库核对触发 `SynchronousOnlyOperation`。同步浏览器工具运行时，当前线程具有活动事件循环；Django 阻止在其中直接执行同步数据库查询。
 
-原有 15 项与新增 22 项，共 37 项复测通过。首轮新增检查为 16/22，6 项失败记录保留。详细原因、修改和复测见 [专项检查对照](docs/security_review.md)。另行执行的 6 个请求探针不计入 37 项。
+将核对查询交给独立线程后，完成后续验证，没有关闭 Django 的异步安全保护。此问题发生在外部验证脚本。异常文字来自当时终端输出摘录，首次完整堆栈没有另存。
 
-前一节“后续专项检查”为基础版时的计划，当前执行结果以本节及对应原始记录为准。
+## 重新验证
 
-## 编辑页调整后的复测
+普通验证：
 
-37 项既有测试继续通过；另行完成 10 项浏览器交互与响应式检查。预览未执行 HTML，文章数据前后校验一致。详见 [编辑页检查](docs/editor_review.md)。
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py test blogs accounts --verbosity 2
+```
+
+逐项保存结果时，使用新的输出目录：
+
+```powershell
+New-Item -ItemType Directory -Path evidence/my_security_run
+$env:BLOG_TEST_EVIDENCE = (Join-Path (Get-Location) 'evidence/my_security_run/checks.jsonl')
+.\.venv\Scripts\python.exe manage.py test blogs accounts --verbosity 2 --testrunner Blog.testing.EvidenceRunner
+Remove-Item Env:BLOG_TEST_EVIDENCE
+.\.venv\Scripts\python.exe tools/security_probe.py --out evidence/my_request_probes
+```
+
+测试和探针创建、销毁临时测试数据库。本机演示文章保持原样。后续新增表单字段时，需要同步检查日志脱敏范围；部署配置和并发使用情况仍需在实际部署环境验证。

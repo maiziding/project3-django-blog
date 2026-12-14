@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-12-14T11:35:00.379994+00:00",
+  "operation": "user_reported_article_published",
+  "provenance": "user reported manual publication; verified using database and anonymous HTTP request",
+  "username": "maiziding",
+  "user_id": 3,
+  "owned_post_count": 1,
+  "post_id": 4,
+  "title": "今天或许会不一样",
+  "created_utc": "2026-12-14T11:33:58.057037+00:00",
+  "article_url": "http://127.0.0.1:8000/posts/4/",
+  "public_status": 200,
+  "text_sha256": "027b698c39d7e79c4f233d5e2f7d416e633bcee1136dc34726c11984cc46f747",
+  "has_paragraph_break": true,
+  "text_character_count": 2049,
+  "paragraph_count": 56,
+  "content_snapshot": "hash and length only; full article stays in the local database"
+}

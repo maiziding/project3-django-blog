@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-14T10:07:49.304851+00:00",
+  "source_matches_verified_version": true,
+  "base_url": "http://127.0.0.1:8000",
+  "mode": "local preview, DEBUG=False, development static serving",
+  "checks": [
+    {
+      "path": "/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_check": "日常有迹",
+      "passed": true
+    },
+    {
+      "path": "/accounts/signup/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_check": "id_username",
+      "passed": true
+    },
+    {
+      "path": "/accounts/login/",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_check": "id_password",
+      "passed": true
+    },
+    {
+      "path": "/static/css/site.css",
+      "expected_status": 200,
+      "observed_status": 200,
+      "content_check": ".site-shell",
+      "passed": true
+    },
+    {
+      "path": "/posts/999999/",
+      "expected_status": 404,
+      "observed_status": 404,
+      "content_check": "没有找到这个页面",
+      "passed": true
+    }
+  ]
+}

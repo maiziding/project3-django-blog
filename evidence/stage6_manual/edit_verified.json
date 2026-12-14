@@ -1,0 +1,22 @@
+{
+  "operation": "saved_edit_observed",
+  "provenance": "database content change and matching post.updated audit event; no new edit submitted by assistant",
+  "username": "maiziding",
+  "post_id": 4,
+  "update_event": {
+    "timestamp_utc": "2026-12-14T11:38:43.231387+00:00",
+    "event": "post.updated",
+    "user_id": 3,
+    "post_id": 4,
+    "method": "POST",
+    "route": "blogs:edit"
+  },
+  "title": "今天或许会不一样",
+  "title_unchanged": true,
+  "text_changed": true,
+  "original_text_sha256": "027b698c39d7e79c4f233d5e2f7d416e633bcee1136dc34726c11984cc46f747",
+  "current_text_sha256": "67f170909a4f4c9704efbdfbfd7c8cda5ee77e9483e573e69d8fb34f44b2c944",
+  "created_time_unchanged": true,
+  "owner_unchanged": true,
+  "public_status": 200
+}

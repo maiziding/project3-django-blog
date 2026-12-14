@@ -1,63 +1,104 @@
 # 随手记 · Django 博客
 
-一个可以公开阅读、登录后发布文章的博客。作者可以编辑自己的文章，其他账户可以阅读。首页按创建时间从早到晚展示，后台提供文章管理入口。
+一个可以公开阅读、登录后发布文章的博客。首页按创建时间从早到晚展示；作者可以编辑自己的文章，其他账户可以阅读。写作页支持长文输入、本地预览、字数统计和未保存提醒。
+
+| 文章首页 | 写作界面 |
+|:---:|:---:|
+| ![文章首页](docs/report_screenshots/01_首页.png) | ![长文编辑界面](docs/previews/editor_v2/editor_desktop.png) |
 
 ## 本机运行
 
-建议使用 Python 3.12–3.14。以下命令在项目目录的 PowerShell 中执行：
+已验证环境：Windows、Python 3.14.6、Django 5.2.20。下面使用 PowerShell，全程通过项目内的 Python 执行，避免装到其他环境。
+
+**1. 下载、安装和初始化数据库**
 
 ```powershell
+git clone https://github.com/maiziding/project3-django-blog.git
+cd project3-django-blog
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe manage.py migrate
+```
+
+**2. 创建自己的管理员账户**
+
+```powershell
 .\.venv\Scripts\python.exe manage.py createsuperuser
+```
+
+按终端提示设置用户名和密码，等待命令完成。密码输入时不显示字符。
+
+**3. 启动网站**
+
+```powershell
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-打开 http://127.0.0.1:8000/ 阅读文章或注册账户；后台地址为 http://127.0.0.1:8000/admin/ 。超级用户的名称和密码由你在终端交互设置，密码不会显示在屏幕上。
+打开 [首页](http://127.0.0.1:8000/) 或 [管理后台](http://127.0.0.1:8000/admin/)。前台也可以注册普通账户。终端保持运行，结束时按 Ctrl + C。
 
-可以先通过后台新增两篇文章，也可以用自己的账户在前台发布。需要演示内容时，执行 `python manage.py seed_demo --username 你的用户名`。这个命令只添加缺少的演示文章，不覆盖已有内容，不创建账户或修改密码。
-
-## 功能与结构
-
-| 文件或目录 | 内容 |
-|---|---|
-| `Blog/` | 配置、总路由、日志格式与运行入口 |
-| `blogs/` | 文章模型、表单、视图、后台、迁移和测试 |
-| `accounts/` | 注册及 Django 登录、退出路由 |
-| `templates/`、`static/` | 页面、错误提示和响应式样式 |
-| `evidence/` | 选定运行的验证记录 |
-| `logs/events.jsonl` | 本机生成的动作、拒绝事件及意外异常日志 |
-
-文章包含标题、正文、创建时间和作者。标题最长 160 字符，正文最长 20,000 字符。作者由当前登录账户确定，编辑前会先核对归属；页面上隐藏按钮和服务端检查同时保留。
-
-新建与编辑共用表单逻辑，空白和超长输入返回填写提示。文章正文按普通文本显示并保留换行。注销使用带 CSRF 令牌的 POST 表单。
-
-## 检查
+首次运行的数据库为空。可以通过后台新增文章，或在前台登录后发布。需要两篇演示文章时，在另一个项目终端执行：
 
 ```powershell
-python manage.py check
-python manage.py test --verbosity 2
+.\.venv\Scripts\python.exe manage.py seed_demo --username 你的用户名
 ```
 
-测试使用独立临时数据库。测试代码中的固定口令只用于临时测试账户，与本机账户无关。日志采用 UTC 时间，记录事件、用户编号与文章编号；不会主动记录密码、会话或表单正文。预期的权限拒绝也是测试证据，需要结合测试结果区分。
+这里填写已经创建的用户名。重复执行会跳过同一作者已有的同标题文章，不覆盖正文、不重置密码。截图中的本人文章是在网页中实际发布的，演示命令提供另外两篇短文。
 
-本机 SQLite 数据库、随机开发密钥、日志和缓存不上传。首次运行会生成本机开发密钥，保存在 `.local/secret_key`。`requirements.txt` 给出依赖范围，实际运行版本另存于 `requirements-lock.txt`。
+`requirements-lock.txt` 记录验证使用的版本；`requirements.txt` 给出 Django 5.2 的依赖范围，便于后续更新。
 
-默认配置用于本机开发。部署时应设置 `DJANGO_DEBUG=0`、独立的 `DJANGO_SECRET_KEY` 和正确的 `DJANGO_ALLOWED_HOSTS`，并另行完成 HTTPS、静态文件和服务配置。
+## 功能与权限
 
-## 页面与验证记录
+文章模型 `BlogPost` 包含标题、正文、创建时间和作者。标题最多 160 字符，正文最多 20,000 字符。首页按创建时间升序排列，同一时间再按编号排序。
 
-![文章首页](docs/previews/home_desktop.png)
+| 操作 | 访客 | 作者 | 其他已登录用户 |
+|---|---|---|---|
+| 阅读文章 | 允许 | 允许 | 允许 |
+| 发布文章 | 跳转登录 | 允许 | 允许，以当前账户署名 |
+| 编辑指定文章 | 跳转登录 | 允许 | 403 |
 
-基础验证见 [TESTING.md](TESTING.md)。截图由自动化浏览器在本机采集。
+发布时由服务器设置作者。编辑时先检查归属，再处理表单，直接提交请求也遵循同一规则。超级用户通过 Django 后台管理文章，前台编辑入口仍按作者判断。
 
-实现依据：[Django 表单](https://docs.djangoproject.com/en/5.2/topics/forms/modelforms/)、[认证](https://docs.djangoproject.com/en/5.2/topics/auth/default/)、[CSRF](https://docs.djangoproject.com/en/5.2/ref/csrf/)。
+正文按普通文本保存并保留换行，预览也使用普通文本。修改后显示未保存状态，支持 Ctrl + Enter 提交；JavaScript 未启用时仍能使用原生表单保存。退出登录采用带 CSRF 令牌的 POST 表单。
 
-## 权限与日志复核
+## 项目结构
 
-37 项测试及 6 个独立请求探针已通过。登录、退出和失败事件会留下记录，表单错误记录字段名，权限拒绝记录请求方式、路由与编号。意外异常保留堆栈，并对本项目已知提交字段和令牌进行脱敏。首轮失败与修复见 [专项检查记录](docs/security_review.md)。
+| 文件或目录 | 职责 |
+|---|---|
+| `Blog/` | 配置、总路由、日志格式和可选测试运行器 |
+| `blogs/` | 文章模型、表单、视图、后台、迁移及测试 |
+| `accounts/` | 注册、登录退出路由与认证事件记录 |
+| `templates/`、`static/` | 页面、样式及编辑器交互 |
+| `tools/security_probe.py` | 在临时测试数据库中记录关键请求和日志 |
+| `docs/` | 页面截图、截图来源、错误分析和界面调整记录 |
+| `evidence/` | 首轮失败、修复后测试和本人操作核验记录 |
 
-## 写作界面
+## 测试与日志
 
-正文随内容展开，顶部可随时保存，支持本地预览、字符计数及未保存提醒。使用 Ctrl + Enter 提交；预览按普通文本展示段落与换行。交互及布局检查见 [编辑页调整记录](docs/editor_review.md)。
+在项目目录的新终端执行：
+
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py test blogs accounts --verbosity 2
+```
+
+当前共 37 个测试方法，覆盖发布、编辑、账户、越权请求、CSRF、登录跳转、会话和日志。另有 6 个请求探针、10 项编辑器浏览器检查。具体结果及首轮 6 项失败的处理过程见 [TESTING.md](TESTING.md)。
+
+探针输出目录需使用新名称：
+
+```powershell
+.\.venv\Scripts\python.exe tools/security_probe.py --out evidence/my_request_probes
+```
+
+测试和探针使用临时数据库，不修改本机文章。测试代码中的固定口令用于临时账户。
+
+运行日志保存在 `logs/events.jsonl`，采用 UTC 时间，包含事件名、用户和文章编号、请求方式与路由；表单错误记录字段名。意外异常保留调用堆栈，并对本项目已知提交字段、Cookie 和认证令牌进行脱敏。预期的 403 是权限处理结果，需结合测试判定查看。
+
+[报告截图](docs/report_screenshots/README.md)记录了实际页面、账户角色、HTTP 状态和采集方式；[本人原始截图](docs/manual_screenshots/)单独保存。自动化采集和本人操作分别标注。
+
+## 本地文件与配置
+
+数据库、账户凭据、运行环境、随机开发密钥和日常运行日志由本机生成，已在 `.gitignore` 中排除。选定的测试证据另存于 `evidence/`。首次启动生成的开发密钥位于 `.local/secret_key`。
+
+默认配置用于本机开发。正式部署时需设置 `DJANGO_DEBUG=0`、独立的 `DJANGO_SECRET_KEY` 和 `DJANGO_ALLOWED_HOSTS`，并配置 HTTPS、静态文件和应用服务。
+
+实现依据：[Django 表单](https://docs.djangoproject.com/en/5.2/topics/forms/modelforms/)、[认证](https://docs.djangoproject.com/en/5.2/topics/auth/default/)、[CSRF](https://docs.djangoproject.com/en/5.2/ref/csrf/)、[测试客户端](https://docs.djangoproject.com/en/5.2/topics/testing/tools/)。

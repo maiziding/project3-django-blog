@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-14T11:29:35.802063+00:00",
+  "operation": "user_reported_registration",
+  "username": "maiziding",
+  "user_id": 3,
+  "active": true,
+  "date_joined_utc": "2026-12-14T11:28:31.601402+00:00",
+  "last_login_utc": "2026-12-14T11:28:31.932950+00:00",
+  "owned_post_count": 0,
+  "homepage_status": 200,
+  "provenance": "user reported manual registration; account and login timestamp verified from local database"
+}
