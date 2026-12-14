@@ -3,3 +3,6 @@ class AccountsConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'accounts'
     verbose_name = '账户'
+
+    def ready(self):
+        from . import signals  # 注册认证事件处理器。

@@ -1,4 +1,5 @@
 import logging
+from Blog.logging import event_context
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
@@ -15,8 +16,8 @@ def signup(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            LOG.info('account.created', extra={'user_id': user.pk})
+            LOG.info('account.created', extra=event_context(request, user_id=user.pk))
             messages.success(request, '账户已创建，现在可以发布文章了。')
             return redirect('blogs:index')
-        LOG.warning('account.signup_invalid')
+        LOG.warning('account.signup_invalid', extra=event_context(request, invalid_fields=sorted(form.errors)))
     return render(request, 'accounts/signup.html', {'form': form})

@@ -53,3 +53,7 @@ python manage.py test --verbosity 2
 基础验证见 [TESTING.md](TESTING.md)。截图由自动化浏览器在本机采集。
 
 实现依据：[Django 表单](https://docs.djangoproject.com/en/5.2/topics/forms/modelforms/)、[认证](https://docs.djangoproject.com/en/5.2/topics/auth/default/)、[CSRF](https://docs.djangoproject.com/en/5.2/ref/csrf/)。
+
+## 权限与日志复核
+
+37 项测试及 6 个独立请求探针已通过。登录、退出和失败事件会留下记录，表单错误记录字段名，权限拒绝记录请求方式、路由与编号。意外异常保留堆栈，并对本项目已知提交字段和令牌进行脱敏。首轮失败与修复见 [专项检查记录](docs/security_review.md)。
