@@ -1,0 +1,8 @@
+{"case": "prepare", "expected_returncode": 0, "observed_returncode": 0, "passed": true}
+{"case": "repeat_prepare", "expected_returncode": 0, "observed_returncode": 0, "passed": true}
+{"case": "reject_invalid_domain", "expected_returncode": 2, "observed_returncode": 2, "passed": true}
+{"case": "load_wsgi", "expected_returncode": 0, "observed_returncode": 0, "passed": true}
+{"case": "deployment_check", "expected_returncode": 0, "observed_returncode": 0, "passed": true}
+{"case": "migrate", "expected_returncode": 0, "observed_returncode": 0, "passed": true}
+{"case": "collectstatic", "expected_returncode": 0, "observed_returncode": 0, "passed": true}
+{"case": "https_account_and_article_flow", "expected_returncode": 0, "observed_returncode": 0, "passed": true}

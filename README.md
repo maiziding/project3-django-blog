@@ -106,3 +106,7 @@ python -m venv .venv
 ## 远端全新环境复现
 
 2026-12-14 从 GitHub 重新克隆，在新环境安装依赖后完成数据库初始化、37 项测试、6 个请求探针和 7 个页面／资源检查。演示数据重复初始化新增 0 篇。完整命令与输出见 [远端复现记录](evidence/remote_reproduction_20261214/README.md)。
+
+## 免费公网部署准备
+
+提供 PythonAnywhere Beginner 免费账户部署说明：[操作步骤](docs/pythonanywhere.md)。上线配置和 HTTPS 流程已在本机检查，实际公网发布需在自己的平台账户中完成。密钥在服务器端生成，配置与 WSGI 路径由工具准备；本机文章和密码不上传。

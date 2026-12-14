@@ -1,0 +1,59 @@
+{
+  "checked_utc": "2026-12-14T12:15:51.176635+00:00",
+  "status": "local_configuration_verified_not_publicly_deployed",
+  "checks": [
+    {
+      "case": "prepare",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "repeat_prepare",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "reject_invalid_domain",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "passed": true
+    },
+    {
+      "case": "load_wsgi",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "deployment_check",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "migrate",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "collectstatic",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    },
+    {
+      "case": "https_account_and_article_flow",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "passed": true
+    }
+  ],
+  "secret_not_in_wsgi": true,
+  "repeat_setup_keeps_secret": true,
+  "invalid_domain_keeps_configuration": true,
+  "original_database_untouched": true,
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]"
+}

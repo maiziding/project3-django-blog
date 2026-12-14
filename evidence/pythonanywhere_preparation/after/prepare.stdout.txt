@@ -1,0 +1,3 @@
+Private configuration prepared for: config-check.pythonanywhere.com
+WSGI file to copy into the Web configuration: C:\Users\liaoj\Documents\Codex\2026-12-07\pdf-86-95\work\pythonanywhere_validation_after_origin_fix\.local\pythonanywhere_wsgi.py
+Account and database content were not changed.

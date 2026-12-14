@@ -1,0 +1,2 @@
+usage: prepare_pythonanywhere.py [-h] [--domain DOMAIN]
+prepare_pythonanywhere.py: error: domain must be your account hostname, without https:// or a path
