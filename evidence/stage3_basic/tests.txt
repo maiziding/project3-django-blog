@@ -1,0 +1,53 @@
+Found 15 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: accounts, messages, staticfiles
+  Apply all migrations: admin, auth, blogs, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying blogs.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_admin_can_create_an_article (blogs.tests.BlogFlowTests.test_admin_can_create_an_article) ... ok
+test_anonymous_writes_redirect_to_login (blogs.tests.BlogFlowTests.test_anonymous_writes_redirect_to_login) ... ok
+test_article_html_is_escaped (blogs.tests.BlogFlowTests.test_article_html_is_escaped) ... ok
+test_author_can_edit_without_changing_owner_or_created_time (blogs.tests.BlogFlowTests.test_author_can_edit_without_changing_owner_or_created_time) ... ok
+test_blank_and_long_inputs_do_not_create_posts (blogs.tests.BlogFlowTests.test_blank_and_long_inputs_do_not_create_posts) ... ok
+test_empty_index (blogs.tests.BlogFlowTests.test_empty_index) ... ok
+test_index_and_detail_are_public (blogs.tests.BlogFlowTests.test_index_and_detail_are_public) ... ok
+test_invalid_edit_keeps_existing_content (blogs.tests.BlogFlowTests.test_invalid_edit_keeps_existing_content) ... ok
+test_missing_post_returns_404 (blogs.tests.BlogFlowTests.test_missing_post_returns_404) ... ok
+test_new_post_assigns_current_user (blogs.tests.BlogFlowTests.test_new_post_assigns_current_user) ... ok
+test_order_uses_creation_time_then_id (blogs.tests.BlogFlowTests.test_order_uses_creation_time_then_id) ... ok
+test_other_user_cannot_get_or_post_edit (blogs.tests.BlogFlowTests.test_other_user_cannot_get_or_post_edit) ... ok
+test_login_and_post_logout (accounts.tests.AccountFlowTests.test_login_and_post_logout) ... ok
+test_signup_logs_in_new_user (accounts.tests.AccountFlowTests.test_signup_logs_in_new_user) ... ok
+test_wrong_password_does_not_login (accounts.tests.AccountFlowTests.test_wrong_password_does_not_login) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.063s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+

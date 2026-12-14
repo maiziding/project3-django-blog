@@ -1,0 +1,101 @@
+{
+  "phase": "stage3_basic",
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "dependencies": {
+    "Django": "5.2.20",
+    "asgiref": "3.13.0",
+    "sqlparse": "0.6.1",
+    "tzdata": "2026.6"
+  },
+  "commands": [
+    {
+      "command": [
+        "python",
+        "manage.py",
+        "migrate",
+        "--noinput"
+      ],
+      "started_utc": "2026-12-14T09:51:24.581695+00:00",
+      "finished_utc": "2026-12-14T09:51:27.224278+00:00",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python",
+        "manage.py",
+        "check"
+      ],
+      "started_utc": "2026-12-14T09:51:27.224327+00:00",
+      "finished_utc": "2026-12-14T09:51:29.020281+00:00",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python",
+        "manage.py",
+        "makemigrations",
+        "--check",
+        "--dry-run"
+      ],
+      "started_utc": "2026-12-14T09:51:29.020339+00:00",
+      "finished_utc": "2026-12-14T09:51:30.916252+00:00",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "python",
+        "manage.py",
+        "test",
+        "blogs",
+        "accounts",
+        "--verbosity",
+        "2"
+      ],
+      "started_utc": "2026-12-14T09:51:30.916296+00:00",
+      "finished_utc": "2026-12-14T09:51:36.324143+00:00",
+      "returncode": 0
+    }
+  ],
+  "source_sha256": {
+    "manage.py": "05144eb05406867ecb6bd8a67036355c79b258de41ed06854cfd54669a2641a4",
+    "accounts/apps.py": "cd357ccd31aef425c5bab7422c2602cd0c6c34b776249a387f701ba9d2882206",
+    "accounts/tests.py": "61fe29986b9408a4b95cd86e00e155d87574d4102df1b98147cda3cb2b9f31b9",
+    "accounts/urls.py": "7eb099bf260eef76de0ce56fd651f640034264538379a764753a202298e8dc15",
+    "accounts/views.py": "43c27ae91d937d78ddad4204344652f996950af60d620d2d6d15001a2a1ab620",
+    "accounts/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "Blog/logging.py": "0bf1c8d1ddcbde5d03583c1d9180cd611f2bef9a6af7574729924a0c446bd101",
+    "Blog/settings.py": "294995a6eedd9efd7bd8c52698db3928d9f13a452c5f6d679924cf8f7297042c",
+    "Blog/urls.py": "6b0f3c9c3ec47b82cbfea011beaf74cf592100d68ae97b25208c4ca0eb2265cf",
+    "Blog/wsgi.py": "8bee69d318f3377de722923c719e87c526d8666afd7c65e19701998284420a34",
+    "Blog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blogs/admin.py": "a65857c749874f5c55cf9ddb0966cd4b6e9bf3f77bbf8e874b81e7456088728b",
+    "blogs/apps.py": "9fd36538d6b06cc99e3f3734ab8f6626e37635903730b917d92a3b045951c10c",
+    "blogs/forms.py": "396eb2ece0cb066819a66bd1444744c0be4389c79fb205430d1a3da67694891a",
+    "blogs/models.py": "177ad5d09c715c85baa5847bf15cb06431c3c3692ed845e6ce57d65dea89bdbe",
+    "blogs/tests.py": "871aeed6ef67b498aadaf989733b22b1f4537c5483875d15c7106d37f7ac9b47",
+    "blogs/urls.py": "2bec2c3b5a47790714d94e6da6a8aea8afa0fc432b1ba74d767807327d528264",
+    "blogs/views.py": "5d1749126cd20aa1b1513418ac3072e6e0f96dc904aae73083533b20333c2f5f",
+    "blogs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "templates/base.html": "15162aced4d27c54a84a95f7fa5851fac99bfa3dc2e73cdb536de8bc9846b7df",
+    "templates/accounts/login.html": "59c04aa1df54ada4043914349748d904b80e9be84bc0f7ea3bdad16eeaea1b9c",
+    "templates/accounts/signup.html": "c2db41254f5d26e1df72f1f0802273bfa0c14bdbabafeffa9ff1fa4cf0553bd7",
+    "templates/blogs/detail.html": "8c15306d9264e0d6a32036cdb5c4533e6aa8f71c4c19507faf5f0d92eec1d2d9",
+    "templates/blogs/form.html": "b7ca9d3c51734812c0f99500a741e8010b11eed864c8a99b8cf7a81cd025b7e4",
+    "templates/blogs/index.html": "c6a249ec66aa0e48ece2f5b158bc5f56d95cd07f04ed7beb45d428eb6850405b",
+    "templates/errors/403.html": "35251a797bb36a384fc2152132cc1af33fa5afd44a533cb4f7b638653cf92ffc",
+    "templates/errors/404.html": "cfba84e60ccabce6135d4b7b3fd2b2a54c9f2f28ee751c9f631196770c888278",
+    "templates/errors/500.html": "94e7390d08d6e910dc09e8477df638aeb85e24b49875c5af7e11eb7e2c1c484c",
+    "templates/errors/csrf.html": "57fecdd5b6a412ceee7ba2cbf307bef355fab1b1d348c9e68b33fa0aecee0bb8",
+    "templates/shared/form_fields.html": "68fd3af13ce032c2daceb7b3a33d9175ab49f91d9b9602c9f5a22202f6014508",
+    "static/css/site.css": "3a0fe7faa837a45a99a8616cc165a324c09aeae31fef7469347e9228f5b5490c",
+    "blogs/management/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "blogs/migrations/0001_initial.py": "75a523812a1bf5383bb7e8eba0ea8b0adf088de987165d34fb77debe12aaad3e",
+    "blogs/migrations/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "blogs/management/commands/seed_demo.py": "7747ed7884d7040be27f0039cb2e7fdc54be876199966ef6bbd27517fea9de90",
+    "blogs/management/commands/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  },
+  "unit_tests_passed": 15,
+  "browser_checks_passed": 7,
+  "browser_completion_records": 1,
+  "browser_capture": "headless Microsoft Edge via Playwright; local HTTP server"
+}

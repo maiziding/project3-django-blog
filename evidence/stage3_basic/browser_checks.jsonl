@@ -1,0 +1,8 @@
+{"timestamp_utc": "2026-12-14T09:53:30.521371+00:00", "event": "admin_created_two_posts", "passed": true, "count": 2}
+{"timestamp_utc": "2026-12-14T09:53:31.562995+00:00", "event": "browser_signup", "passed": true}
+{"timestamp_utc": "2026-12-14T09:53:31.969207+00:00", "event": "browser_publish", "passed": true, "post_id": 3}
+{"timestamp_utc": "2026-12-14T09:53:32.295770+00:00", "event": "browser_edit", "passed": true, "post_id": 3}
+{"timestamp_utc": "2026-12-14T09:53:32.582648+00:00", "event": "desktop_home_layout", "passed": true, "width": 1440}
+{"timestamp_utc": "2026-12-14T09:53:32.683399+00:00", "event": "mobile_home_layout", "passed": true, "width": 390}
+{"timestamp_utc": "2026-12-14T09:53:32.825786+00:00", "event": "mobile_detail_editor_layout", "passed": true, "width": 390}
+{"timestamp_utc": "2026-12-14T09:53:33.301650+00:00", "event": "browser_complete", "passed": true, "checks": 7, "page_errors": []}
