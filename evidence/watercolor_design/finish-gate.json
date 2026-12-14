@@ -1,0 +1,65 @@
+{
+  "contract": "docs/design.md: Chinese personal diary, watercolor and paper art direction, chronological real posts and safe writer forms. See browser_summary.json for cases and screenshot source notes.",
+  "targetViewports": [
+    "1440x900",
+    "900x900",
+    "390x844",
+    "320x780"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard skip link and error-summary navigation checked; labels associated, focus visible, palette contrast calculated, reduced-motion transitions disabled; no full certification claimed."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "All four sizes, 200 percent zoom and long username/title checked without horizontal overflow. Long editor auto-height and sticky save verified."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Held the illustration request: text and archive usable; image box remained 470px before and after response."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Empty isolated database displayed first-post guidance and working start-writing link."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Blank and 161-character title rejected on server with retained text, linked summary and field focus; 404 displayed return path."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Aborted the illustration request: heading, reading action and four actual posts remained available."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Admin created two posts; writer created and edited a third in isolated database, saw success messages and detail redirects."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Other author edit returned 403 with return-home action; anonymous writing redirected to login."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "home-1440.png",
+      "observation": "Actual local homepage at recorded viewport; illustration loaded, archive available, no horizontal overflow."
+    },
+    {
+      "viewport": "900x900",
+      "artifact": "home-900.png",
+      "observation": "Actual local homepage at recorded viewport; illustration loaded, archive available, no horizontal overflow."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "home-390.png",
+      "observation": "Actual local homepage at recorded viewport; illustration loaded, archive available, no horizontal overflow."
+    },
+    {
+      "viewport": "320x780",
+      "artifact": "home-320.png",
+      "observation": "Actual local homepage at recorded viewport; illustration loaded, archive available, no horizontal overflow."
+    }
+  ]
+}

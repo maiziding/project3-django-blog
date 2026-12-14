@@ -1,0 +1,73 @@
+{
+  "capture": "Original headless Microsoft Edge screenshots, device_scale_factor=1",
+  "base_commit": "ad65421e6fba23b6e40bae72554f4cc41b3c6330",
+  "source_sha256": {
+    "templates/base.html": "e1fc27fcacb8e640d8bb44e88313eeace374dcbddd6b35d7d732bfb9c0d7bf98",
+    "templates/blogs/index.html": "fc539113a3a841049e1cf5798e99cf7b90580db0e7c9cc7bbfbe47f0952caeed",
+    "templates/blogs/detail.html": "42bb17a5215f21d31c668932ec8ad01e9a6b55a9f065263fbd2b7eb2602f3c12",
+    "templates/blogs/form.html": "e9d0e6c4b358aefc9379f8de721144de1e15068bb6538787927a038793a2e8ce",
+    "templates/shared/form_fields.html": "602c8681cb991d3c86a08cf2b60cc6d6dbf42b1a59d39fb5780373affe470798",
+    "static/css/site.css": "037d9eb8cc46dc9a2b375fecb99fa2e508d23e2e994fbddb5670f5750dfcf131",
+    "static/js/editor.js": "882532c0d44a96b9ca00d7d5506ab62002846f761ddbe1c384ec85c971723300",
+    "static/js/forms.js": "67e839a144d64454845da1ac62de7443a9a6ee0daca98d83f75e24f221e0d3b6",
+    "static/images/diary-watercolor.webp": "43635d8565450a99322398e7ac036208666cf2f103939116bc567500fd1bda8a",
+    "static/images/paper-grain.svg": "b4d485c83fd97ea220bbac5f6b2b8c00edd5671f07400b210f18e6baa75df843",
+    "static/images/leaf-study.svg": "16c9f5ccc3f88dc257ab282ab8694da66af16bb6b75817dcbe0b64fa90ebde2f"
+  },
+  "screenshots": {
+    "editor-1440.png": "8e7d4a68d7df97835d5296160f448703e68f912d72d2e04d65e38476fe3d0ec7",
+    "editor-320.png": "c618357f0372896eedefb31ea96e3273a66321aea88ac73bf65c28aab52d87bc",
+    "editor-390.png": "2bbe1444b1316237ec6a5024f3f631b568e30054e30f5d12f55ee51fc214f5f9",
+    "editor-900.png": "3e4099a5016911e9339b5f236d15d479fa2162f4b1219a00df6594559f72c9eb",
+    "empty-1440.png": "9d6a94acf682aec45207fa5ac2916a0723d8d9f77e7fa42577fb0a0d2cf500ef",
+    "form-error-1440.png": "e44bccbc16a28f6e7abe261e782e49650d9788cb6d5e84035b4a6d8ede34cb2c",
+    "home-1440.png": "016bc43eac4a356931b5d74705e15f0d33b78f359da9fe36809b4267512e9780",
+    "home-320.png": "30e78240cc036c9b0a5902388deae6230353599545d61de1907762afb209db17",
+    "home-390.png": "bd6024b46a3e09faf54d297d8c8447dd83acb381a6005b44e91cdcc832ef14e0",
+    "home-900.png": "bc043c79255cb6886f65ec7176e4c643d6a90d81a29d05ff69983f3c037ad9c2",
+    "home-full.png": "dc579897f6cb81dd74c2ff55c53b420f0471a3c141926b47abba1dc7be07ecba",
+    "home-zoom200.png": "248e52049c8f823edfed2b617f45d7f09a625f61c67738874b0a50f94d6c6470",
+    "initial-anchor-fragment.png": "02fadb4fc4633f09b222cbf528ec934ff19ebc34c825a3bfb2a8900bec81d9f7",
+    "live-editor-1440.png": "1c02088e097e17819b518b375863e4564b32e6f9791b0c87cddff3ebdd1f5cae",
+    "live-editor-390.png": "4741ef91863f970dc11e72243cca7c0b21d93284e5b298eaa095682889c0a169",
+    "loading-1440.png": "7859b71d464833eece4e41360757cb5e88b983384de8d7d82cf13f9716e97659",
+    "login-1440.png": "ff379943fa2a75e588bea33f1fc1eee6564fff356ff9bbe582a127df487ff339",
+    "long-editor-390.png": "17acae8f04b439f4f787df649b4beb78f4dfe103091583c0b8e367d9a6cd1412",
+    "long-editor-before-fix-390.png": "a3f7c7c9fbc4f2f277742de56712d47cd68b379c8f5475f6f3e98b84b93613b5",
+    "long-title-username-390.png": "fb991e0bb4eb97b981331a9d59207bfb66685159732a750bed347b4787b63bba",
+    "partial-illustration-failure-1440.png": "8ac7dff4fb9bf4b8729f9edde191a3ae236fe93fc074380299de836e9799ec67",
+    "permission-320.png": "c37839162d203e2bcce7a93582edea289de109f988b10cecb5a8d3b6d90606a9",
+    "published-1440.png": "c9d867772c148ea5e5510175eba729d871be16be4930f1bd0fdf26bc9facc1c0",
+    "reading-1440.png": "37493056019cd2b5e9de7a6cd8e395a0e60b72d8f1c5f39956c8655a46453283",
+    "reading-320.png": "f5d7d0c8058761e86cb25241db42736c257cdd7fd91542954c754a670b1de45b",
+    "reading-390.png": "62a33c653150fa41ee5c0c021012ac074371dcfaf22f352ec8356d8bddfa93c3",
+    "reading-900.png": "16f435bead797f193cae3da41659ec9323e2b4139178a2871d81d19a31a3cca9"
+  },
+  "live_pages": [
+    "home-*",
+    "reading-*",
+    "login-1440.png",
+    "live-editor-*"
+  ],
+  "isolated_test_pages": [
+    "editor-*",
+    "empty-*",
+    "form-error-*",
+    "permission-*",
+    "published-*",
+    "long-*"
+  ],
+  "initial_failed_checks_retained": true,
+  "source_fingerprint_scope": "Final delivered tree. Diagnostic images and initial isolated-flow images retain earlier states; final layout captures are explicitly listed.",
+  "final_layout_captures": [
+    "home-1440.png",
+    "home-900.png",
+    "home-390.png",
+    "home-320.png",
+    "home-full.png",
+    "live-editor-1440.png",
+    "live-editor-390.png",
+    "loading-1440.png",
+    "partial-illustration-failure-1440.png"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "checks": 12,
+  "passed": 12,
+  "page_errors": [],
+  "main_articles_unchanged": true,
+  "main_post_count": 4,
+  "main_article_digest": "0b29f08cc2a22e90d2ddb345c142d8a7367d22a79af675fa25eae9e9e88c2725",
+  "isolated_database": true,
+  "isolated_posts": 3,
+  "capture": "Headless Microsoft Edge, device_scale_factor=1. Screenshot files are original browser output."
+}

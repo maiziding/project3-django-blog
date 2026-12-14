@@ -4,7 +4,16 @@
 
 | 文章首页 | 写作界面 |
 |:---:|:---:|
-| ![文章首页](docs/report_screenshots/01_首页.png) | ![长文编辑界面](docs/previews/editor_v2/editor_desktop.png) |
+| ![文章首页](docs/previews/watercolor/home.png) | ![长文编辑界面](docs/previews/watercolor/editor.png) |
+
+## 水彩日记设计
+
+青绿水彩封面、暖纸底色、中文宋体与书签细节。视觉重心是首屏翻开的日记本：它先建立记录生活的氛围，「翻开日记」再把阅读带到真实文章。归档仍按创建时间从早到晚显示。阅读页、写作页、登录和异常页面保持同一套颜色与字体。
+
+- 插画随项目保存在本地，WebP 约 451 KiB，无外部字体或付费服务依赖。
+- 已检查 1440、900、390、320 像素宽度、200% 放大、图片慢加载/失败和长标题/用户名。
+- 发布与修改在独立测试库中实际填写验证，现有 4 篇文章的内容、作者、创建时间哈希未改变。
+- [设计约定](docs/design.md)、[检查与素材说明](docs/watercolor-review.md)、[浏览器检查记录](evidence/watercolor_design/browser_summary.json)。
 
 ## 本机运行
 

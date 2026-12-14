@@ -1,0 +1,6 @@
+{
+  "observed_url": "http://127.0.0.1:8001/posts/4/#id_title",
+  "published": "文章已发布。",
+  "initial_e2e": "successful POST and redirect, exact URL matcher timed out",
+  "reason": "error-summary fragment inherited by redirect when form has no explicit action"
+}

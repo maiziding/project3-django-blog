@@ -1,0 +1,41 @@
+{
+  "started_and_finished_utc": "2026-12-14T14:03:45.201628+00:00",
+  "checks": [
+    {
+      "case": "image_loading_reserves_layout",
+      "passed": true,
+      "before_height": 470,
+      "after_height": 470
+    },
+    {
+      "case": "partial_image_failure_keeps_reading_available",
+      "passed": true
+    },
+    {
+      "case": "final_home_responsive",
+      "passed": true,
+      "viewport": "1440x900"
+    },
+    {
+      "case": "final_home_responsive",
+      "passed": true,
+      "viewport": "900x900"
+    },
+    {
+      "case": "final_home_responsive",
+      "passed": true,
+      "viewport": "390x844"
+    },
+    {
+      "case": "final_home_responsive",
+      "passed": true,
+      "viewport": "320x780"
+    },
+    {
+      "case": "actual_site_editor_and_explicit_action",
+      "passed": true
+    }
+  ],
+  "main_article_digest": "0b29f08cc2a22e90d2ddb345c142d8a7367d22a79af675fa25eae9e9e88c2725",
+  "main_articles_unchanged": true
+}

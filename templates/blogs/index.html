@@ -1,7 +1,7 @@
-{% extends 'base.html' %}{% block content %}
-<header class="page-heading"><div><p class="section-label">文章归档</p><h1>日常有迹，想法有处。</h1><p class="muted">从第一篇开始，按时间读下去。</p></div><a class="button" href="{% url 'blogs:new' %}">写一篇文章</a></header>
-<div class="list-heading"><h2>全部文章</h2><span class="muted">{{ posts|length }} 篇 · 从早到晚</span></div><div class="post-list">
-{% for post in posts %}<article class="post-card"><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'Y.m.d' }}</time>
-<div class="post-card-body"><h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2><p class="excerpt">{{ post.text|truncatechars:160 }}</p><p class="byline">{{ post.owner.username }}<span>{{ post.date_added|date:'H:i' }}</span></p></div>
-{% if user == post.owner %}<a class="edit-link" href="{% url 'blogs:edit' post.pk %}">编辑</a>{% endif %}</article>
-{% empty %}<section class="empty-state"><h2>这里还没有文章。</h2><p>从一件小事、一个新想法开始，写下第一篇。</p><a class="button" href="{% url 'blogs:new' %}">开始写作</a></section>{% endfor %}</div>{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block content %}
+<section class="diary-cover" aria-labelledby="cover-title"><div class="cover-copy"><p class="cover-note">在寻常日子里，拾起一点诗意。</p><h1 id="cover-title">把日子，<br>写成自己的风景。</h1><p class="cover-description">一些生活的片刻，一些慢慢长出的想法。<br>写在这里，留给以后的自己。</p><div class="cover-actions"><a class="button" href="#archive">翻开日记 <span aria-hidden="true">↓</span></a><a class="quiet-link" href="{% url 'blogs:new' %}">写一篇文章</a></div></div>
+<figure class="cover-art"><img src="{% static 'images/diary-watercolor.webp' %}" width="1536" height="1024" alt="青绿山水环绕湖畔，茶杯和翻开的日记本静放在树下" fetchpriority="high"><figcaption>山水之间，日常之中。</figcaption></figure></section>
+<section id="archive" class="archive" aria-labelledby="archive-title"><header class="list-heading"><div><p class="section-label">沿着时间，慢慢读</p><h2 id="archive-title">日记里的片刻</h2></div><span class="muted">{{ posts|length }} 篇 · 从早到晚</span></header>
+<div class="post-list">{% for post in posts %}<article class="post-card"><time class="date-leaf" datetime="{{ post.date_added|date:'c' }}"><span>{{ post.date_added|date:'Y.m' }}</span><strong>{{ post.date_added|date:'d' }}</strong><span>{{ post.date_added|date:'H:i' }}</span></time><div class="post-card-body"><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p class="excerpt">{{ post.text|truncatechars:140 }}</p><div class="post-bottom"><p class="byline">{{ post.owner.username }}</p><div class="post-links">{% if user == post.owner %}<a class="edit-link" href="{% url 'blogs:edit' post.pk %}">编辑</a>{% endif %}<a class="read-link" href="{{ post.get_absolute_url }}">阅读全文</a></div></div></div></article>
+{% empty %}<section class="empty-state"><h3>这里还没有文章。</h3><p>从一件小事、一个新想法开始，写下第一篇。</p><a class="button" href="{% url 'blogs:new' %}">开始写作</a></section>{% endfor %}</div>
+<p class="archive-end">把平凡的日子，过成喜欢的样子。</p></section>{% endblock %}

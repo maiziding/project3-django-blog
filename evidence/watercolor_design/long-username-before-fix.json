@@ -1,0 +1,16 @@
+{
+  "viewport": 390,
+  "scrollWidth": 786,
+  "overflow": [
+    {
+      "tag": "SPAN",
+      "class": "",
+      "width": 768.390625
+    },
+    {
+      "tag": "STRONG",
+      "class": "",
+      "width": 768.390625
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{"timestamp_utc": "2026-12-14T13:56:52.478335+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "1440x900"}
+{"timestamp_utc": "2026-12-14T13:56:52.888702+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "1440x900"}
+{"timestamp_utc": "2026-12-14T13:56:53.295245+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "900x900"}
+{"timestamp_utc": "2026-12-14T13:56:53.501351+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "900x900"}
+{"timestamp_utc": "2026-12-14T13:56:53.875955+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "390x844"}
+{"timestamp_utc": "2026-12-14T13:56:54.041646+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "390x844"}
+{"timestamp_utc": "2026-12-14T13:56:54.347899+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "320x780"}
+{"timestamp_utc": "2026-12-14T13:56:54.495746+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "320x780"}
+{"timestamp_utc": "2026-12-14T13:56:54.928799+00:00", "case": "browser_zoom_200_percent", "passed": true}
+{"timestamp_utc": "2026-12-14T13:56:55.050347+00:00", "case": "reduced_motion_disables_transitions", "passed": true}
+{"timestamp_utc": "2026-12-14T13:56:55.393673+00:00", "case": "login_visible_labels_and_readable_inputs", "passed": true}
+{"timestamp_utc": "2026-12-14T13:56:56.411744+00:00", "case": "long_title_and_username_real_isolated_data", "passed": true, "title_characters": 156, "username_characters": 127}

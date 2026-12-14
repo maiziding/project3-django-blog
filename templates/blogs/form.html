@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}
-{% block scripts %}<script src="{% static 'js/editor.js' %}?v=editor-2" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/editor.js' %}?v=watercolor-1" defer></script>{% endblock %}
 {% block content %}
 <section class="writing-space" data-editor data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
   <header class="editor-toolbar">
@@ -9,7 +9,7 @@
   </header>
   <div class="editor-meta"><span>作者 <strong>{{ user.username }}</strong></span><span>正文按原样保存，保留段落与换行</span></div>
   <div class="editor-switch" hidden aria-label="切换编辑和预览"><button type="button" data-mode="write" aria-pressed="true">编辑</button><button type="button" data-mode="preview" aria-pressed="false">预览</button></div>
-  <form id="article-editor" class="editor-form writing-paper" method="post">{% csrf_token %}
+  <form id="article-editor" class="editor-form writing-paper" method="post" action="{{ request.path }}">{% csrf_token %}
     {% include 'shared/form_fields.html' %}
     <div class="editor-bottom"><span data-word-count>正文最多 20,000 个字符</span><span class="keyboard-hint">Ctrl + Enter 保存</span></div>
   </form>

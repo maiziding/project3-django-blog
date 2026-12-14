@@ -1,0 +1,26 @@
+{"timestamp_utc": "2026-12-14T13:52:28.405395+00:00", "case": "empty_archive_offers_first_post", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:28.474531+00:00", "case": "keyboard_skip_link_and_visible_focus", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:30.056701+00:00", "case": "admin_publishes_two_short_posts", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:30.152499+00:00", "case": "chronological_archive", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:31.493745+00:00", "case": "server_required_validation_retains_input_and_focuses_error_summary", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:31.536298+00:00", "case": "error_summary_link_targets_invalid_field", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:31.705822+00:00", "case": "server_title_length_validation", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:32.084395+00:00", "case": "valid_new_form_publishes_and_preserves_paragraphs", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:32.300204+00:00", "case": "preview_roundtrip_safe_plain_text", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:33.607394+00:00", "case": "long_editor_auto_height_count_and_sticky_save_four_viewports", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:33.902114+00:00", "case": "unsaved_changes_guard", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:34.138206+00:00", "case": "valid_edit_from_preview_saves", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:34.327643+00:00", "case": "nonowner_edit_denied_with_return_path", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:34.381098+00:00", "case": "missing_article_404_with_return_path", "passed": true}
+{"timestamp_utc": "2026-12-14T13:52:34.663031+00:00", "case": "anonymous_publish_redirects_to_login", "passed": true}
+{"timestamp_utc": "2026-12-14T13:53:49.789397+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "1440x900"}
+{"timestamp_utc": "2026-12-14T13:53:50.223331+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "1440x900"}
+{"timestamp_utc": "2026-12-14T13:53:50.647897+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "900x900"}
+{"timestamp_utc": "2026-12-14T13:53:50.914736+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "900x900"}
+{"timestamp_utc": "2026-12-14T13:53:51.285584+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "390x844"}
+{"timestamp_utc": "2026-12-14T13:53:51.444877+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "390x844"}
+{"timestamp_utc": "2026-12-14T13:53:51.734498+00:00", "case": "responsive_live_home_and_archive_anchor", "passed": true, "viewport": "320x780"}
+{"timestamp_utc": "2026-12-14T13:53:51.910850+00:00", "case": "responsive_live_reading", "passed": true, "viewport": "320x780"}
+{"timestamp_utc": "2026-12-14T13:53:52.367564+00:00", "case": "browser_zoom_200_percent", "passed": true}
+{"timestamp_utc": "2026-12-14T13:53:52.486061+00:00", "case": "reduced_motion_disables_transitions", "passed": true}
+{"timestamp_utc": "2026-12-14T13:53:52.807944+00:00", "case": "login_visible_labels_and_readable_inputs", "passed": true}

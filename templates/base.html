@@ -1,13 +1,9 @@
 {% load static %}<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}随手记{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}?v=editor-2">{% block scripts %}{% endblock %}</head>
-<body><a class="skip-link" href="#main">跳到正文</a><div class="site-shell">
-<aside class="sidebar"><a class="brand" href="{% url 'blogs:index' %}"><span class="brand-mark" aria-hidden="true">记</span><span>随手记</span></a>
-<p class="site-note">把想法写下来，<br>也把日子留下来。</p>
-<nav aria-label="主导航"><a href="{% url 'blogs:index' %}">全部文章</a><a href="{% url 'blogs:new' %}">写文章</a></nav>
-<div class="account-nav">{% if user.is_authenticated %}<p class="signed-in">已登录 <strong>{{ user.username }}</strong></p>
-<form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">退出登录</button></form>
-{% else %}<a href="{% url 'accounts:login' %}">登录</a><a href="{% url 'accounts:signup' %}">注册账户</a>{% endif %}</div>
-<p class="sidebar-footer">一篇一篇，慢慢记录。</p></aside>
-<main id="main" tabindex="-1">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
-{% block content %}{% endblock %}<footer class="page-footer">随手记 · 文字与生活</footer></main></div></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#d8e6df">
+<title>{% block title %}随手记 · 把日子写成风景{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}?v=watercolor-1"><script src="{% static 'js/forms.js' %}?v=watercolor-1" defer></script>{% block scripts %}{% endblock %}</head>
+<body><a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="{% url 'blogs:index' %}"><span class="brand-mark" aria-hidden="true">记</span><span>随手记<small>把日子慢慢留下</small></span></a>
+<nav aria-label="主导航"><a href="{% url 'blogs:index' %}#archive"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>全部文章</a><a href="{% url 'blogs:new' %}"{% if request.resolver_match.url_name == 'new' %} aria-current="page"{% endif %}>写文章</a></nav>
+<div class="account-nav">{% if user.is_authenticated %}<span class="signed-in">已登录 <strong>{{ user.username }}</strong></span><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">退出登录</button></form>{% else %}<a href="{% url 'accounts:login' %}">登录</a><a href="{% url 'accounts:signup' %}">注册账户</a>{% endif %}</div></div></header>
+<main id="main" tabindex="-1">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer class="page-footer"><a href="{% url 'blogs:index' %}">随手记</a><p>一篇一篇，留住生活的纹理。</p><span>文字与生活，慢慢收藏。</span></footer></body></html>
