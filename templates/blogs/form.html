@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}{% block content %}
+<div class="page-topline"><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">返回</a><span class="muted">{{ user.username }}</span></div>
+<header class="form-heading"><h1>{% if post %}编辑文章{% else %}写一篇文章{% endif %}</h1><p class="muted">{% if post %}改好以后，记得保存。{% else %}把此刻值得记录的事写下来。{% endif %}</p></header>
+<form class="editor-form" method="post">{% csrf_token %}{% include 'shared/form_fields.html' %}<div class="form-actions"><button class="button" type="submit">{% if post %}保存修改{% else %}发布文章{% endif %}</button><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">取消</a></div></form>{% endblock %}

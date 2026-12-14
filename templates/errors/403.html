@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}这篇文章由其他作者发布。 · 随手记{% endblock %}{% block content %}<section class="empty-state"><p class="error-code">403</p><h1>这篇文章由其他作者发布。</h1><p>你可以阅读这篇文章，或回到首页发布自己的内容。</p><a class="button" href="{% url 'blogs:index' %}">返回首页</a></section>{% endblock %}

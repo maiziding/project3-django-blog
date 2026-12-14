@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<header class="page-heading"><div><p class="section-label">文章归档</p><h1>日常有迹，想法有处。</h1><p class="muted">从第一篇开始，按时间读下去。</p></div><a class="button" href="{% url 'blogs:new' %}">写一篇文章</a></header>
+<div class="list-heading"><h2>全部文章</h2><span class="muted">{{ posts|length }} 篇 · 从早到晚</span></div><div class="post-list">
+{% for post in posts %}<article class="post-card"><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'Y.m.d' }}</time>
+<div class="post-card-body"><h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2><p class="excerpt">{{ post.text|truncatechars:160 }}</p><p class="byline">{{ post.owner.username }}<span>{{ post.date_added|date:'H:i' }}</span></p></div>
+{% if user == post.owner %}<a class="edit-link" href="{% url 'blogs:edit' post.pk %}">编辑</a>{% endif %}</article>
+{% empty %}<section class="empty-state"><h2>这里还没有文章。</h2><p>从一件小事、一个新想法开始，写下第一篇。</p><a class="button" href="{% url 'blogs:new' %}">开始写作</a></section>{% endfor %}</div>{% endblock %}

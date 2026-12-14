@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}这次提交未通过验证。 · 随手记{% endblock %}{% block content %}<section class="empty-state"><p class="error-code">403</p><h1>这次提交未通过验证。</h1><p>请返回原页面并刷新后重新填写。切换账户或长时间未操作后，可能需要重新提交。</p><a class="button" href="{% url 'blogs:index' %}">返回首页</a></section>{% endblock %}

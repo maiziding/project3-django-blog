@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}没有找到这个页面。 · 随手记{% endblock %}{% block content %}<section class="empty-state"><p class="error-code">404</p><h1>没有找到这个页面。</h1><p>文章可能已被移除，也可以检查一下网址。</p><a class="button" href="{% url 'blogs:index' %}">返回首页</a></section>{% endblock %}

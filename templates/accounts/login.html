@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}登录 · 随手记{% endblock %}{% block content %}
+<section class="auth-page"><p class="section-label">欢迎回来</p><h1>继续你的记录。</h1><p class="muted">登录后可以发布和编辑自己的文章。</p><form method="post">{% csrf_token %}{% include 'shared/form_fields.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="button" type="submit">登录</button></form><p class="auth-switch">还没有账户？<a href="{% url 'accounts:signup' %}">注册账户</a></p></section>{% endblock %}
