@@ -1,0 +1,65 @@
+{
+  "contract": "docs/design.md and docs/reading_drafts_20261218.md: chronological blog with search, type/author filters, previous/next reading and per-account per-article local drafts. Original post records retained.",
+  "targetViewports": [
+    "1440x900",
+    "900x900",
+    "390x844",
+    "320x780"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Native labelled search fields, explicit local-draft messages and restore/delete actions. Header/reading-link contrast inspected, screenshot review and no-JavaScript native publication verified; no full certification claimed."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Home/search/reading at all four target viewports and 200 percent zoom. Authenticated filters and long textarea checked at desktop and narrow mobile widths with a 127-character username."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Draft autosave updates the local saved state after debounce; local-draft-saved.png records the rendered result. Native publishing and preview saving still complete normally."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Blocked localStorage writes or the draft helper request: editor reports unavailable, retains input and still publishes through the server. No-JavaScript page hides draft claims and native publication succeeds."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "No search results give a clear-filters action which returns the complete article list."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Whitespace title rejected by server, input retained and corrected publication succeeds. Corrupt local data and storage quota failures do not break editing."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Browser actually published/edited isolated posts, restored drafts and cleared matching drafts after save while retaining another tab's different draft."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Anonymous mine filter prompts login; authenticated mine filter excludes the other author. Backend regression tests retain edit ownership and CSRF checks."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "home-1440.png",
+      "observation": "Actual local homepage, chronological posts and native search controls; browser verified no horizontal overflow."
+    },
+    {
+      "viewport": "900x900",
+      "artifact": "home-900.png",
+      "observation": "Actual local homepage, chronological posts and native search controls; browser verified no horizontal overflow."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "home-390.png",
+      "observation": "Actual local homepage, chronological posts and native search controls; browser verified no horizontal overflow."
+    },
+    {
+      "viewport": "320x780",
+      "artifact": "home-320.png",
+      "observation": "Actual local homepage, chronological posts and native search controls; browser verified no horizontal overflow."
+    }
+  ]
+}

@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#29443d">
 <title>{% block title %}随手记 · 博客{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'css/site.css' %}?v=blog-4"><script src="{% static 'js/forms.js' %}?v=blog-4" defer></script>{% block scripts %}{% endblock %}</head>
+<link rel="stylesheet" href="{% static 'css/site.css' %}?v=blog-6"><script src="{% static 'js/forms.js' %}?v=blog-6" defer></script><script src="{% static 'js/drafts.js' %}?v=blog-6" defer></script>{% block scripts %}{% endblock %}</head>
 <body><a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="{% url 'blogs:index' %}"><strong>随手记</strong><span>maiziding 的博客</span></a>
 <nav aria-label="主导航"><a href="{% url 'blogs:index' %}"{% if request.resolver_match.url_name == 'index' %} aria-current="page"{% endif %}>全部文章</a><a href="{% url 'blogs:new' %}"{% if request.resolver_match.url_name == 'new' %} aria-current="page"{% endif %}>写文章</a></nav>
 <div class="account-nav">{% if user.is_authenticated %}<span class="signed-in">已登录 <strong>{{ user.username }}</strong></span><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">退出登录</button></form>{% else %}<a href="{% url 'accounts:login' %}">登录</a><a href="{% url 'accounts:signup' %}">注册账户</a>{% endif %}</div>
 </div></header>
-<main id="main" tabindex="-1">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<main id="main" tabindex="-1">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p{% if "draft-saved-" in message.extra_tags %} data-saved-draft="{{ message.extra_tags }}"{% endif %}>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
 <footer class="page-footer"><a href="{% url 'blogs:index' %}">随手记</a><a href="{% url 'blogs:new' %}">写文章</a></footer>
 </body></html>

@@ -1,15 +1,20 @@
-{% extends 'base.html' %}{% block content %}
+{% extends 'base.html' %}{% load blog_extras %}{% block content %}
 <section id="archive" class="archive" aria-labelledby="archive-title">
-<header class="archive-heading"><h1 id="archive-title">博文</h1><p>{{ posts|length }} 篇文章，按发布时间从早到晚排列</p></header>
-<div class="post-list">
+<header class="archive-heading"><div><h1 id="archive-title">博文</h1><p>{% if has_filters %}找到 {{ posts|length }} 篇文章{% else %}{{ posts|length }} 篇文章{% endif %}，按发布时间从早到晚排列</p></div><a class="button" href="{% url 'blogs:new' %}">写文章</a></header>
+<form class="blog-search" method="get" action="{% url 'blogs:index' %}" role="search" aria-label="搜索和筛选博文">
+<div class="search-query">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
+<div>{{ filter_form.kind.label_tag }}{{ filter_form.kind }}</div>
+{% if user.is_authenticated %}<div>{{ filter_form.scope.label_tag }}{{ filter_form.scope }}</div>{% else %}{{ filter_form.scope.as_hidden }}{% endif %}
+<button class="button button-light" type="submit">查询</button>{% if has_filters %}<a class="clear-filters" href="{% url 'blogs:index' %}">清除筛选</a>{% endif %}
+</form>
+{% if filter_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-form-errors><p>筛选条件有误，请修改后重新查询。</p><ul>{% for field in filter_form %}{% for error in field.errors %}<li>{{ field.label }}：{{ error }}</li>{% endfor %}{% endfor %}</ul><a href="{% url 'blogs:index' %}">清除筛选</a></div>{% endif %}
+{% if needs_login %}<section class="empty-state"><h2>登录后可查看我的文章。</h2><a class="button" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">登录</a><a class="clear-filters" href="{% url 'blogs:index' %}">查看全部文章</a></section>
+{% else %}<div class="post-list">
 {% for post in posts %}
 {% ifchanged post.date_added|date:'Y年n月j日' %}<h2 class="day-heading"><time datetime="{{ post.date_added|date:'Y-m-d' }}">{{ post.date_added|date:'Y年n月j日' }}</time></h2>{% endifchanged %}
-<article class="post-entry">
-<h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+<article class="post-entry"><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
 <p class="byline"><span>{{ post.owner.username }}</span><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'H:i' }}</time>{% if post.is_demo %}<span class="demo-label">实验示例</span>{% endif %}</p>
-<div class="post-text">{% if post.text|length > 280 %}{{ post.text|truncatechars:200|linebreaks }}{% else %}{{ post.text|linebreaks }}{% endif %}</div>
-<div class="post-actions"><a href="{{ post.get_absolute_url }}">{% if post.text|length > 280 %}阅读全文{% else %}打开文章{% endif %}</a>{% if user == post.owner %}<a href="{% url 'blogs:edit' post.pk %}">编辑文章</a>{% endif %}</div>
-</article>
-{% empty %}<section class="empty-state"><h2>这里还没有文章。</h2><p>登录后可以发布第一篇博文。</p><a class="button" href="{% url 'blogs:new' %}">写文章</a></section>{% endfor %}
-</div></section>
-{% endblock %}
+<div class="post-text">{{ post.text|article_excerpt|linebreaks }}</div>
+<div class="post-actions"><a href="{{ post.get_absolute_url }}">{% if post.text|length > 280 %}阅读全文{% else %}打开文章{% endif %}</a>{% if user == post.owner %}<a href="{% url 'blogs:edit' post.pk %}">编辑文章</a>{% endif %}</div></article>
+{% empty %}<section class="empty-state"><h2>{% if has_filters %}没有找到匹配的文章。{% else %}这里还没有文章。{% endif %}</h2>{% if has_filters %}<p>可以换个关键词，或清除筛选查看全部文章。</p><a class="button button-light" href="{% url 'blogs:index' %}">清除筛选</a>{% else %}<p>登录后可以发布第一篇博文。</p><a class="button" href="{% url 'blogs:new' %}">写文章</a>{% endif %}</section>{% endfor %}</div>{% endif %}
+</section>{% endblock %}

@@ -1,0 +1,31 @@
+{"case": "combined_search_preserves_query_and_kind", "passed": true, "timestamp_utc": "2026-12-18T11:02:14.583387+00:00"}
+{"case": "empty_search_can_clear_filters", "passed": true, "timestamp_utc": "2026-12-18T11:02:14.813664+00:00"}
+{"case": "anonymous_mine_prompts_login", "passed": true, "timestamp_utc": "2026-12-18T11:02:14.902412+00:00"}
+{"case": "my_articles_excludes_other_authors", "passed": true, "timestamp_utc": "2026-12-18T11:02:15.553366+00:00"}
+{"case": "chronological_previous_next_links", "passed": true, "timestamp_utc": "2026-12-18T11:02:15.802086+00:00"}
+{"case": "autosave_reports_local_not_published", "passed": true, "timestamp_utc": "2026-12-18T11:02:16.561504+00:00"}
+{"case": "reload_requires_explicit_restore_and_safe_preview", "passed": true, "timestamp_utc": "2026-12-18T11:02:16.886779+00:00"}
+{"case": "leaving_flushes_latest_input", "passed": true, "timestamp_utc": "2026-12-18T11:02:17.041389+00:00"}
+{"case": "drafts_are_separate_between_accounts", "passed": true, "timestamp_utc": "2026-12-18T11:02:18.359002+00:00"}
+{"case": "published_draft_is_removed_without_affecting_other_account", "passed": true, "timestamp_utc": "2026-12-18T11:02:19.248758+00:00"}
+{"case": "success_does_not_delete_newer_draft_from_second_tab", "passed": true, "timestamp_utc": "2026-12-18T11:02:23.403111+00:00"}
+{"case": "clearing_new_article_removes_its_previous_draft", "passed": true, "timestamp_utc": "2026-12-18T11:02:24.927162+00:00"}
+{"case": "explicit_draft_delete_keeps_inputs_and_stays_deleted_on_leave", "passed": true, "timestamp_utc": "2026-12-18T11:02:25.693507+00:00"}
+{"case": "stale_edit_draft_requires_choice_and_cleans_up_after_save", "passed": true, "timestamp_utc": "2026-12-18T11:02:26.864793+00:00"}
+{"case": "drafts_are_separate_between_articles", "passed": true, "timestamp_utc": "2026-12-18T11:02:26.959266+00:00"}
+{"case": "malformed_draft_does_not_break_editor", "passed": true, "timestamp_utc": "2026-12-18T11:03:31.739179+00:00"}
+{"case": "storage_failure_keeps_input_and_server_publish_works", "passed": true, "timestamp_utc": "2026-12-18T11:03:33.630250+00:00"}
+{"case": "responsive_home_search_and_reading", "passed": true, "timestamp_utc": "2026-12-18T11:03:35.165502+00:00", "viewport": "1440x900"}
+{"case": "responsive_home_search_and_reading", "passed": true, "timestamp_utc": "2026-12-18T11:03:35.642113+00:00", "viewport": "900x900"}
+{"case": "responsive_home_search_and_reading", "passed": true, "timestamp_utc": "2026-12-18T11:03:36.066967+00:00", "viewport": "390x844"}
+{"case": "responsive_home_search_and_reading", "passed": true, "timestamp_utc": "2026-12-18T11:03:36.480971+00:00", "viewport": "320x780"}
+{"case": "zoom_200_percent", "passed": true, "timestamp_utc": "2026-12-18T11:03:36.678241+00:00"}
+{"case": "server_validation_keeps_input_and_editability_with_drafts", "passed": true, "timestamp_utc": "2026-12-18T11:04:46.829406+00:00"}
+{"case": "corrected_form_publishes_and_cleans_matching_draft", "passed": true, "timestamp_utc": "2026-12-18T11:04:47.052504+00:00"}
+{"case": "undo_to_server_baseline_removes_own_unsaved_draft", "passed": true, "timestamp_utc": "2026-12-18T11:04:48.400266+00:00"}
+{"case": "authenticated_filters_and_long_editor_fit", "passed": true, "timestamp_utc": "2026-12-18T11:06:04.050882+00:00", "viewport": "1440x900"}
+{"case": "authenticated_filters_and_long_editor_fit", "passed": true, "timestamp_utc": "2026-12-18T11:06:05.293354+00:00", "viewport": "390x844"}
+{"case": "authenticated_filters_and_long_editor_fit", "passed": true, "timestamp_utc": "2026-12-18T11:06:06.484815+00:00", "viewport": "320x780"}
+{"case": "native_publish_works_without_javascript_and_no_false_draft_claim", "passed": true, "timestamp_utc": "2026-12-18T11:06:07.636718+00:00"}
+{"case": "draft_helper_load_failure_reports_unavailable_and_publish_still_works", "passed": true, "timestamp_utc": "2026-12-18T11:07:31.090484+00:00"}
+{"case": "neighbour_links_use_readable_body_colour_and_fit_mobile", "passed": true, "timestamp_utc": "2026-12-18T11:11:17.767745+00:00"}

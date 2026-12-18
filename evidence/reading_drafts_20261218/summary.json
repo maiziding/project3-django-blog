@@ -1,0 +1,9 @@
+{
+  "checks": 31,
+  "passed": 31,
+  "page_errors": [],
+  "main_articles_and_flags_unchanged": true,
+  "main_content_hash": "15a6735b910287efb0fc8835821eeaa55af1da3917746b3b0fef4ca9ddcfcd5f",
+  "isolated_post_count": 9,
+  "capture": "Original headless Edge screenshots; mobile sizes are viewport emulation."
+}

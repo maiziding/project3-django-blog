@@ -22,7 +22,7 @@ class DemoArticleTests(TestCase):
     def test_demo_label_is_consistent_on_index_and_detail(self):
         post = BlogPost.objects.create(title='示例', text='示例正文', owner=self.author, is_demo=True)
         ordinary = BlogPost.objects.create(title='普通', text='普通正文', owner=self.author)
-        self.assertContains(self.client.get(reverse('blogs:index')), '实验示例', count=1)
+        self.assertContains(self.client.get(reverse('blogs:index')), 'class="demo-label"', count=1)
         self.assertContains(self.client.get(post.get_absolute_url()), '实验示例', count=1)
         self.assertNotContains(self.client.get(ordinary.get_absolute_url()), '实验示例')
 
