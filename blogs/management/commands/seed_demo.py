@@ -23,6 +23,6 @@ class Command(BaseCommand):
         created = 0
         for title, text in POSTS:
             if not BlogPost.objects.filter(owner=owner, title=title).exists():
-                BlogPost.objects.create(owner=owner, title=title, text=text)
+                BlogPost.objects.create(owner=owner, title=title, text=text, is_demo=True)
                 created += 1
         self.stdout.write(self.style.SUCCESS(f'新增 {created} 篇演示文章；已有内容保持不变。'))

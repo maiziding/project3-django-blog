@@ -9,6 +9,9 @@ class BlogPost(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                               related_name='blog_posts', verbose_name='作者')
 
+    is_demo = models.BooleanField('实验示例', default=False,
+                                  help_text='用于实验演示的文章；普通博文无需勾选。')
+
     class Meta:
         # 从早到晚展示；创建时间相同时按主键保持稳定顺序。
         ordering = ['date_added', 'pk']

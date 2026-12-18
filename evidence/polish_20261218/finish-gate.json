@@ -1,0 +1,65 @@
+{
+  "contract": "docs/design.md and docs/polish_20261218.md: distinguish explicit demo posts; readable body type; submit guard and recovery while preserving the Django blog experiment.",
+  "targetViewports": [
+    "1440x900",
+    "900x900",
+    "390x844",
+    "320x780"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard skip-link, focused error summary, visible associated input labels, concrete login failure and measured palette contrast; header focus uses a contrasting light outline."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "32 browser checks including 1440, 900, 390 and 320 widths, 200 percent zoom, growing textarea, first post visible and no horizontal overflow."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Pending publish/save rendered with disabled submit, read-only inputs and aria-busy. Repeated keyboard and submit events cancelled; released submission produced one actual POST. Screenshot method documented in sources.json."
+    },
+    "partial": {
+      "status": "not-applicable",
+      "reason": "Required model fields always render together; long excerpt is intentional and links to the complete article, not partially unavailable data."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Empty isolated database offers writing and login flow."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Blank/long title rejected with retained body and linked focused error summary; wrong password message shown in summary; missing article 404."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Admin created two posts; normal writer published and edited through actual browser forms in an isolated database, with success messages."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Anonymous writes redirected to login; another logged-in author receives 403 and a return-home action."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "home-1440.png",
+      "observation": "Actual site with four chronological posts; title and text visible in first viewport, no image hero and no horizontal overflow."
+    },
+    {
+      "viewport": "900x900",
+      "artifact": "home-900.png",
+      "observation": "Actual site with four chronological posts; title and text visible in first viewport, no image hero and no horizontal overflow."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "home-390.png",
+      "observation": "Actual site with four chronological posts; title and text visible in first viewport, no image hero and no horizontal overflow."
+    },
+    {
+      "viewport": "320x780",
+      "artifact": "home-320.png",
+      "observation": "Actual site with four chronological posts; title and text visible in first viewport, no image hero and no horizontal overflow."
+    }
+  ]
+}

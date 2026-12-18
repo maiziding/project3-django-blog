@@ -41,13 +41,13 @@ main { max-width:1040px; min-height:70vh; margin:24px auto 0; padding:38px 64px 
 .archive-heading p { margin:0; color:var(--muted); font-size:12px; }
 .day-heading { margin:34px 0 0; font-size:14px; font-weight:500; color:var(--accent); }
 .day-heading:first-child { margin-top:0; }
-.post-entry { padding:18px 0 28px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+.post-entry { padding:16px 0 20px; margin-bottom:12px; border-bottom:1px solid var(--line); }
 .post-entry:last-child { margin-bottom:0; border-bottom:0; }
 .post-entry h3 { font:600 26px/1.55 var(--serif); }
 .post-entry h3 a { color:var(--ink); }
-.byline { display:flex; flex-wrap:wrap; gap:6px 18px; font:12px/1.8 var(--ui); color:var(--muted); margin:10px 0 0; }
+.byline { display:flex; flex-wrap:wrap; gap:6px 18px; font:13px/1.8 var(--ui); color:var(--muted); margin:9px 0 0; }
 .byline span { min-width:0; overflow-wrap:anywhere; }
-.post-text { font:17px/1.95 var(--serif); margin-top:20px; max-width:68ch; }
+.post-text { font:17px/1.85 var(--ui); margin-top:16px; max-width:100%; }
 .post-text p { margin:0 0 12px; }
 .post-text p:last-child { margin-bottom:0; }
 .post-actions { display:flex; flex-wrap:wrap; gap:22px; font-size:12px; margin-top:12px; }
@@ -58,7 +58,7 @@ main { max-width:1040px; min-height:70vh; margin:24px auto 0; padding:38px 64px 
 .reading-page { max-width:720px; margin:auto; }
 .reading-page header { padding:8px 0 24px; border-bottom:1px solid var(--line); }
 .reading-page h1 { font:600 34px/1.55 var(--serif); }
-.article-text { padding-top:28px; font:18px/2 var(--serif); overflow-wrap:anywhere; }
+.article-text { padding-top:28px; font:18px/1.9 var(--ui); overflow-wrap:anywhere; }
 .article-end { margin-top:38px; border-top:1px solid var(--line); padding-top:16px; font-size:13px; }
 .article-end a { display:inline-flex; align-items:center; min-height:44px; }
 .button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 20px; border:1px solid var(--green); border-radius:3px; color:var(--page); background:var(--green); font:500 14px/1.7 var(--ui); flex-shrink:0; }
@@ -111,7 +111,7 @@ textarea { min-height:320px; resize:vertical; line-height:1.95; }
 .editor-footnote a { display:inline-flex; align-items:center; min-height:44px; }
 .preview-note { font-size:12px; color:var(--muted); }
 .reading-preview h2 { font:600 28px/1.55 var(--serif); margin:0 0 24px; }
-.preview-text { white-space:pre-wrap; overflow-wrap:anywhere; font:18px/2 var(--serif); }
+.preview-text { white-space:pre-wrap; overflow-wrap:anywhere; font:18px/1.9 var(--ui); }
 @media(hover:hover) and (pointer:fine) { nav a:hover { border-bottom-color:#d4b1aa; } }
 @media(max-width:1050px) { main { margin:16px 20px 0; padding:32px 40px; } .header-inner { gap:28px; } }
 @media(max-width:760px) {
@@ -134,14 +134,14 @@ textarea { min-height:320px; resize:vertical; line-height:1.95; }
   .brand span { font-size:10px; }
   nav { gap:16px; }
   nav a { font-size:13px; }
-  .account-nav { font-size:11px; }
+  .account-nav { font-size:12px; }
   main { margin:12px 10px 0; padding:24px 20px 30px; }
   .archive-heading p { font-size:11px; }
   .day-heading { font-size:13px; }
   .post-entry { padding:16px 0 22px; margin-bottom:12px; }
   .post-entry h3 { font-size:23px; }
   .post-text { font-size:17px; margin-top:16px; }
-  .byline { font-size:11px; }
+  .byline { font-size:12px; }
   .post-actions { font-size:12px; margin-top:8px; }
   .reading-page h1 { font-size:27px; }
   .article-text { font-size:17px; padding-top:23px; }
@@ -162,3 +162,9 @@ textarea { min-height:320px; resize:vertical; line-height:1.95; }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 
 .site-header :focus-visible { outline-color:#f3e2c4; }
+
+.demo-label { color:var(--accent); font-size:12px; font-weight:500; }
+.button:disabled { cursor:wait; background:var(--green); color:var(--page); opacity:.85; }
+.editor-switch button:disabled { cursor:wait; }
+.editor-commands .button { min-width:108px; }
+.save-status.is-submitting { color:var(--green); }

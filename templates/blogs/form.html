@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}
-{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-3" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-4" defer></script>{% endblock %}
 {% block content %}
 <section class="writing-space" data-editor data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
   <header class="editor-toolbar">

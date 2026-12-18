@@ -6,7 +6,7 @@
 {% ifchanged post.date_added|date:'Y年n月j日' %}<h2 class="day-heading"><time datetime="{{ post.date_added|date:'Y-m-d' }}">{{ post.date_added|date:'Y年n月j日' }}</time></h2>{% endifchanged %}
 <article class="post-entry">
 <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
-<p class="byline"><span>{{ post.owner.username }}</span><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'H:i' }}</time></p>
+<p class="byline"><span>{{ post.owner.username }}</span><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'H:i' }}</time>{% if post.is_demo %}<span class="demo-label">实验示例</span>{% endif %}</p>
 <div class="post-text">{% if post.text|length > 280 %}{{ post.text|truncatechars:200|linebreaks }}{% else %}{{ post.text|linebreaks }}{% endif %}</div>
 <div class="post-actions"><a href="{{ post.get_absolute_url }}">{% if post.text|length > 280 %}阅读全文{% else %}打开文章{% endif %}</a>{% if user == post.owner %}<a href="{% url 'blogs:edit' post.pk %}">编辑文章</a>{% endif %}</div>
 </article>

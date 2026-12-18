@@ -1,0 +1,32 @@
+{"timestamp_utc": "2026-12-18T08:17:11.314113+00:00", "case": "empty_archive_offers_first_post", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:11.364136+00:00", "case": "keyboard_skip_link_and_visible_focus", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:13.795474+00:00", "case": "admin_publishes_two_short_posts", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:13.876878+00:00", "case": "chronological_archive", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:13.979594+00:00", "case": "date_grouping_two_days_keeps_chronological_order", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:15.108897+00:00", "case": "server_required_validation_retains_input_and_focuses_error_summary", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:15.165960+00:00", "case": "error_summary_link_targets_invalid_field", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:15.308970+00:00", "case": "server_title_length_validation", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:15.575378+00:00", "case": "pending_publish_blocks_repeated_keyboard_and_submit_events", "passed": true, "actual_post_requests": 1, "method": "pause default navigation after submit, then release native form navigation"}
+{"timestamp_utc": "2026-12-18T08:17:15.662509+00:00", "case": "valid_new_form_publishes_and_preserves_paragraphs", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:15.893071+00:00", "case": "preview_roundtrip_safe_plain_text", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:16.830540+00:00", "case": "long_editor_auto_height_count_and_sticky_save_four_viewports", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:17.177330+00:00", "case": "unsaved_changes_guard", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:17.291462+00:00", "case": "native_invalid_preview_save_does_not_lock_form", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:17.889594+00:00", "case": "pending_edit_from_preview_sends_one_request", "passed": true, "actual_post_requests": 1}
+{"timestamp_utc": "2026-12-18T08:17:17.923626+00:00", "case": "valid_edit_from_preview_saves", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:18.049672+00:00", "case": "browser_back_restores_editable_form", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:18.296633+00:00", "case": "nonowner_edit_denied_with_return_path", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:18.355420+00:00", "case": "missing_article_404_with_return_path", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:18.633033+00:00", "case": "anonymous_publish_redirects_to_login", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:19.548804+00:00", "case": "responsive_home_shows_actual_post_in_first_viewport", "passed": true, "viewport": "1440x900"}
+{"timestamp_utc": "2026-12-18T08:17:19.762011+00:00", "case": "responsive_reading", "passed": true, "viewport": "1440x900"}
+{"timestamp_utc": "2026-12-18T08:17:19.977455+00:00", "case": "responsive_home_shows_actual_post_in_first_viewport", "passed": true, "viewport": "900x900"}
+{"timestamp_utc": "2026-12-18T08:17:20.105411+00:00", "case": "responsive_reading", "passed": true, "viewport": "900x900"}
+{"timestamp_utc": "2026-12-18T08:17:20.329122+00:00", "case": "responsive_home_shows_actual_post_in_first_viewport", "passed": true, "viewport": "390x844"}
+{"timestamp_utc": "2026-12-18T08:17:20.453328+00:00", "case": "responsive_reading", "passed": true, "viewport": "390x844"}
+{"timestamp_utc": "2026-12-18T08:17:20.634547+00:00", "case": "responsive_home_shows_actual_post_in_first_viewport", "passed": true, "viewport": "320x780"}
+{"timestamp_utc": "2026-12-18T08:17:20.748380+00:00", "case": "responsive_reading", "passed": true, "viewport": "320x780"}
+{"timestamp_utc": "2026-12-18T08:17:20.928816+00:00", "case": "zoom_200_percent", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:21.619457+00:00", "case": "invalid_login_explained_in_focused_summary", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:21.812777+00:00", "case": "signup_fields_have_visible_labels", "passed": true}
+{"timestamp_utc": "2026-12-18T08:17:21.827109+00:00", "case": "removed_generic_interface_slogans", "passed": true}
