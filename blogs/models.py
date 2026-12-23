@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
+from django.db.models import F
 
 class BlogPost(models.Model):
     title = models.CharField('标题', max_length=160)
@@ -11,6 +13,9 @@ class BlogPost(models.Model):
 
     is_demo = models.BooleanField('实验示例', default=False,
                                   help_text='用于实验演示的文章；普通博文无需勾选。')
+
+    date_modified = models.DateTimeField('最后修改时间', null=True, blank=True, editable=False)
+    revision = models.PositiveBigIntegerField('修订版本', default=1, editable=False)
 
     class Meta:
         # 从早到晚展示；创建时间相同时按主键保持稳定顺序。
@@ -23,3 +28,18 @@ class BlogPost(models.Model):
 
     def get_absolute_url(self):
         return reverse('blogs:detail', args=[self.pk])
+
+    def save(self, *args, **kwargs):
+        # 后台和普通模型保存也推进版本，让已打开的前台旧表单失效。
+        changed = not self._state.adding
+        if changed:
+            self.date_modified = timezone.now()
+            self.revision = F('revision') + 1
+            if kwargs.get('update_fields') is not None:
+                fields = set(kwargs['update_fields'])
+                if not fields:
+                    return
+                kwargs['update_fields'] = fields | {'date_modified', 'revision'}
+        super().save(*args, **kwargs)
+        if changed:
+            self.refresh_from_db(fields=['revision', 'date_modified'])

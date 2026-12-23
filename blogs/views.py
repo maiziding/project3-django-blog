@@ -3,10 +3,11 @@ from Blog.logging import event_context
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db.models import Q
+from django.db.models import Q, F
+from django.utils import timezone
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
-from .forms import BlogPostForm, BlogSearchForm
+from .forms import BlogPostForm, BlogSearchForm, BlogDeleteForm
 from .models import BlogPost
 
 LOG = logging.getLogger('blog.events')
@@ -52,21 +53,41 @@ def detail(request, pk):
         'post': post, 'previous_post': previous, 'next_post': following, 'draft_snapshot': snapshot})
 
 def post_form(request, *, post=None):
-    """共用新建和编辑流程；编辑入口须先核对作者。"""
+    """新建走 ModelForm；编辑用数据库条件更新阻止旧版本覆盖。"""
+    original = (post.title, post.text) if post else None
     form = BlogPostForm(request.POST if request.method == 'POST' else None, instance=post)
+    conflict_post = None
+    status = 200
     if request.method == 'POST':
         if form.is_valid():
             article = form.save(commit=False)
             if post is None:
                 article.owner = request.user
-            article.save()
-            LOG.info('post.updated' if post else 'post.created', extra=event_context(request, article.pk))
-            messages.success(request, '修改已保存。' if post else '文章已发布。',
-                             extra_tags=f'draft-saved-{post.pk if post else "new"}')
-            return redirect(article)
-        LOG.warning('post.form_invalid', extra=event_context(
-            request, post.pk if post else None, invalid_fields=sorted(form.errors)))
-    return render(request, 'blogs/form.html', {'form': form, 'post': post})
+                article.save()
+            else:
+                expected = form.cleaned_data['version']
+                # 版本检查与写入在同一个 SQL 中，避免先检查、后覆盖的竞争窗口。
+                matching = BlogPost.objects.filter(pk=post.pk, owner=request.user, revision=expected)
+                if original == (article.title, article.text):
+                    saved = matching.exists()
+                else:
+                    saved = matching.update(title=article.title, text=article.text,
+                        date_modified=timezone.now(), revision=F('revision')+1)
+                if not saved:
+                    conflict_post = get_object_or_404(BlogPost, pk=post.pk)
+                    form.add_error(None, '文章已在别处修改，本次没有覆盖。请保留当前输入，核对最新正文后再编辑。')
+                    status = 409
+                    LOG.warning('post.edit_conflict', extra=event_context(request, post.pk))
+            if status == 200:
+                LOG.info('post.updated' if post else 'post.created', extra=event_context(request, article.pk))
+                messages.success(request, '修改已保存。' if post else '文章已发布。',
+                                 extra_tags=f'draft-saved-{post.pk if post else "new"}')
+                return redirect(article)
+        if status != 409:
+            LOG.warning('post.form_invalid', extra=event_context(
+                request, post.pk if post else None, invalid_fields=sorted(form.errors)))
+    return render(request, 'blogs/form.html', {'form': form, 'post': post,
+        'conflict_post': conflict_post}, status=status)
 
 @login_required
 @require_http_methods(['GET', 'POST'])
@@ -82,6 +103,28 @@ def edit_post(request, pk):
         LOG.warning('post.edit_denied', extra=event_context(request, post.pk))
         raise PermissionDenied
     return post_form(request, post=post)
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def delete_post(request, pk):
+    post = get_object_or_404(BlogPost, pk=pk)
+    if post.owner_id != request.user.pk:
+        LOG.warning('post.delete_denied', extra=event_context(request, pk))
+        raise PermissionDenied
+    form = BlogDeleteForm(request.POST if request.method == 'POST' else None, post=post)
+    status = 200
+    if request.method == 'POST' and form.is_valid():
+        removed, _ = BlogPost.objects.filter(pk=pk, owner=request.user,
+            revision=form.cleaned_data['version']).delete()
+        if removed:
+            LOG.info('post.deleted', extra=event_context(request, pk))
+            messages.success(request, '文章已删除。')
+            return redirect('blogs:index')
+        status = 409
+        form.add_error(None, '文章已在别处修改，本次没有删除。请重新打开删除确认页并核对正文。')
+        LOG.warning('post.delete_conflict', extra=event_context(request, pk))
+    return render(request, 'blogs/delete.html', {'post': post, 'form': form}, status=status)
+
 
 def permission_denied(request, exception):
     return render(request, 'errors/403.html', status=403)

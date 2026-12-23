@@ -48,8 +48,9 @@ class BlogFlowTests(TestCase):
         self.client.force_login(self.author)
         url = reverse('blogs:edit', args=[self.post.pk])
         self.assertContains(self.client.get(url), self.post.title)
+        version = self.client.get(url).context['form']['version'].value()
         created = self.post.date_added
-        response = self.client.post(url, {'title': '修改后的标题', 'text': '修改后的正文', 'owner': self.other.pk})
+        response = self.client.post(url, {'title': '修改后的标题', 'text': '修改后的正文', 'owner': self.other.pk, 'version': version})
         self.assertRedirects(response, self.post.get_absolute_url())
         self.post.refresh_from_db()
         self.assertEqual(self.post.title, '修改后的标题')

@@ -1,0 +1,4 @@
+Operations to perform:
+  Apply all migrations: admin, auth, blogs, contenttypes, sessions
+Running migrations:
+  Applying blogs.0003_blogpost_revision_date_modified... OK

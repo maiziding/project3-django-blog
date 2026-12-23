@@ -1,7 +1,38 @@
 from django import forms
+from django.core import signing
 from .models import BlogPost
 
+
+VERSION_SALT = 'blogs.edit-version.v1'
+
+def article_version(post):
+    return signing.dumps({'id': post.pk, 'owner': post.owner_id, 'revision': post.revision}, salt=VERSION_SALT)
+
+def read_version(value, post):
+    try:
+        data = signing.loads(value, salt=VERSION_SALT)
+        if (data['id'] != post.pk or data['owner'] != post.owner_id
+                or type(data['revision']) is not int or data['revision'] < 1):
+            raise ValueError
+        return data['revision']
+    except (signing.BadSignature, KeyError, ValueError, TypeError):
+        raise forms.ValidationError('编辑凭据无效，请保留输入并重新打开文章。')
+
 class BlogPostForm(forms.ModelForm):
+    version = forms.CharField(widget=forms.HiddenInput, required=False)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            self.fields['version'].required = True
+            self.fields['version'].error_messages['required'] = '缺少编辑凭据，请保留输入并重新打开文章。'
+            self.initial['version'] = article_version(self.instance)
+        else:
+            self.fields.pop('version')
+
+    def clean_version(self):
+        return read_version(self.cleaned_data['version'], self.instance)
+
     class Meta:
         model = BlogPost
         # 作者和时间由服务端管理，不接受浏览器传入的值。
@@ -20,3 +51,17 @@ class BlogSearchForm(forms.Form):
         ('all', '全部文章'), ('normal', '普通博文'), ('demo', '实验示例')])
     scope = forms.ChoiceField(label='作者范围', required=False, choices=[
         ('all', '所有作者'), ('mine', '我的文章')])
+
+
+class BlogDeleteForm(forms.Form):
+    version = forms.CharField(widget=forms.HiddenInput)
+    confirm = forms.BooleanField(label='我确认删除这篇文章，删除后无法恢复。', required=True,
+        error_messages={'required': '请先勾选确认，再删除文章。'})
+
+    def __init__(self, *args, post, **kwargs):
+        self.post = post
+        super().__init__(*args, label_suffix='', **kwargs)
+        self.initial['version'] = article_version(post)
+
+    def clean_version(self):
+        return read_version(self.cleaned_data['version'], self.post)

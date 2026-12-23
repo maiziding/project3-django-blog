@@ -46,7 +46,8 @@ class DemoArticleTests(TestCase):
         self.assertTrue(post.is_demo)
         self.client.force_login(self.author)
         response = self.client.post(reverse('blogs:edit', args=[post.pk]), {
-            'title': '修改标题', 'text': '修改正文', 'is_demo': ''})
+            'title': '修改标题', 'text': '修改正文', 'is_demo': '',
+            'version': self.client.get(reverse('blogs:edit', args=[post.pk])).context['form']['version'].value()})
         self.assertRedirects(response, post.get_absolute_url())
         post.refresh_from_db()
         self.assertTrue(post.is_demo)

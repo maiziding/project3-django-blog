@@ -65,7 +65,8 @@ class SecurityTests(TestCase):
 
     def test_valid_csrf_allows_owner_write(self):
         client, token = self.csrf_client(self.author)
-        response = client.post(self.edit, {'title':'合法修改','text':'令牌通过','csrfmiddlewaretoken':token})
+        response = client.post(self.edit, {'title':'合法修改','text':'令牌通过','csrfmiddlewaretoken':token,
+            'version': client.get(self.edit).context['form']['version'].value()})
         self.assertEqual(response.status_code, 302)
         self.post.refresh_from_db()
         self.assertEqual(self.post.title, '合法修改')

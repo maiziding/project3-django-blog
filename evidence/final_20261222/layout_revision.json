@@ -1,0 +1,6 @@
+{
+  "initial_layout_check": "failed",
+  "reason": "At narrow width the flex layout wrapped the confirmation label below its checkbox, so the check that the checkbox stays left of its label failed.",
+  "correction": "Use an explicit 20px/remaining-width grid for checkbox and wrapping label.",
+  "counted_in_24_browser_checks": false
+}

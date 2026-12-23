@@ -1,0 +1,9 @@
+{
+  "checks": 24,
+  "passed": 24,
+  "page_errors": [],
+  "original_articles_unchanged": 4,
+  "isolated_articles_remaining": 4,
+  "main_content_hash": "15a6735b910287efb0fc8835821eeaa55af1da3917746b3b0fef4ca9ddcfcd5f",
+  "screenshots": "Unretouched headless Edge captures. Mobile checks use viewport emulation."
+}

@@ -1,0 +1,24 @@
+{"case": "superuser_publishes_three_posts_through_real_admin_forms", "passed": true, "timestamp_utc": "2026-12-22T15:48:53.551484+00:00"}
+{"case": "native_required_validation_blocks_empty_title", "passed": true, "timestamp_utc": "2026-12-22T15:48:54.508802+00:00"}
+{"case": "server_validation_retains_body_and_does_not_publish_empty_title", "passed": true, "timestamp_utc": "2026-12-22T15:48:55.145182+00:00"}
+{"case": "frontend_publish_succeeds_and_shows_saved_content", "passed": true, "timestamp_utc": "2026-12-22T15:48:55.536867+00:00"}
+{"case": "author_edit_displays_modification_time_and_updated_paragraphs", "passed": true, "timestamp_utc": "2026-12-22T15:48:57.418386+00:00"}
+{"case": "two_tabs_stale_save_is_rejected_with_input_and_latest_content_visible", "passed": true, "timestamp_utc": "2026-12-22T15:48:57.806809+00:00"}
+{"case": "conflicting_input_can_be_recovered_as_local_draft_without_publishing", "passed": true, "timestamp_utc": "2026-12-22T15:48:58.081546+00:00"}
+{"case": "another_account_has_no_edit_or_delete_access", "passed": true, "timestamp_utc": "2026-12-22T15:48:59.062542+00:00"}
+{"case": "delete_confirmation_get_and_cancel_preserve_article", "passed": true, "timestamp_utc": "2026-12-22T15:48:59.647739+00:00"}
+{"case": "delete_native_confirmation_is_required", "passed": true, "timestamp_utc": "2026-12-22T15:48:59.787371+00:00"}
+{"case": "delete_server_confirmation_is_required", "passed": true, "timestamp_utc": "2026-12-22T15:48:59.907935+00:00"}
+{"case": "stale_delete_confirmation_is_rejected", "passed": true, "timestamp_utc": "2026-12-22T15:49:00.374070+00:00"}
+{"case": "confirmed_owner_delete_removes_only_test_article", "passed": true, "timestamp_utc": "2026-12-22T15:49:00.661075+00:00"}
+{"case": "search_type_mine_and_empty_reset_still_work", "passed": true, "timestamp_utc": "2026-12-22T15:49:01.031252+00:00"}
+{"case": "chronological_neighbour_and_boundary_remain_correct", "passed": true, "timestamp_utc": "2026-12-22T15:49:01.109282+00:00"}
+{"case": "local_draft_requires_explicit_restore_and_can_be_discarded", "passed": true, "timestamp_utc": "2026-12-22T15:49:02.158352+00:00"}
+{"case": "native_publish_edit_and_delete_work_without_javascript", "passed": true, "timestamp_utc": "2026-12-22T15:49:03.568796+00:00"}
+{"case": "home_responsive_1440", "passed": true, "timestamp_utc": "2026-12-22T15:49:04.582150+00:00", "first_title_y": 387.59375, "viewport": "1440x900"}
+{"case": "home_responsive_900", "passed": true, "timestamp_utc": "2026-12-22T15:49:04.768007+00:00", "first_title_y": 379.59375, "viewport": "900x900"}
+{"case": "home_responsive_390", "passed": true, "timestamp_utc": "2026-12-22T15:49:04.937512+00:00", "first_title_y": 473.6875, "viewport": "390x844"}
+{"case": "home_responsive_320", "passed": true, "timestamp_utc": "2026-12-22T15:49:05.101167+00:00", "first_title_y": 473.6875, "viewport": "320x780"}
+{"case": "keyboard_skip_link_moves_focus_to_main", "passed": true, "timestamp_utc": "2026-12-22T15:49:05.250958+00:00"}
+{"case": "home_200_percent_zoom_has_no_horizontal_overflow", "passed": true, "timestamp_utc": "2026-12-22T15:49:05.362734+00:00"}
+{"case": "new_delete_and_edit_layouts_fit_mobile", "passed": true, "timestamp_utc": "2026-12-22T15:49:05.851419+00:00"}

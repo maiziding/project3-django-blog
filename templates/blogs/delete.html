@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}删除文章 · 随手记{% endblock %}{% block content %}
+<section class="delete-page" aria-labelledby="delete-title">
+<a href="{{ post.get_absolute_url }}">返回文章</a><h1 id="delete-title">删除文章</h1>
+<p>删除后，首页和文章页面都不再显示这篇博文。此操作无法恢复。</p>
+<article class="delete-preview"><h2>{{ post.title }}</h2><p class="byline">作者 {{ post.owner.username }}<time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'Y年n月j日 H:i' }}</time></p><details><summary>核对正文</summary><div class="conflict-text">{{ post.text }}</div></details></article>
+<form method="post" action="{{ request.path }}">{% csrf_token %}{% include 'shared/form_fields.html' %}
+<div class="delete-actions"><button class="button button-danger" type="submit">确认删除</button><a href="{{ post.get_absolute_url }}">取消，保留文章</a></div></form>
+</section>{% endblock %}

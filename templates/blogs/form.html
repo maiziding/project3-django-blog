@@ -1,12 +1,13 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}
-{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-6" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-7" defer></script>{% endblock %}
 {% block content %}
 <section class="writing-space" data-editor data-user-id="{{ user.pk }}" data-post-id="{{ post.pk|default:'new' }}" data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
   <header class="editor-toolbar">
     <div class="editor-location"><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">返回{% if post %}文章{% else %}首页{% endif %}</a><h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1></div>
     <div class="editor-commands"><span class="save-status" role="status" aria-live="polite">{% if form.errors %}请检查填写内容{% elif post %}内容未修改{% else %}尚未发布{% endif %}</span><button class="button" type="submit" form="article-editor">{% if post %}保存修改{% else %}发布文章{% endif %}</button></div>
   </header>
+  {% if conflict_post %}<section class="edit-conflict" aria-labelledby="conflict-title"><h2 id="conflict-title">请先核对最新版本</h2><p>下面的输入仍是你这次提交的内容。可先复制，或等待本机草稿保存后重新打开编辑页。</p><details><summary>查看服务器最新正文</summary><h3>{{ conflict_post.title }}</h3><div class="conflict-text">{{ conflict_post.text }}</div></details><a href="{% url 'blogs:edit' post.pk %}">重新打开编辑页</a></section>{% endif %}
   <div class="editor-meta"><span>作者 <strong>{{ user.username }}</strong></span><span>支持分段，正文最多 20,000 字符</span></div>
   <section class="draft-offer" data-draft-offer hidden aria-labelledby="draft-offer-title"><h2 id="draft-offer-title">发现本机草稿</h2><p data-draft-date></p><p data-draft-conflict hidden>这篇文章后来有过修改，恢复草稿会替换当前输入，请先核对。</p><div><button type="button" class="button button-light" data-restore-draft>恢复草稿</button><button type="button" class="text-action" data-discard-draft>删除这份草稿</button></div></section>
   <div class="draft-meta"><span data-draft-status role="status" aria-live="polite">草稿保存在当前浏览器，尚未发布。</span><button type="button" class="text-action" data-delete-draft hidden>删除本机草稿</button></div>
