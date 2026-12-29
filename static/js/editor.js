@@ -51,7 +51,7 @@
       baseTitle: baseline.title, baseText: baseline.body };
     if (drafts.write(draftKey, record)) {
       lastDraftRecord = record;
-      draftStatus.textContent = `本机草稿已保存 ${new Date(record.savedAt).toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'})}，尚未发布。`;
+      draftStatus.textContent = `本机草稿已保存 ${new Date(record.savedAt).toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'})}，只保存在此浏览器。`;
       deleteDraftButton.hidden = false;
     } else draftStatus.textContent = unavailableDraft;
   }
@@ -125,8 +125,8 @@
   function update() {
     count.textContent = `正文 ${Array.from(body.value).length.toLocaleString()} / 20,000 字符`;
     if (submitting) return;
-    status.textContent = dirty() ? '有未保存的修改' :
-      (editor.dataset.existing === 'true' ? '内容未修改' : '尚未发布');
+    status.textContent = dirty() ? (editor.dataset.existing === 'true' ? '改动尚未发布' : '尚未发布') :
+      (editor.dataset.existing === 'true' ? '与已发布版本一致' : '尚未发布');
     status.classList.toggle('is-dirty', dirty());
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(resizeBody);

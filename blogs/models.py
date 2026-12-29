@@ -43,3 +43,16 @@ class BlogPost(models.Model):
         super().save(*args, **kwargs)
         if changed:
             self.refresh_from_db(fields=['revision', 'date_modified'])
+
+
+class PublishRequest(models.Model):
+    """同一作者的同一次发布只生成一篇文章。"""
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    key = models.UUIDField()
+    post = models.ForeignKey(BlogPost, on_delete=models.SET_NULL, null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['owner', 'key'], name='unique_blog_publish_request'),
+        ]

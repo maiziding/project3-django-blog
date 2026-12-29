@@ -1,11 +1,12 @@
 {% extends 'base.html' %}{% load blog_extras %}{% block content %}
 <section id="archive" class="archive" aria-labelledby="archive-title">
-<header class="archive-heading"><div><h1 id="archive-title">博文</h1><p>{% if has_filters %}找到 {{ posts|length }} 篇文章{% else %}{{ posts|length }} 篇文章{% endif %}，按发布时间从早到晚排列</p></div><a class="button" href="{% url 'blogs:new' %}">写文章</a></header>
+<header class="archive-heading"><div><h1 id="archive-title">博文</h1><p>{% if has_filters %}找到 {{ posts|length }} 篇文章{% else %}{{ posts|length }} 篇文章{% endif %}，按发布时间从早到晚排列</p></div></header>
 <form class="blog-search" method="get" action="{% url 'blogs:index' %}" role="search" aria-label="搜索和筛选博文">
 <div class="search-query">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
-<div>{{ filter_form.kind.label_tag }}{{ filter_form.kind }}</div>
-{% if user.is_authenticated %}<div>{{ filter_form.scope.label_tag }}{{ filter_form.scope }}</div>{% else %}{{ filter_form.scope.as_hidden }}{% endif %}
-<button class="button button-light" type="submit">查询</button>{% if has_filters %}<a class="clear-filters" href="{% url 'blogs:index' %}">清除筛选</a>{% endif %}
+<button class="button button-light" type="submit">搜索</button>
+<details class="search-options"{% if filter_form.kind.value and filter_form.kind.value != 'all' or filter_form.scope.value and filter_form.scope.value != 'all' %} open{% endif %}><summary>筛选</summary><div class="search-fields"><div>{{ filter_form.kind.label_tag }}{{ filter_form.kind }}</div>
+{% if user.is_authenticated %}<div>{{ filter_form.scope.label_tag }}{{ filter_form.scope }}</div>{% else %}{{ filter_form.scope.as_hidden }}{% endif %}</div></details>
+{% if has_filters %}<a class="clear-filters" href="{% url 'blogs:index' %}">清除筛选</a>{% endif %}
 </form>
 {% if filter_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-form-errors><p>筛选条件有误，请修改后重新查询。</p><ul>{% for field in filter_form %}{% for error in field.errors %}<li>{{ field.label }}：{{ error }}</li>{% endfor %}{% endfor %}</ul><a href="{% url 'blogs:index' %}">清除筛选</a></div>{% endif %}
 {% if needs_login %}<section class="empty-state"><h2>登录后可查看我的文章。</h2><a class="button" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">登录</a><a class="clear-filters" href="{% url 'blogs:index' %}">查看全部文章</a></section>

@@ -224,3 +224,30 @@ summary { cursor:pointer; min-height:44px; display:list-item; padding:8px 0; }
 .delete-page .field input[type=checkbox] { grid-column:1; grid-row:1; margin:3px 0 0; }
 .delete-page .field label { cursor:pointer; grid-column:2; grid-row:1; }
 .delete-page .field .errorlist { grid-column:2; }
+
+
+/* 首页先给文章留位置，筛选控件按需展开。 */
+.archive-heading { display:block; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px; }
+.archive-heading h1 { font:600 24px/1.45 var(--serif); }
+.archive-heading p { margin-top:3px; font-size:13px; }
+.blog-search { display:grid; grid-template-columns:minmax(0, 1fr) auto auto; align-items:end; gap:8px 10px; margin-bottom:20px; }
+.search-options[open] { grid-column:1 / -1; }
+.search-options summary { width:max-content; min-height:44px; padding:9px 3px; cursor:pointer; color:var(--link); }
+.search-fields { display:flex; flex-wrap:wrap; gap:10px; padding:0 0 6px; }
+.blog-search .clear-filters { grid-column:1 / -1; }
+.day-heading:first-child { padding-top:12px; border-top:1px solid var(--line); }
+.post-entry h3 { font-size:clamp(1.55rem, 2.5vw, 2rem); }
+.post-entry .post-text { max-width:42em; }
+.edit-conflict { background:#f3eee5; border-color:var(--accent); }
+.conflict-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.conflict-comparison section { border-top:1px solid var(--line); padding-top:8px; min-width:0; }
+.conflict-comparison h3 { font-size:14px; }
+.conflict-comparison .comparison-title { font:600 19px/1.5 var(--serif); margin:6px 0; }
+.conflict-comparison .conflict-text { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.7 var(--ui); max-height:15rem; overflow:auto; margin:0; padding:5px 3px; }
+.conflict-text mark { background:#f1d899; color:var(--ink); }
+.conflict-confirm { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:8px; min-height:44px; padding-top:13px; margin-top:12px; border-top:1px solid var(--line); }
+.conflict-confirm input { margin:0; }
+@media(max-width:560px) {
+  .conflict-comparison { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .blog-search .search-options { min-width:0; }
+}

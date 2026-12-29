@@ -1,16 +1,26 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}
-{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-7" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-8" defer></script>{% endblock %}
 {% block content %}
 <section class="writing-space" data-editor data-user-id="{{ user.pk }}" data-post-id="{{ post.pk|default:'new' }}" data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
   <header class="editor-toolbar">
     <div class="editor-location"><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">返回{% if post %}文章{% else %}首页{% endif %}</a><h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1></div>
-    <div class="editor-commands"><span class="save-status" role="status" aria-live="polite">{% if form.errors %}请检查填写内容{% elif post %}内容未修改{% else %}尚未发布{% endif %}</span><button class="button" type="submit" form="article-editor">{% if post %}保存修改{% else %}发布文章{% endif %}</button></div>
+    <div class="editor-commands"><span class="save-status" role="status" aria-live="polite">{% if conflict_post %}尚未保存这次修改{% elif form.errors %}请检查填写内容{% elif post %}与已发布版本一致{% else %}尚未发布{% endif %}</span><button class="button" type="submit" form="article-editor">{% if post %}{% if conflict_post %}保存核对后的内容{% else %}保存修改{% endif %}{% else %}发布文章{% endif %}</button></div>
   </header>
-  {% if conflict_post %}<section class="edit-conflict" aria-labelledby="conflict-title"><h2 id="conflict-title">请先核对最新版本</h2><p>下面的输入仍是你这次提交的内容。可先复制，或等待本机草稿保存后重新打开编辑页。</p><details><summary>查看服务器最新正文</summary><h3>{{ conflict_post.title }}</h3><div class="conflict-text">{{ conflict_post.text }}</div></details><a href="{% url 'blogs:edit' post.pk %}">重新打开编辑页</a></section>{% endif %}
+  {% if conflict_post %}
+  <section class="edit-conflict" aria-labelledby="conflict-title">
+    <h2 id="conflict-title">另一处已保存修改</h2>
+    <p>这次提交没有改动文章。先核对两份文字，再在下方编辑框整理要保存的内容。底色标出不同的行。</p>
+    <div class="conflict-comparison">
+      <section aria-labelledby="saved-copy"><h3 id="saved-copy">服务器最新版本</h3><p class="comparison-title">{{ conflict_post.title }}</p><pre class="conflict-text" tabindex="0">{% for line, changed in saved_lines %}{% if changed %}<mark>{{ line }}</mark>{% else %}{{ line }}{% endif %}{% endfor %}</pre></section>
+      <section aria-labelledby="submitted-copy"><h3 id="submitted-copy">我刚提交的版本</h3><p class="comparison-title">{{ submitted_title }}</p><pre class="conflict-text" tabindex="0">{% for line, changed in submitted_lines %}{% if changed %}<mark>{{ line }}</mark>{% else %}{{ line }}{% endif %}{% endfor %}</pre></section>
+    </div>
+    <label class="conflict-confirm"><input type="checkbox" name="reviewed_version" value="{{ reviewed_version }}" required form="article-editor">我已核对最新版本，并已整理下方要保存的内容。</label>
+  </section>
+  {% endif %}
   <div class="editor-meta"><span>作者 <strong>{{ user.username }}</strong></span><span>支持分段，正文最多 20,000 字符</span></div>
   <section class="draft-offer" data-draft-offer hidden aria-labelledby="draft-offer-title"><h2 id="draft-offer-title">发现本机草稿</h2><p data-draft-date></p><p data-draft-conflict hidden>这篇文章后来有过修改，恢复草稿会替换当前输入，请先核对。</p><div><button type="button" class="button button-light" data-restore-draft>恢复草稿</button><button type="button" class="text-action" data-discard-draft>删除这份草稿</button></div></section>
-  <div class="draft-meta"><span data-draft-status role="status" aria-live="polite">草稿保存在当前浏览器，尚未发布。</span><button type="button" class="text-action" data-delete-draft hidden>删除本机草稿</button></div>
+  <div class="draft-meta"><span data-draft-status role="status" aria-live="polite">尚无本机草稿。</span><button type="button" class="text-action" data-delete-draft hidden>删除本机草稿</button></div>
   <div class="editor-switch" hidden aria-label="切换编辑和预览"><button type="button" data-mode="write" aria-pressed="true">编辑</button><button type="button" data-mode="preview" aria-pressed="false">预览</button></div>
   <form id="article-editor" class="editor-form writing-paper" method="post" action="{{ request.path }}">{% csrf_token %}
     {% include 'shared/form_fields.html' %}

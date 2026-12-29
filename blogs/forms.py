@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from django import forms
 from django.core import signing
 from .models import BlogPost
@@ -20,10 +22,12 @@ def read_version(value, post):
 
 class BlogPostForm(forms.ModelForm):
     version = forms.CharField(widget=forms.HiddenInput, required=False)
+    publish_key = forms.UUIDField(widget=forms.HiddenInput, required=False, initial=uuid4)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.instance.pk:
+            self.fields.pop('publish_key')
             self.fields['version'].required = True
             self.fields['version'].error_messages['required'] = '缺少编辑凭据，请保留输入并重新打开文章。'
             self.initial['version'] = article_version(self.instance)

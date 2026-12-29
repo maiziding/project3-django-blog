@@ -1,14 +1,18 @@
 import logging
+from difflib import SequenceMatcher
+from uuid import uuid4
 from Blog.logging import event_context
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db import IntegrityError, transaction
 from django.db.models import Q, F
 from django.utils import timezone
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
 from .forms import BlogPostForm, BlogSearchForm, BlogDeleteForm
-from .models import BlogPost
+from .forms import article_version
+from .models import BlogPost, PublishRequest
 
 LOG = logging.getLogger('blog.events')
 
@@ -52,18 +56,58 @@ def detail(request, pk):
     return render(request, 'blogs/detail.html', {
         'post': post, 'previous_post': previous, 'next_post': following, 'draft_snapshot': snapshot})
 
+def publish_once(article, owner, key):
+    """先在事务中登记请求，文章和登记记录一起提交。"""
+    try:
+        with transaction.atomic():
+            receipt = PublishRequest.objects.create(owner=owner, key=key)
+            article.owner = owner
+            article.save()
+            receipt.post = article
+            receipt.save(update_fields=['post'])
+    except IntegrityError:
+        receipt = PublishRequest.objects.select_related('post').filter(owner=owner, key=key).first()
+        if receipt is None:
+            raise
+        return receipt.post, False
+    return article, True
+
+
+def compare_lines(saved, submitted):
+    saved_lines = saved.splitlines(keepends=True)
+    submitted_lines = submitted.splitlines(keepends=True)
+    if max(len(saved_lines), len(submitted_lines)) > 300:
+        return [(saved, saved != submitted)], [(submitted, saved != submitted)]
+    changes = SequenceMatcher(None, saved_lines, submitted_lines, autojunk=False)
+    left, right = [], []
+    for op, i, j, k, l in changes.get_opcodes():
+        left.append((''.join(saved_lines[i:j]), op != 'equal'))
+        right.append((''.join(submitted_lines[k:l]), op != 'equal'))
+    return left, right
+
+
 def post_form(request, *, post=None):
     """新建走 ModelForm；编辑用数据库条件更新阻止旧版本覆盖。"""
     original = (post.title, post.text) if post else None
-    form = BlogPostForm(request.POST if request.method == 'POST' else None, instance=post)
+    data = request.POST if request.method == 'POST' else None
+    if post and data is not None and data.get('reviewed_version'):
+        data = data.copy()
+        data['version'] = data['reviewed_version']
+    form = BlogPostForm(data, instance=post)
     conflict_post = None
     status = 200
     if request.method == 'POST':
         if form.is_valid():
             article = form.save(commit=False)
             if post is None:
-                article.owner = request.user
-                article.save()
+                key = form.cleaned_data['publish_key'] or uuid4()
+                article, created = publish_once(article, request.user, key)
+                if not created:
+                    if article is not None:
+                        messages.info(request, '这次提交已经发布。')
+                        return redirect(article)
+                    form.add_error(None, '这次提交对应的文章已删除。请重新打开写文章页面。')
+                    status = 410
             else:
                 expected = form.cleaned_data['version']
                 # 版本检查与写入在同一个 SQL 中，避免先检查、后覆盖的竞争窗口。
@@ -83,11 +127,15 @@ def post_form(request, *, post=None):
                 messages.success(request, '修改已保存。' if post else '文章已发布。',
                                  extra_tags=f'draft-saved-{post.pk if post else "new"}')
                 return redirect(article)
-        if status != 409:
+        if status == 200:
             LOG.warning('post.form_invalid', extra=event_context(
                 request, post.pk if post else None, invalid_fields=sorted(form.errors)))
-    return render(request, 'blogs/form.html', {'form': form, 'post': post,
-        'conflict_post': conflict_post}, status=status)
+    context = {'form': form, 'post': post, 'conflict_post': conflict_post}
+    if conflict_post:
+        saved, submitted = compare_lines(conflict_post.text, article.text)
+        context.update(saved_lines=saved, submitted_lines=submitted,
+                       submitted_title=article.title, reviewed_version=article_version(conflict_post))
+    return render(request, 'blogs/form.html', context, status=status)
 
 @login_required
 @require_http_methods(['GET', 'POST'])
