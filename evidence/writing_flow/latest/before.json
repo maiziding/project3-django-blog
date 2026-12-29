@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "admin_posts": 3,
+    "public_read_and_anonymous_write_redirect": true,
+    "empty_title_no_write_body_retained": true,
+    "valid_publish_and_author": true,
+    "edit_keeps_id_date_owner_and_advances_revision": true,
+    "stale_edit_returns_409": true,
+    "draft_recovered_after_reload": true,
+    "other_author_get_post_denied_without_write": true,
+    "search_works_with_category": true,
+    "homepage_no_horizontal_overflow": [
+      320,
+      390,
+      900,
+      1440
+    ],
+    "no_page_errors": true
+  },
+  "comparisons": {
+    "home_first_title_y": 388,
+    "stale_save_http": 409,
+    "stale_input_retained": true,
+    "server_content_preserved": true,
+    "article_id": 4,
+    "revision_after_first_edit": 2,
+    "can_review_and_save_without_reopening": false,
+    "repeat_request_added_rows": 2,
+    "repeat_request_same_location": false
+  },
+  "edge": "159.0.4402.72",
+  "django": "5.2.20",
+  "playwright": "1.66.0",
+  "verified_utc": "2026-12-29T07:08:29.451619+00:00",
+  "post_rows": 6,
+  "python": "3.14.6"
+}

@@ -1,0 +1,9 @@
+Found 73 test(s).
+System check identified no issues (0 silenced).
+Creating test database for alias 'default'...
+.........................................................................
+----------------------------------------------------------------------
+Ran 73 tests in 11.903s
+
+OK
+Destroying test database for alias 'default'...
