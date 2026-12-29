@@ -227,7 +227,8 @@ summary { cursor:pointer; min-height:44px; display:list-item; padding:8px 0; }
 
 
 /* 首页先给文章留位置，筛选控件按需展开。 */
-.archive-heading { display:block; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px; }
+.archive-heading { display:flex; flex-direction:row; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px; }
+.archive-source { display:inline-flex; align-items:center; min-height:44px; font-size:13px; text-decoration:underline; }
 .archive-heading h1 { font:600 24px/1.45 var(--serif); }
 .archive-heading p { margin-top:3px; font-size:13px; }
 .blog-search { display:grid; grid-template-columns:minmax(0, 1fr) auto auto; align-items:end; gap:8px 10px; margin-bottom:20px; }

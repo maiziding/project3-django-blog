@@ -90,6 +90,11 @@ def run_check(browser, url):
     reader = guest.new_page()
     assert reader.goto(url+'/').status == 200
     assert reader.locator('.post-entry h3').all_text_contents() == [entry[0] for entry in entries]
+    if new:
+        source = reader.get_by_role('link', name='项目源码 · GitHub')
+        assert source.is_visible()
+        assert source.get_attribute('href') == 'https://github.com/maiziding/project3-django-blog'
+        checks['homepage_github_link'] = True
     before_top = round(reader.locator('.post-entry h3').first.bounding_box()['y'])
     comparison['home_first_title_y'] = before_top
     reader.screenshot(path=ev / (label+'-home.png'), animations='disabled')
@@ -206,6 +211,8 @@ def run_check(browser, url):
         visitor.set_viewport_size({'width':width,'height':850})
         visitor.goto(url+'/')
         assert visitor.evaluate('document.documentElement.scrollWidth === innerWidth')
+        if new:
+            assert visitor.get_by_role('link', name='项目源码 · GitHub').is_visible()
     checks['homepage_no_horizontal_overflow'] = [320,390,900,1440]
     if new:
         plain = browser.new_context(java_script_enabled=False)

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load blog_extras %}{% block content %}
 <section id="archive" class="archive" aria-labelledby="archive-title">
-<header class="archive-heading"><div><h1 id="archive-title">博文</h1><p>{% if has_filters %}找到 {{ posts|length }} 篇文章{% else %}{{ posts|length }} 篇文章{% endif %}，按发布时间从早到晚排列</p></div></header>
+<header class="archive-heading"><div><h1 id="archive-title">博文</h1><p>{% if has_filters %}找到 {{ posts|length }} 篇文章{% else %}{{ posts|length }} 篇文章{% endif %}，按发布时间从早到晚排列</p></div><a class="archive-source" href="https://github.com/maiziding/project3-django-blog">项目源码 · GitHub</a></header>
 <form class="blog-search" method="get" action="{% url 'blogs:index' %}" role="search" aria-label="搜索和筛选博文">
 <div class="search-query">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
 <button class="button button-light" type="submit">搜索</button>
