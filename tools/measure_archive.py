@@ -11,6 +11,8 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
+from urllib.request import urlopen
 from urllib.parse import parse_qs, urlparse
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -30,13 +32,13 @@ out.mkdir(parents=True, exist_ok=False)
 sys.path.insert(0, str(project))
 os.chdir(project)
 
-with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
+with tempfile.TemporaryDirectory(prefix="archive-proof-", ignore_cleanup_errors=True) as directory:
     temp = Path(directory)
     sys.path.insert(0, str(temp))
     (temp / "archive_study_settings.py").write_text(
         "from Blog.settings import *\n"
         f"DATABASES['default']['NAME'] = {str(temp / 'study.sqlite3')!r}\n"
-        f"LOGGING['handlers']['file']['filename'] = {str(temp / 'events.jsonl')!r}\n",
+        "LOGGING['handlers']['file'] = {'class': 'logging.NullHandler'}\n",
         encoding="utf-8",
     )
     os.environ.update(DJANGO_SETTINGS_MODULE="archive_study_settings",
@@ -90,7 +92,7 @@ with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
     articles = seed(48)
     controls = {"title_rows": 48}
     if args.mode == "after" and not args.layout_only:
-        ids = re.compile(rb'<h3><a href="/posts/(\d+)/"')
+        ids = re.compile(rb'<article id="post-(\d+)"')
         seen = []
         client = Client()
         for i in range(1, 5):
@@ -121,6 +123,14 @@ with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
                                        f"127.0.0.1:{port}", "--noreload"],
                                       cwd=project, env=env, stdout=log, stderr=log)
             try:
+                for _ in range(120):
+                    try:
+                        with urlopen(endpoint, timeout=1):
+                            break
+                    except OSError:
+                        time.sleep(.15)
+                else:
+                    raise RuntimeError("Archive test server did not start")
                 with sync_playwright() as playwright:
                     edge = Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe"
                     args_browser = {"executable_path": edge} if edge.is_file() else {"channel": "msedge"}
