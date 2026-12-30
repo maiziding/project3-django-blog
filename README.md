@@ -52,7 +52,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -X utf8 tools/verify_reading_continuity.py . backfill --out .\backfill-run
 ```
 
-复验程序生成 24 篇实验文章，在临时 SQLite 库中执行，不影响本机博客的数据。输出目录须为新目录。86 项后端测试通过。逐页编号、SQL 查询计数和浏览器步骤见[旧文补录实验](evidence/backfill_notice/README.md)。旧版和新版的手机旧文返回对照见[连续阅读复验](evidence/reading_continuity/README.md)。
+复验程序生成 24 篇实验文章，在临时 SQLite 库中执行，不影响本机博客的数据。输出目录须为新目录。87 项后端测试通过，其中新增一项验证第二批旧文补录的覆盖边界。逐页编号、SQL 查询计数和浏览器步骤见[旧文补录实验](evidence/backfill_notice/README.md)。旧版和新版的手机旧文返回对照见[连续阅读复验](evidence/reading_continuity/README.md)。
 
 ## 手机查找与动态翻页（上一阶段）
 

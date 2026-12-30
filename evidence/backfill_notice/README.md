@@ -14,3 +14,13 @@
 ```
 
 提示的时间范围固定在首批文章末尾，移动的主游标照常向前读。这样，第二页已读到的新文不会在第三页被误报为补录。此机制没有为每位读者保存长期阅读状态，也不捕捉之后插入到第二页或更后已跨过区间的文章。
+
+## 第二批之后的覆盖边界
+
+独立回归使用 36 篇原文，每页 12 篇。读完第 2 页，在 R18 和 R19 之间补入符合搜索的 X。第 3 页仍从 R25 开始，列表没有 X，提示为 0。重新搜索后翻到第 2 页，可以读到 X。案例计入后端测试，不计入上面的 27 组对照。
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test blogs.tests_archive_backfill.BackfillNoticeTests.test_second_page_backfill_requires_restarting_the_search --verbosity 2
+```
+
+[单项运行输出](second-page-boundary.txt)

@@ -68,3 +68,31 @@ class BackfillNoticeTests(TestCase):
         remaining = self.client.get(forward + "&backfill=2")
         self.assertEqual(list(remaining.context["backfill_page"]), inserts[12:])
         self.assertEqual(list(remaining.context["posts"]), self.items[12:])
+
+    def test_second_page_backfill_requires_restarting_the_search(self):
+        start_url = "/?q=河岸"
+        BlogPost.objects.bulk_create([
+            BlogPost(owner=self.author, title=f"河岸记录 {i:02d}", text="原文",
+                     date_added=self.date + timedelta(days=1))
+            for i in range(24, 36)
+        ])
+        # Leave room in the publication order between R18 and R19.
+        BlogPost.objects.filter(pk__in=[post.pk for post in self.items[18:]]).update(
+            date_added=self.date + timedelta(hours=1)
+        )
+        first = self.client.get(start_url)
+        second = self.client.get("/" + next_link(first))
+        self.assertEqual([p.pk for p in second.context["posts"]], [p.pk for p in self.items[12:]])
+        item = BlogPost.objects.create(
+            owner=self.author, title="河岸补录 X", text="补录到第二批",
+            date_added=self.date + timedelta(minutes=30),
+        )
+        third = self.client.get("/" + next_link(second))
+        self.assertEqual(len(third.context["posts"]), 12)
+        self.assertEqual(third.context["posts"][0].title, "河岸记录 24")
+        self.assertNotContains(third, item.title)
+        self.assertEqual(third.context["backfill_count"], 0)
+
+        restarted = self.client.get(start_url)
+        fresh_second = self.client.get("/" + next_link(restarted))
+        self.assertIn(item, fresh_second.context["posts"])

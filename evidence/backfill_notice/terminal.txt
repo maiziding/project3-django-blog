@@ -1,11 +1,11 @@
 > python manage.py test blogs accounts --verbosity 1
-Found 86 test(s).
+Found 87 test(s).
 Creating test database for alias 'default'...
 
 System check identified no issues (0 silenced).
-......................................................................................
+.......................................................................................
 ----------------------------------------------------------------------
-Ran 86 tests in 11.704s
+Ran 87 tests in 11.652s
 
 OK
 Destroying test database for alias 'default'...
