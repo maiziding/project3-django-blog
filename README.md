@@ -6,6 +6,28 @@
 | --- | --- |
 | ![手机宽度下按月份查找](evidence/reading_continuity/new-month.png) | ![同页核对两份文字](evidence/writing_flow/latest/after-conflict.png) |
 
+## 作业复验
+
+下面的命令在 Windows PowerShell 下运行，使用 Python 3.14.6。从尚未包含 `blog-review` 的目录开始。
+
+```powershell
+git clone https://github.com/maiziding/project3-django-blog.git blog-review
+if ($LASTEXITCODE) { throw "克隆失败，请检查 GitHub 连接。" }
+cd blog-review
+git checkout --detach cef318eb8ea2ffe28dfab5d887ec4bd0e2446f6c
+if ($LASTEXITCODE) { throw "没有切换到指定提交。" }
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+if ($LASTEXITCODE) { throw "依赖安装失败。" }
+.\.venv\Scripts\python.exe manage.py test blogs accounts --verbosity 1
+if ($LASTEXITCODE) { throw "后端测试未通过。" }
+.\.venv\Scripts\python.exe -X utf8 tools/verify_reading_continuity.py . backfill --out .\backfill-run
+```
+
+预期后端输出 `Ran 87 tests` 和 `OK`。分页脚本输出 `All 27 cases passed`，完整结果保存在 `backfill-run/observations.json`。命令使用临时 SQLite，不需要先建管理员或准备本机博客数据。再次复跑时，将输出目录换成一个新名字。
+
+手机部分需要本机安装 Microsoft Edge，并在同一虚拟环境执行 `python -m pip install playwright==1.66.0`。使用虚拟环境中的 Python 将最后一条命令的 `backfill --out .\backfill-run` 改成 `backfill-mobile --out .\backfill-mobile-run`，目录内会生成四张截图及 `observations.json`，记录是否回到原文及主列表是否保持一致。
+
 ## 本机运行
 
 本次实验使用 Windows、Python 3.14.6、Django 5.2.20 和 SQLite。以下命令适用于 PowerShell。
