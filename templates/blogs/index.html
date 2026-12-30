@@ -1,6 +1,12 @@
 {% extends 'base.html' %}{% load blog_extras %}{% block content %}
 <section id="archive" class="archive" aria-labelledby="archive-title">
-<header class="archive-heading"><div><h1 id="archive-title">博文</h1><p>{% if has_filters %}找到 {{ posts|length }} 篇文章{% else %}{{ posts|length }} 篇文章{% endif %}，按发布时间从早到晚排列</p></div><a class="archive-source" href="https://github.com/maiziding/project3-django-blog">项目源码 · GitHub</a></header>
+<header class="archive-heading">
+  <div>
+    <h1 id="archive-title">博文归档</h1>
+    <p>按发布时间，从早到晚阅读</p>
+  </div>
+  <a class="archive-source" href="https://github.com/maiziding/project3-django-blog">项目源码 · GitHub</a>
+</header>
 <form class="blog-search" method="get" action="{% url 'blogs:index' %}" role="search" aria-label="搜索和筛选博文">
 <div class="search-query">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
 <button class="button button-light" type="submit">搜索</button>
@@ -10,12 +16,28 @@
 </form>
 {% if filter_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-form-errors><p>筛选条件有误，请修改后重新查询。</p><ul>{% for field in filter_form %}{% for error in field.errors %}<li>{{ field.label }}：{{ error }}</li>{% endfor %}{% endfor %}</ul><a href="{% url 'blogs:index' %}">清除筛选</a></div>{% endif %}
 {% if needs_login %}<section class="empty-state"><h2>登录后可查看我的文章。</h2><a class="button" href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}">登录</a><a class="clear-filters" href="{% url 'blogs:index' %}">查看全部文章</a></section>
-{% else %}<div class="post-list">
+{% else %}
+{% if archive_page.paginator.count %}
+<p class="archive-range">
+  {% if has_filters %}找到{% else %}共{% endif %} {{ archive_page.paginator.count }} 篇博文
+  {% if archive_page.has_other_pages %}<span>当前第 {{ archive_page.start_index }}–{{ archive_page.end_index }} 篇</span>{% endif %}
+</p>
+{% endif %}
+<div class="post-list">
 {% for post in posts %}
-{% ifchanged post.date_added|date:'Y年n月j日' %}<h2 class="day-heading"><time datetime="{{ post.date_added|date:'Y-m-d' }}">{{ post.date_added|date:'Y年n月j日' }}</time></h2>{% endifchanged %}
+{% ifchanged post.date_added|date:'Y年n月j日' %}<h2 class="day-heading"><time datetime="{{ post.date_added|date:'Y-m-d' }}"><span>{{ post.date_added|date:'n月j日' }}</span><small>{{ post.date_added|date:'Y年' }}</small></time></h2>{% endifchanged %}
 <article class="post-entry"><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
 <p class="byline"><span>{{ post.owner.username }}</span><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'H:i' }}</time>{% if post.is_demo %}<span class="demo-label">实验示例</span>{% endif %}</p>
 <div class="post-text">{{ post.text|article_excerpt|linebreaks }}</div>
 <div class="post-actions"><a href="{{ post.get_absolute_url }}">{% if post.text|length > 280 %}阅读全文{% else %}打开文章{% endif %}</a>{% if user == post.owner %}<a href="{% url 'blogs:edit' post.pk %}">编辑文章</a>{% endif %}</div></article>
-{% empty %}<section class="empty-state"><h2>{% if has_filters %}没有找到匹配的文章。{% else %}这里还没有文章。{% endif %}</h2>{% if has_filters %}<p>可以换个关键词，或清除筛选查看全部文章。</p><a class="button button-light" href="{% url 'blogs:index' %}">清除筛选</a>{% else %}<p>登录后可以发布第一篇博文。</p><a class="button" href="{% url 'blogs:new' %}">写文章</a>{% endif %}</section>{% endfor %}</div>{% endif %}
+{% empty %}<section class="empty-state"><h2>{% if has_filters %}没有找到匹配的文章。{% else %}这里还没有文章。{% endif %}</h2>{% if has_filters %}<p>可以换个关键词，或清除筛选查看全部文章。</p><a class="button button-light" href="{% url 'blogs:index' %}">清除筛选</a>{% else %}<p>登录后可以发布第一篇博文。</p><a class="button" href="{% url 'blogs:new' %}">写文章</a>{% endif %}</section>{% endfor %}
+</div>
+{% if archive_page.has_other_pages %}
+<nav class="archive-pagination" aria-label="博文分页">
+  {% if archive_page.has_previous %}<a rel="prev" href="{% querystring page=archive_page.previous_page_number %}">上一页</a>{% endif %}
+  <span aria-current="page">第 {{ archive_page.number }} / {{ archive_page.paginator.num_pages }} 页</span>
+  {% if archive_page.has_next %}<a rel="next" href="{% querystring page=archive_page.next_page_number %}">下一页</a>{% endif %}
+</nav>
+{% endif %}
+{% endif %}
 </section>{% endblock %}

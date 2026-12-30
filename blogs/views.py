@@ -5,6 +5,7 @@ from Blog.logging import event_context
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
 from django.db.models import Q, F
 from django.utils import timezone
@@ -15,6 +16,7 @@ from .forms import article_version
 from .models import BlogPost, PublishRequest
 
 LOG = logging.getLogger('blog.events')
+ARCHIVE_PAGE_SIZE = 12
 
 @require_GET
 def index(request):
@@ -39,8 +41,16 @@ def index(request):
                 needs_login = True
     else:
         posts = posts.none()
+    # 分页在 SQL 查询之前应用，模板只读取当前页的文章。
+    paginator = Paginator(posts.order_by('date_added', 'pk'), ARCHIVE_PAGE_SIZE)
+    try:
+        page_number = max(1, int(request.GET.get('page', '1')))
+    except ValueError:
+        page_number = 1
+    page = paginator.get_page(page_number)
     return render(request, 'blogs/index.html', {
-        'posts': posts, 'filter_form': form, 'has_filters': active, 'needs_login': needs_login})
+        'posts': page.object_list, 'archive_page': page,
+        'filter_form': form, 'has_filters': active, 'needs_login': needs_login})
 
 @require_GET
 def detail(request, pk):

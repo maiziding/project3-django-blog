@@ -1,10 +1,10 @@
 # 随手记 · Django 博客
 
-随手记可以公开阅读，注册后可以发布文章，登录作者可以编辑自己的文章。首页按首次发布时间从早到晚排列，读者可以按标题、正文和文章类型查找。首页标题旁有「项目源码 · GitHub」，可直接打开[本仓库](https://github.com/maiziding/project3-django-blog)。
+随手记可以公开阅读，注册后可以发布文章，登录作者可以编辑自己的文章。首页按首次发布时间从早到晚分组，每页至多 12 篇。读者可以按标题、正文和文章类型查找，翻页会继续使用当前筛选条件。首页标题旁有「项目源码 · GitHub」，可直接打开[本仓库](https://github.com/maiziding/project3-django-blog)。
 
 | 公开首页 | 编辑冲突 |
 | --- | --- |
-| ![最新博客首页](evidence/writing_flow/latest/after-home.png) | ![同页核对两份文字](evidence/writing_flow/latest/after-conflict.png) |
+| ![最新博客首页](evidence/archive_study/after-desktop.png) | ![同页核对两份文字](evidence/writing_flow/latest/after-conflict.png) |
 
 ## 本机运行
 
@@ -41,7 +41,11 @@ python -m venv .venv
 
 浏览器草稿可以在刷新后找回，范围限于当前浏览器和账号。关闭 JavaScript 时仍可提交原生表单。详情页支持按时间翻阅和查看最后修改时间。
 
-## 验证结果
+## 归档验证
+
+固定同一批文章，比较旧版、只改排版、每页 12 篇三种方案。192 篇时，完整改造的首页响应由 82,639 字节降至 7,446 字节，文章节点由 192 减到 12，SQL 查询由 1 次增至 2 次。48 篇跨四页按顺序全部可达。最新版 76 项后端测试通过。完整数据、截图和运行方法见 [首页归档对照](evidence/archive_study/README.md)。
+
+## 写作流程验证
 
 以 `25e7bd4` 为对照，前后版本分别在临时空库启动，执行相同的发文、两标签页编辑和重复提交步骤。
 
@@ -51,7 +55,7 @@ python -m venv .venv
 | 同一表单顺序提交两次 | 两次均 302，新增两篇 | 两次均 302，新增一篇并跳转到同一详情 |
 | 空标题、他人编辑 | 服务端拒绝保存 | 空标题保留输入，他人编辑返回 403，数据库记录不变 |
 
-后端测试 **73 项通过**。浏览器另核对了后台发布、公开排序、草稿恢复、四种视口及关闭 JavaScript 后的发布。完整结果、截图和重跑步骤见 [本轮验证记录](evidence/writing_flow/latest/README.md)，历史检查见 [TESTING.md](TESTING.md)。
+该阶段 73 项后端测试通过。浏览器另核对了后台发布、公开排序、草稿恢复、四种视口及关闭 JavaScript 后的发布。完整结果、截图和重跑步骤见 [本轮验证记录](evidence/writing_flow/latest/README.md)，历史检查见 [TESTING.md](TESTING.md)。
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check

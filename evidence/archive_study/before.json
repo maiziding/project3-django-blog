@@ -1,0 +1,53 @@
+{
+  "mode": "before",
+  "rows": [
+    {
+      "posts": 0,
+      "article_nodes": 0,
+      "html_bytes": 2251,
+      "sql_queries": 1,
+      "row_limit": false
+    },
+    {
+      "posts": 12,
+      "article_nodes": 12,
+      "html_bytes": 7099,
+      "sql_queries": 1,
+      "row_limit": false
+    },
+    {
+      "posts": 13,
+      "article_nodes": 13,
+      "html_bytes": 7524,
+      "sql_queries": 1,
+      "row_limit": false
+    },
+    {
+      "posts": 48,
+      "article_nodes": 48,
+      "html_bytes": 22116,
+      "sql_queries": 1,
+      "row_limit": false
+    },
+    {
+      "posts": 192,
+      "article_nodes": 192,
+      "html_bytes": 82639,
+      "sql_queries": 1,
+      "row_limit": false
+    }
+  ],
+  "controls": {
+    "title_rows": 48
+  },
+  "desktop_viewport": [
+    1360,
+    900
+  ],
+  "mobile_viewport": [
+    390,
+    844
+  ],
+  "django": "5.2.20",
+  "python": "3.14.6"
+}
