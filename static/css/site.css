@@ -289,3 +289,14 @@ summary { cursor:pointer; min-height:44px; display:list-item; padding:8px 0; }
   .archive .day-heading small { display:inline; margin:0 0 0 8px; }
   .archive .post-entry { padding-top:12px; }
 }
+
+
+.blog-search input[type="month"] {
+  min-height:46px; max-width:100%; padding:7px 8px; color:var(--ink);
+  background:#fffef9; border:1px solid #7c9082; border-radius:3px; font:14px var(--ui);
+}
+.archive .post-entry { scroll-margin-top:12px; }
+.archive .post-entry:target h3 { text-decoration:underline; text-decoration-color:var(--link); text-underline-offset:5px; }
+.archive-mode { margin:12px 0 0; text-align:center; font-size:13px; }
+.archive-mode a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; }
+.archive-notice { color:var(--muted); font-size:14px; margin:8px 0; }

@@ -1,0 +1,473 @@
+{
+  "cases": [
+    {
+      "case": "unchanged",
+      "mode": "offset",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": null,
+      "new_x_seen": null
+    },
+    {
+      "case": "unchanged",
+      "mode": "cursor",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": null,
+      "new_x_seen": null
+    },
+    {
+      "case": "insert_before",
+      "mode": "offset",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23"
+        ],
+        [
+          "R24"
+        ]
+      ],
+      "duplicate": [
+        "R12"
+      ],
+      "missing_survivor": [],
+      "deleted": null,
+      "new_x_seen": false
+    },
+    {
+      "case": "insert_before",
+      "mode": "cursor",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": null,
+      "new_x_seen": false
+    },
+    {
+      "case": "insert_after",
+      "mode": "offset",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ],
+        [
+          "X"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": null,
+      "new_x_seen": true
+    },
+    {
+      "case": "insert_after",
+      "mode": "cursor",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ],
+        [
+          "X"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": null,
+      "new_x_seen": true
+    },
+    {
+      "case": "delete_before",
+      "mode": "offset",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [
+        "R13"
+      ],
+      "deleted": "R02",
+      "new_x_seen": null
+    },
+    {
+      "case": "delete_before",
+      "mode": "cursor",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": "R02",
+      "new_x_seen": null
+    },
+    {
+      "case": "delete_anchor",
+      "mode": "offset",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [
+        "R13"
+      ],
+      "deleted": "R12",
+      "new_x_seen": null
+    },
+    {
+      "case": "delete_anchor",
+      "mode": "cursor",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": "R12",
+      "new_x_seen": null
+    },
+    {
+      "case": "delete_after",
+      "mode": "offset",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": "R16",
+      "new_x_seen": null
+    },
+    {
+      "case": "delete_after",
+      "mode": "cursor",
+      "page_1": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "later_pages": [
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "duplicate": [],
+      "missing_survivor": [],
+      "deleted": "R16",
+      "new_x_seen": null
+    }
+  ],
+  "fixture_size": 24,
+  "page_size": 12
+}

@@ -1,0 +1,26 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "mobile_emulation": true,
+  "javascript": false,
+  "browser": "159.0.4402.72",
+  "query_restored": true,
+  "target_anchor": true,
+  "target_in_viewport": true,
+  "search_parameters": [
+    "cursor",
+    "kind",
+    "q"
+  ],
+  "return_parameters": [
+    "cursor",
+    "kind",
+    "q"
+  ],
+  "target_title": "河岸 · 石桥边的旧路牌",
+  "return_control": "返回搜索结果",
+  "month_results": 24,
+  "month_second_page": 12
+}

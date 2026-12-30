@@ -80,9 +80,9 @@ with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
     for size in [0, 12, 13, 48, 192]:
         seed(size)
         with CaptureQueriesContext(connection) as queries:
-            response = Client().get("/")
+            response = Client().get("/", {"paging": "offset"} if args.mode == "after" else {})
         assert response.status_code == 200
-        nodes = response.content.count(b'<article class="post-entry">')
+        nodes = response.content.count(b'class="post-entry"')
         assert nodes == (size if args.mode == "before" or args.layout_only else min(size, 12))
         size_results.append({"posts": size, "article_nodes": nodes, "html_bytes": len(response.content),
                              "sql_queries": len(queries), "row_limit": any("LIMIT 12" in q["sql"] for q in queries)})
@@ -103,7 +103,7 @@ with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
         filtered_ids = [int(pk) for pk in ids.findall(rendered.content)]
         expected = [x.pk for x in articles if "河岸" in x.title and not x.is_demo]
         assert len(expected) == 19 and filtered_ids == expected[12:]
-        assert client.get("/", {"page": "bad"}).content == client.get("/").content
+        assert ids.findall(client.get("/", {"page": "bad"}).content) == ids.findall(client.get("/", {"paging": "offset"}).content)
         assert [int(pk) for pk in ids.findall(client.get("/", {"page": 999}).content)] == seen[-12:]
         controls.update({"pages": 4, "unique_reachable_posts": len(set(seen)),
                          "filtered_total": len(expected), "page_2_filter_results": len(filtered_ids),
@@ -126,7 +126,7 @@ with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
                     args_browser = {"executable_path": edge} if edge.is_file() else {"channel": "msedge"}
                     browser = playwright.chromium.launch(headless=True, **args_browser)
                     page = browser.new_page(viewport={"width": 1360, "height": 900}, java_script_enabled=False)
-                    page.goto(endpoint, wait_until="load")
+                    page.goto(endpoint + ("/?paging=offset" if args.mode == "after" else "/"), wait_until="load")
                     assert page.get_by_role("link", name="项目源码 · GitHub").get_attribute("href") == \
                         "https://github.com/maiziding/project3-django-blog"
                     page.screenshot(path=out / "desktop.png")
@@ -134,11 +134,11 @@ with tempfile.TemporaryDirectory(prefix="archive-proof-") as directory:
                     page.screenshot(path=out / "mobile.png")
                     assert page.locator("html").evaluate("(el) => el.scrollWidth === innerWidth")
                     if args.mode == "after":
-                        page.goto(endpoint + "/?q=河岸&kind=normal", wait_until="load")
+                        page.goto(endpoint + "/?q=河岸&kind=normal&paging=offset", wait_until="load")
                         previous = page.get_by_role("link", name="上一页")
                         assert previous.count() == 0
                         page.get_by_role("link", name="下一页").click()
-                        assert parse_qs(urlparse(page.url).query) == {"q": ["河岸"], "kind": ["normal"], "page": ["2"]}
+                        assert parse_qs(urlparse(page.url).query) == {"q": ["河岸"], "kind": ["normal"], "paging": ["offset"], "page": ["2"]}
                         assert page.locator(".post-entry").count() == 7
                         assert page.get_by_role("link", name="下一页").count() == 0
                         page.locator(".archive-pagination").screenshot(path=out / "filtered-pagination.png")

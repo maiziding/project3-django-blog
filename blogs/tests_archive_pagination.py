@@ -30,9 +30,9 @@ class ArchivePaginationTests(TestCase):
     def test_filtered_next_link_keeps_search_and_article_type(self):
         self.posts[0].is_demo = True
         self.posts[0].save()
-        response = self.client.get(self.url, {"q": "河岸", "kind": "normal"})
+        response = self.client.get(self.url, {"q": "河岸", "kind": "normal", "paging": "offset"})
         self.assertEqual(response.context["archive_page"].paginator.count, 24)
-        self.assertContains(response, 'href="?q=%E6%B2%B3%E5%B2%B8&amp;kind=normal&amp;page=2"')
+        self.assertContains(response, 'href="?q=%E6%B2%B3%E5%B2%B8&amp;kind=normal&amp;paging=offset&amp;page=2"')
         page_two = self.client.get(self.url, {"q": "河岸", "kind": "normal", "page": 2})
         self.assertEqual([p.pk for p in page_two.context["posts"]], [p.pk for p in self.posts[13:]])
 

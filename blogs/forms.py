@@ -51,6 +51,11 @@ class BlogPostForm(forms.ModelForm):
 class BlogSearchForm(forms.Form):
     q = forms.CharField(label='搜索博文', max_length=100, required=False,
                         widget=forms.TextInput(attrs={'type': 'search', 'placeholder': '搜索标题或正文'}))
+    month = forms.DateField(
+        label='归档月份', input_formats=['%Y-%m'], required=False,
+        widget=forms.DateInput(format='%Y-%m', attrs={'type': 'month'}),
+        error_messages={'invalid': '请输入有效月份，例如 2026-12。'},
+    )
     kind = forms.ChoiceField(label='文章类型', required=False, choices=[
         ('all', '全部文章'), ('normal', '普通博文'), ('demo', '实验示例')])
     scope = forms.ChoiceField(label='作者范围', required=False, choices=[

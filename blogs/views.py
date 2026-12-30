@@ -6,6 +6,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
+from django.http import QueryDict
+from django.urls import reverse
 from django.db import IntegrityError, transaction
 from django.db.models import Q, F
 from django.utils import timezone
@@ -13,26 +15,44 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
 from .forms import BlogPostForm, BlogSearchForm, BlogDeleteForm
 from .forms import article_version
+from .archive import after_position, before_position, cursor_page
 from .models import BlogPost, PublishRequest
 
 LOG = logging.getLogger('blog.events')
 ARCHIVE_PAGE_SIZE = 12
 
+ARCHIVE_FILTER_KEYS = ('q', 'kind', 'scope', 'month')
+ARCHIVE_NAVIGATION_KEYS = (*ARCHIVE_FILTER_KEYS, 'paging', 'page', 'cursor')
+
+
+def archive_params(query, keys):
+    params = QueryDict(mutable=True)
+    for key in keys:
+        if query.get(key):
+            params[key] = query[key]
+    return params
+
+
 @require_GET
 def index(request):
     form = BlogSearchForm(request.GET)
     posts = BlogPost.objects.select_related('owner').all()
+    filters = archive_params(request.GET, ARCHIVE_FILTER_KEYS)
     needs_login = False
-    active = bool(request.GET)
+    active = bool(filters)
+    scope = 'all'
     if form.is_valid():
         query = form.cleaned_data['q']
         kind = form.cleaned_data['kind'] or 'all'
         scope = form.cleaned_data['scope'] or 'all'
-        active = bool(query or kind != 'all' or scope != 'all')
+        month = form.cleaned_data['month']
+        active = bool(query or kind != 'all' or scope != 'all' or month)
         if query:
             posts = posts.filter(Q(title__icontains=query) | Q(text__icontains=query))
         if kind in ('normal', 'demo'):
             posts = posts.filter(is_demo=kind == 'demo')
+        if month:
+            posts = posts.filter(date_added__year=month.year, date_added__month=month.month)
         if scope == 'mine':
             if request.user.is_authenticated:
                 posts = posts.filter(owner=request.user)
@@ -41,30 +61,70 @@ def index(request):
                 needs_login = True
     else:
         posts = posts.none()
-    # 分页在 SQL 查询之前应用，模板只读取当前页的文章。
-    paginator = Paginator(posts.order_by('date_added', 'pk'), ARCHIVE_PAGE_SIZE)
-    try:
-        page_number = max(1, int(request.GET.get('page', '1')))
-    except ValueError:
-        page_number = 1
-    page = paginator.get_page(page_number)
+
+    offset = request.GET.get('paging') == 'offset' or (
+        'page' in request.GET and request.GET.get('paging') != 'cursor')
+    current = filters.copy()
+    previous_url = next_url = None
+    invalid_cursor = False
+    lost_position = False
+    page = None
+    if offset:
+        current['paging'] = 'offset'
+        try:
+            number = max(1, int(request.GET.get('page', '1')))
+        except ValueError:
+            number = 1
+        page = Paginator(posts.order_by('date_added', 'pk'), ARCHIVE_PAGE_SIZE).get_page(number)
+        selected = page.object_list
+        if page.number != 1:
+            current['page'] = page.number
+    else:
+        token = request.GET.get('cursor', '')
+        cursor_scope = [filters.get(key, '') for key in ARCHIVE_FILTER_KEYS]
+        if scope == 'mine':
+            cursor_scope.append(request.user.pk)
+        selected, previous_url, next_url, invalid_cursor = cursor_page(
+            posts, token, cursor_scope, ARCHIVE_PAGE_SIZE, filters)
+        lost_position = bool(token and not invalid_cursor and not selected and form.is_valid() and not needs_login)
+        if token and not invalid_cursor:
+            current['cursor'] = token
+
+    start_url = reverse('blogs:index')
     return render(request, 'blogs/index.html', {
-        'posts': page.object_list, 'archive_page': page,
-        'filter_form': form, 'has_filters': active, 'needs_login': needs_login})
+        'posts': selected, 'archive_page': page,
+        'filter_form': form, 'has_filters': active, 'needs_login': needs_login,
+        'offset_paging': offset, 'archive_query': current.urlencode(),
+        'previous_url': previous_url, 'next_url': next_url,
+        'invalid_cursor': invalid_cursor, 'lost_position': lost_position,
+        'cursor_home': start_url + ('?' + filters.urlencode() if filters else ''),
+        'offset_home': start_url + '?' + (filters.urlencode() + '&' if filters else '') + 'paging=offset',
+    })
+
 
 @require_GET
 def detail(request, pk):
     post = get_object_or_404(BlogPost.objects.select_related('owner'), pk=pk)
-    earlier = Q(date_added__lt=post.date_added) | Q(date_added=post.date_added, pk__lt=post.pk)
-    later = Q(date_added__gt=post.date_added) | Q(date_added=post.date_added, pk__gt=post.pk)
+    earlier = before_position(post.date_added, post.pk)
+    later = after_position(post.date_added, post.pk)
     neighbours = BlogPost.objects.only('pk', 'title', 'date_added')
     previous = neighbours.filter(earlier).order_by('-date_added', '-pk').first()
     following = neighbours.filter(later).order_by('date_added', 'pk').first()
     snapshot = None
     if request.user.is_authenticated and post.owner_id == request.user.pk:
         snapshot = {'userId': request.user.pk, 'postId': post.pk, 'title': post.title, 'text': post.text}
+    return_url = reverse('blogs:index') + '#archive'
+    return_label = '返回全部文章'
+    if 'archive' in request.GET:
+        # 只重建站内归档查询，回传值不能指定跳转地址。
+        params = archive_params(QueryDict(request.GET.get('archive', '')[:2048]), ARCHIVE_NAVIGATION_KEYS)
+        query = '?' + params.urlencode() if params else ''
+        return_url = reverse('blogs:index') + query + f'#post-{post.pk}'
+        return_label = '返回搜索结果' if (params.get('q') or params.get('month')
+            or params.get('kind') in ('demo', 'normal') or params.get('scope') == 'mine') else '返回归档位置'
     return render(request, 'blogs/detail.html', {
-        'post': post, 'previous_post': previous, 'next_post': following, 'draft_snapshot': snapshot})
+        'post': post, 'previous_post': previous, 'next_post': following, 'draft_snapshot': snapshot,
+        'archive_return_url': return_url, 'archive_return_label': return_label})
 
 def publish_once(article, owner, key):
     """先在事务中登记请求，文章和登记记录一起提交。"""
