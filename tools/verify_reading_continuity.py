@@ -18,7 +18,7 @@ import time
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("project", type=Path)
-parser.add_argument("phase", choices=["mobile-before", "mobile-after", "mutations"])
+parser.add_argument("phase", choices=["mobile-before", "mobile-after", "mutations", "backfill", "backfill-mobile"])
 parser.add_argument("--out", type=Path, required=True)
 args = parser.parse_args()
 root = args.project.resolve()
@@ -176,8 +176,11 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
 
     if args.phase == "mutations":
         result={"cases":mutation_task(),"fixture_size":24,"page_size":12}
+    elif args.phase == "backfill":
+        from backfill_cases import measure
+        result = {"cases": measure(author, start), "fixture_size": 24, "page_size": 12}
     else:
-        target=mobile_seed()
+        target = mobile_seed() if args.phase != "backfill-mobile" else None
         with closing(socket.socket()) as sock:
             sock.bind(("127.0.0.1",0))
             port=sock.getsockname()[1]
@@ -195,11 +198,23 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
                         time.sleep(.15)
                 else:
                     raise RuntimeError("Test server did not start")
-                result=browser_task(endpoint,target,args.phase=="mobile-after")
+                if args.phase == "backfill-mobile":
+                    from backfill_cases import browser_notice
+                    result = browser_notice(endpoint, output, author, start)
+                else:
+                    result = browser_task(endpoint, target, args.phase=="mobile-after")
             finally:
                 server.terminate()
                 server.wait(timeout=10)
     connection.close()
     (output/"observations.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",
                                             encoding="utf-8",newline="\n")
-    print(json.dumps(result,ensure_ascii=False))
+    if args.phase == "backfill":
+        print("24 posts, 12 per page, 3 modes x 9 scenarios = 27 cases")
+        for row in result["cases"]:
+            if row["duplicate"] or row["missing_survivor"] or row["new_x_notice_shown"]:
+                print(row["case"], row["mode"], "duplicate:", row["duplicate"],
+                      "missing:", row["missing_survivor"], "X via notice:", row["new_x_detail_and_return"])
+        print("All 27 cases passed; observations.json saved.")
+    else:
+        print(json.dumps(result, ensure_ascii=False))

@@ -30,6 +30,32 @@
   {% if has_filters %}<span>按当前条件查找</span>{% endif %}
 </p>
 {% endif %}
+{% if backfill_count %}
+<section id="archive-backfill" class="archive-backfill" aria-labelledby="backfill-title">
+  <h2 id="backfill-title">已读区有 {{ backfill_count }} 篇新补录</h2>
+  <p>本次查阅开始后新增，发布时间落在本次查阅的首批文章范围内或更早。</p>
+  {% if backfill_page %}
+  <ol>
+    {% for entry in backfill_page %}
+    <li id="post-{{ entry.pk }}">
+      <a href="{{ entry.get_absolute_url }}?archive={{ backfill_query|urlencode:'' }}">{{ entry.title }}</a>
+      <time datetime="{{ entry.date_added|date:'c' }}">{{ entry.date_added|date:'Y年n月j日' }}</time>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if backfill_page.has_other_pages %}
+  <nav aria-label="补录分页" class="archive-pagination">
+    {% if backfill_page.has_previous %}<a href="{% querystring backfill=backfill_page.previous_page_number %}#archive-backfill">上一批补录</a>{% endif %}
+    <span>第 {{ backfill_page.number }} / {{ backfill_page.paginator.num_pages }} 页</span>
+    {% if backfill_page.has_next %}<a href="{% querystring backfill=backfill_page.next_page_number %}#archive-backfill">下一批补录</a>{% endif %}
+  </nav>
+  {% endif %}
+  <a href="?{{ archive_query }}#archive">收起补录，继续阅读</a>
+  {% else %}
+  <a href="{{ backfill_url }}">查看补录</a>
+  {% endif %}
+</section>
+{% endif %}
 <div class="post-list">
 {% for post in posts %}
 {% ifchanged post.date_added|date:'Y年n月j日' %}<h2 class="day-heading"><time datetime="{{ post.date_added|date:'Y-m-d' }}"><span>{{ post.date_added|date:'n月j日' }}</span><small>{{ post.date_added|date:'Y年' }}</small></time></h2>{% endifchanged %}

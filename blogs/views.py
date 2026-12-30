@@ -2,6 +2,7 @@ import logging
 from difflib import SequenceMatcher
 from uuid import uuid4
 from Blog.logging import event_context
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
@@ -22,7 +23,7 @@ LOG = logging.getLogger('blog.events')
 ARCHIVE_PAGE_SIZE = 12
 
 ARCHIVE_FILTER_KEYS = ('q', 'kind', 'scope', 'month')
-ARCHIVE_NAVIGATION_KEYS = (*ARCHIVE_FILTER_KEYS, 'paging', 'page', 'cursor')
+ARCHIVE_NAVIGATION_KEYS = (*ARCHIVE_FILTER_KEYS, 'paging', 'page', 'cursor', 'backfill')
 
 
 def archive_params(query, keys):
@@ -68,6 +69,10 @@ def index(request):
     previous_url = next_url = None
     invalid_cursor = False
     lost_position = False
+    backfill_count = 0
+    backfill_page = None
+    backfill_query = ""
+    backfill_url = ""
     page = None
     if offset:
         current['paging'] = 'offset'
@@ -84,11 +89,24 @@ def index(request):
         cursor_scope = [filters.get(key, '') for key in ARCHIVE_FILTER_KEYS]
         if scope == 'mine':
             cursor_scope.append(request.user.pk)
-        selected, previous_url, next_url, invalid_cursor = cursor_page(
-            posts, token, cursor_scope, ARCHIVE_PAGE_SIZE, filters)
+        window = cursor_page(posts, token, cursor_scope, ARCHIVE_PAGE_SIZE, filters,
+                             notice_enabled=getattr(settings, 'BLOG_ARCHIVE_BACKFILL', True))
+        selected, previous_url, next_url = window.articles, window.previous_url, window.next_url
+        invalid_cursor = window.invalid
         lost_position = bool(token and not invalid_cursor and not selected and form.is_valid() and not needs_login)
         if token and not invalid_cursor:
             current['cursor'] = token
+        if window.backfill is not None:
+            notices = Paginator(window.backfill, ARCHIVE_PAGE_SIZE)
+            backfill_count = notices.count
+            if backfill_count:
+                notice_query = current.copy()
+                notice_query['backfill'] = 1
+                backfill_url = '?' + notice_query.urlencode() + '#archive-backfill'
+                if 'backfill' in request.GET:
+                    backfill_page = notices.get_page(request.GET.get('backfill'))
+                    notice_query['backfill'] = backfill_page.number
+                    backfill_query = notice_query.urlencode()
 
     start_url = reverse('blogs:index')
     return render(request, 'blogs/index.html', {
@@ -97,6 +115,8 @@ def index(request):
         'offset_paging': offset, 'archive_query': current.urlencode(),
         'previous_url': previous_url, 'next_url': next_url,
         'invalid_cursor': invalid_cursor, 'lost_position': lost_position,
+        'backfill_count': backfill_count, 'backfill_page': backfill_page,
+        'backfill_url': backfill_url, 'backfill_query': backfill_query,
         'cursor_home': start_url + ('?' + filters.urlencode() if filters else ''),
         'offset_home': start_url + '?' + (filters.urlencode() + '&' if filters else '') + 'paging=offset',
     })

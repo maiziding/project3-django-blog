@@ -1,8 +1,12 @@
 """Navigation for an ascending, live archive ordered by date and primary key."""
 
+from dataclasses import dataclass
+
 from django.core import signing
-from django.db.models import Q
+from django.db.models import Q, QuerySet
 from django.utils.dateparse import parse_datetime
+
+from .models import BlogPost
 
 CURSOR_SALT = "blogs.archive.cursor.v1"
 
@@ -23,12 +27,30 @@ def read_cursor(token, scope):
         raise ValueError("Cursor does not match the archive query")
     date = parse_datetime(data["date"])
     pk = data["pk"]
-    if date is None or date.tzinfo is None or type(pk) is not int or pk < 1:
+    watermark = data.get("start_pk")
+    if (date is None or date.tzinfo is None or type(pk) is not int or pk < 1
+            or (watermark is not None and (type(watermark) is not int or watermark < 0))):
         raise ValueError("Invalid cursor position")
-    return data["direction"], date, pk
+    start = data.get("start_position")
+    if start is not None:
+        start_date, start_pk = start
+        start_date = parse_datetime(start_date)
+        if start_date is None or start_date.tzinfo is None or type(start_pk) is not int or start_pk < 1:
+            raise ValueError("Invalid starting position")
+        start = (start_date, start_pk)
+    return data["direction"], date, pk, watermark, start
 
 
-def cursor_page(posts, token, scope, page_size, params):
+@dataclass
+class CursorWindow:
+    articles: list[BlogPost]
+    previous_url: str | None
+    next_url: str | None
+    invalid: bool
+    backfill: QuerySet | None = None
+
+
+def cursor_page(posts, token, scope, page_size, params, *, notice_enabled):
     invalid = False
     position = None
     if token:
@@ -37,13 +59,23 @@ def cursor_page(posts, token, scope, page_size, params):
         except (signing.BadSignature, ValueError, OverflowError, TypeError, KeyError):
             invalid = True
 
+    watermark = position[3] if position else None
+    if notice_enabled and watermark is None:
+        # Use the global primary-key high-water mark, including posts outside the filter.
+        watermark = BlogPost.objects.order_by("-pk").values_list("pk", flat=True).first() or 0
+
+    starting_position = position[4] if position else None
     reverse = bool(position and position[0] == "before")
     if reverse:
-        window = posts.filter(before_position(*position[1:])).order_by("-date_added", "-pk")
+        window = posts.filter(before_position(*position[1:3])).order_by("-date_added", "-pk")
     elif position:
-        window = posts.filter(after_position(*position[1:])).order_by("date_added", "pk")
+        window = posts.filter(after_position(*position[1:3])).order_by("date_added", "pk")
     else:
+        # A record created between the watermark query and the first-page query
+        # must not be shown on page one and then announced as a new backfill.
         window = posts.order_by("date_added", "pk")
+        if notice_enabled:
+            window = window.filter(pk__lte=watermark)
     selected = list(window[:page_size + 1])
     has_extra = len(selected) > page_size
     selected = selected[:page_size]
@@ -54,13 +86,17 @@ def cursor_page(posts, token, scope, page_size, params):
         query = params.copy()
         query["cursor"] = signing.dumps({
             "direction": direction, "date": article.date_added.isoformat(), "pk": article.pk,
-            "scope": scope,
+            "scope": scope, "start_pk": watermark,
+            "start_position": ([starting_position[0].isoformat(), starting_position[1]]
+                               if starting_position else None),
         }, salt=CURSOR_SALT)
         return "?" + query.urlencode()
 
     previous_url = next_url = None
     if selected:
         first, last = selected[0], selected[-1]
+        if starting_position is None and not position and notice_enabled:
+            starting_position = (last.date_added, last.pk)
         has_previous = has_extra if reverse else bool(position and posts.filter(
             before_position(first.date_added, first.pk)).exists())
         has_next = bool(posts.filter(after_position(last.date_added, last.pk)).exists()) if reverse else has_extra
@@ -68,4 +104,11 @@ def cursor_page(posts, token, scope, page_size, params):
             previous_url = link("before", first)
         if has_next:
             next_url = link("after", last)
-    return selected, previous_url, next_url, invalid
+
+    backfill = None
+    if notice_enabled and starting_position and position and not reverse:
+        # Keep the first-page boundary fixed, so an article already returned
+        # in the forward stream does not reappear here as its cursor moves.
+        backfill = posts.filter(pk__gt=watermark).filter(
+            ~after_position(*starting_position)).order_by("date_added", "pk")
+    return CursorWindow(selected, previous_url, next_url, invalid, backfill)

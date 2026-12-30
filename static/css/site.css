@@ -300,3 +300,11 @@ summary { cursor:pointer; min-height:44px; display:list-item; padding:8px 0; }
 .archive-mode { margin:12px 0 0; text-align:center; font-size:13px; }
 .archive-mode a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; }
 .archive-notice { color:var(--muted); font-size:14px; margin:8px 0; }
+
+
+.archive-backfill { margin:1rem 0; padding:.85rem 1rem; border-inline-start:3px solid var(--link); background:#ecf2ef; }
+.archive-backfill h2 { margin:0 0 .35rem; font-size:1rem; color:var(--ink); }
+.archive-backfill a { text-decoration:underline; text-underline-offset:.2em; }
+.archive-backfill ol { margin:.65rem 0; padding-inline-start:1.45rem; }
+.archive-backfill time { color:var(--muted); font-size:.85rem; margin-inline-start:.65rem; }
+.archive-backfill li:target { outline:2px solid var(--link); outline-offset:4px; }

@@ -1,0 +1,1223 @@
+{
+  "cases": [
+    {
+      "case": "unchanged",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "unchanged",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "unchanged",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "insert_before",
+      "mode": "offset",
+      "duplicate": [
+        "R12"
+      ],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23"
+        ],
+        [
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "insert_before",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "insert_before",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": true,
+      "new_x_detail_and_return": true,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "insert_after",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": true,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ],
+        [
+          "X"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "insert_after",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": true,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ],
+        [
+          "X"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "insert_after",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": true,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ],
+        [
+          "X"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "case": "delete_before",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [
+        "R13"
+      ],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R02",
+      "query_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "delete_before",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R02",
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "delete_before",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R02",
+      "query_counts": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "delete_anchor",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [
+        "R13"
+      ],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R12",
+      "query_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "delete_anchor",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R12",
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "delete_anchor",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R12",
+      "query_counts": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "delete_after",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R16",
+      "query_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "delete_after",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R16",
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "delete_after",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R16",
+      "query_counts": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "mixed",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R02",
+      "query_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "mixed",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R02",
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "mixed",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": true,
+      "new_x_detail_and_return": true,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": "R02",
+      "query_counts": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": "equal_time",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": true,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "X",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23"
+        ],
+        [
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "equal_time",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": true,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "X",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23"
+        ],
+        [
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "case": "equal_time",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": true,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "X",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23"
+        ],
+        [
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "case": "filter_miss",
+      "mode": "offset",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "case": "filter_miss",
+      "mode": "cursor",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "filter_miss",
+      "mode": "cursor_notice",
+      "duplicate": [],
+      "missing_survivor": [],
+      "new_x_in_main": false,
+      "new_x_notice_shown": false,
+      "new_x_detail_and_return": false,
+      "pages": [
+        [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12"
+        ],
+        [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24"
+        ]
+      ],
+      "deleted": null,
+      "query_counts": [
+        2,
+        3
+      ]
+    }
+  ],
+  "fixture_size": 24,
+  "page_size": 12
+}

@@ -26,7 +26,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe manage.py seed_demo --username 你的用户名
 ```
 
-升级已有项目时，先备份 SQLite 文件，再执行迁移并重启本机服务。迁移 0004 新增发布请求表。仓库中的演示截图使用实验账号。
+升级已有项目时，先备份 SQLite 文件，再执行迁移并重启本机服务。迁移 0004 新增发布请求表，0005 使管理员可在新增文章时填写原发布时间。仓库中的演示截图使用实验账号。
 
 ## 实验要求与实现
 
@@ -41,7 +41,20 @@ python -m venv .venv
 
 浏览器草稿可以在刷新后找回，范围限于当前浏览器和账号。关闭 JavaScript 时仍可提交原生表单。详情页支持按时间翻阅和查看最后修改时间。
 
-## 手机查找与动态翻页
+## 复验旧文补录
+
+管理员在 Django 后台新增文章时，可选填“补录发布时间”。留空时以当前时间发布，编辑已有文章时发布时间固定。前台默认按发布时间和主键连续翻页。查阅开始后新增、排序落在此次首批文章末尾及以前的匹配记录，从下一页的“查看补录”入口打开。收起补录后继续当前列表。普通分页入口保留用于对照。
+
+使用同一关键词、升序排序及每页 12 篇，比较普通分页、游标分页、带补录提示的游标分页。9 个增删条件共 27 组，普通分页在 1 个条件重复 R12、在 2 个条件漏读 R13。两种游标方案都避免了这些错位，只有提示方案能从当前查阅流程找到前置补录 X。结论适用于保留原排序键的受控用例。
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test blogs accounts
+.\.venv\Scripts\python.exe -X utf8 tools/verify_reading_continuity.py . backfill --out .\backfill-run
+```
+
+复验程序生成 24 篇实验文章，在临时 SQLite 库中执行，不影响本机博客的数据。输出目录须为新目录。86 项后端测试通过。逐页编号、SQL 查询计数和浏览器步骤见[旧文补录实验](evidence/backfill_notice/README.md)。旧版和新版的手机旧文返回对照见[连续阅读复验](evidence/reading_continuity/README.md)。
+
+## 手机查找与动态翻页（上一阶段）
 
 移动浏览器的核验任务是搜索旧文、打开第二页的一篇文章，再从详情返回。新版保留结果与原文章锚点，增加月份查找。游标按发布时间和文章主键继续取下一段。普通分页对照仍可在首页切换。
 
@@ -78,6 +91,7 @@ python -m venv .venv
 | [blogs/](blogs/) | 文章、表单、权限、写入规则和测试 |
 | [accounts/](accounts/) | 登录、注册和退出 |
 | [templates/](templates/) 与 [static/](static/) | 阅读页、写作页、预览和本地草稿 |
+| [tools/verify_reading_continuity.py](tools/verify_reading_continuity.py) | 复验查找、返回与三种分页 |
 | [tools/verify_writing_flow.py](tools/verify_writing_flow.py) | 使用临时数据库运行浏览器用例 |
 
 本地数据库、虚拟环境、运行日志和开发密钥由运行环境生成。README 中的运行方式适用于本机开发。

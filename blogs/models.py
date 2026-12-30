@@ -7,7 +7,7 @@ from django.db.models import F
 class BlogPost(models.Model):
     title = models.CharField('标题', max_length=160)
     text = models.TextField('正文', max_length=20000)
-    date_added = models.DateTimeField('创建时间', auto_now_add=True, db_index=True)
+    date_added = models.DateTimeField('发布时间', default=timezone.now, editable=False, db_index=True)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                               related_name='blog_posts', verbose_name='作者')
 

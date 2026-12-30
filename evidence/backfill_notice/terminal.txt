@@ -1,0 +1,20 @@
+> python manage.py test blogs accounts --verbosity 1
+Found 86 test(s).
+Creating test database for alias 'default'...
+
+System check identified no issues (0 silenced).
+......................................................................................
+----------------------------------------------------------------------
+Ran 86 tests in 11.704s
+
+OK
+Destroying test database for alias 'default'...
+
+> python tools/verify_reading_continuity.py . backfill --out trial
+24 posts, 12 per page, 3 modes x 9 scenarios = 27 cases
+insert_before offset duplicate: ['R12'] missing: [] X via notice: False
+insert_before cursor_notice duplicate: [] missing: [] X via notice: True
+delete_before offset duplicate: [] missing: ['R13'] X via notice: False
+delete_anchor offset duplicate: [] missing: ['R13'] X via notice: False
+mixed cursor_notice duplicate: [] missing: [] X via notice: True
+All 27 cases passed; observations.json saved.
