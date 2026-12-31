@@ -36,7 +36,7 @@
 {% if backfill_count %}
 <section id="archive-backfill" class="archive-backfill" aria-labelledby="backfill-title">
   <h2 id="backfill-title">已读区有 {{ backfill_count }} 篇新补录</h2>
-  <p>本次查阅开始后新增，发布时间落在本次查阅的首批文章范围内或更早。</p>
+  <p>这些旧文在查阅期间补录，发布时间落在已翻过的范围内。</p>
   {% if backfill_page %}
   <ol>
     {% for entry in backfill_page %}

@@ -38,7 +38,10 @@ def read_cursor(token, scope):
         if start_date is None or start_date.tzinfo is None or type(start_pk) is not int or start_pk < 1:
             raise ValueError("Invalid starting position")
         start = (start_date, start_pk)
-    return data["direction"], date, pk, watermark, start
+    page_watermark = data.get("page_pk")
+    if page_watermark is not None and (type(page_watermark) is not int or page_watermark < 0):
+        raise ValueError("Invalid page watermark")
+    return data["direction"], date, pk, watermark, start, page_watermark
 
 
 @dataclass
@@ -60,9 +63,12 @@ def cursor_page(posts, token, scope, page_size, params, *, notice_enabled):
             invalid = True
 
     watermark = position[3] if position else None
-    if notice_enabled and watermark is None:
-        # Use the global primary-key high-water mark, including posts outside the filter.
-        watermark = BlogPost.objects.order_by("-pk").values_list("pk", flat=True).first() or 0
+    page_watermark = None
+    if notice_enabled:
+        # Capture the insertion boundary before selecting the articles for this page.
+        page_watermark = BlogPost.objects.order_by("-pk").values_list("pk", flat=True).first() or 0
+        if watermark is None:
+            watermark = page_watermark
 
     starting_position = position[4] if position else None
     reverse = bool(position and position[0] == "before")
@@ -74,8 +80,8 @@ def cursor_page(posts, token, scope, page_size, params, *, notice_enabled):
         # A record created between the watermark query and the first-page query
         # must not be shown on page one and then announced as a new backfill.
         window = posts.order_by("date_added", "pk")
-        if notice_enabled:
-            window = window.filter(pk__lte=watermark)
+    if page_watermark is not None:
+        window = window.filter(pk__lte=page_watermark)
     selected = list(window[:page_size + 1])
     has_extra = len(selected) > page_size
     selected = selected[:page_size]
@@ -86,7 +92,7 @@ def cursor_page(posts, token, scope, page_size, params, *, notice_enabled):
         query = params.copy()
         query["cursor"] = signing.dumps({
             "direction": direction, "date": article.date_added.isoformat(), "pk": article.pk,
-            "scope": scope, "start_pk": watermark,
+            "scope": scope, "start_pk": watermark, "page_pk": page_watermark,
             "start_position": ([starting_position[0].isoformat(), starting_position[1]]
                                if starting_position else None),
         }, salt=CURSOR_SALT)
@@ -107,8 +113,10 @@ def cursor_page(posts, token, scope, page_size, params, *, notice_enabled):
 
     backfill = None
     if notice_enabled and starting_position and position and not reverse:
-        # Keep the first-page boundary fixed, so an article already returned
-        # in the forward stream does not reappear here as its cursor moves.
-        backfill = posts.filter(pk__gt=watermark).filter(
-            ~after_position(*starting_position)).order_by("date_added", "pk")
+        # Also include rows inserted after the page we just crossed was selected.
+        # Its watermark excludes rows already eligible for that page.
+        earlier = Q(pk__gt=watermark) & ~after_position(*starting_position)
+        if position[5] is not None:
+            earlier |= Q(pk__gt=position[5]) & ~after_position(*position[1:3])
+        backfill = posts.filter(earlier).order_by("date_added", "pk")
     return CursorWindow(selected, previous_url, next_url, invalid, backfill)

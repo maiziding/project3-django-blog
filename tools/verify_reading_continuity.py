@@ -18,7 +18,7 @@ import time
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("project", type=Path)
-parser.add_argument("phase", choices=["mobile-before", "mobile-after", "mutations", "backfill", "backfill-mobile"])
+parser.add_argument("phase", choices=["mobile-before", "mobile-after", "mutations", "backfill", "backfill-mobile", "backfill-direct-mobile"])
 parser.add_argument("--out", type=Path, required=True)
 args = parser.parse_args()
 root = args.project.resolve()
@@ -180,7 +180,8 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
         from backfill_cases import measure
         result = {"cases": measure(author, start), "fixture_size": 24, "page_size": 12}
     else:
-        target = mobile_seed() if args.phase != "backfill-mobile" else None
+        notice_phases = ("backfill-mobile", "backfill-direct-mobile")
+        target = None if args.phase in notice_phases else mobile_seed()
         with closing(socket.socket()) as sock:
             sock.bind(("127.0.0.1",0))
             port=sock.getsockname()[1]
@@ -198,9 +199,10 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
                         time.sleep(.15)
                 else:
                     raise RuntimeError("Test server did not start")
-                if args.phase == "backfill-mobile":
+                if args.phase in notice_phases:
                     from backfill_cases import browser_notice
-                    result = browser_notice(endpoint, output, author, start)
+                    result = browser_notice(endpoint, output, author, start,
+                                            late=args.phase == "backfill-direct-mobile")
                 else:
                     result = browser_task(endpoint, target, args.phase=="mobile-after")
             finally:

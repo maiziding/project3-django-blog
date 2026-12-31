@@ -18,11 +18,11 @@ CASES = ("unchanged", "insert_before", "insert_after", "delete_before",
 START_URL = "/?q=%E6%B2%B3%E5%B2%B8"
 
 
-def seed(author, start):
+def seed(author, start, count=24):
     BlogPost.objects.all().delete()
     rows = BlogPost.objects.bulk_create([
         BlogPost(owner=author, title=f"河岸 · R{n:02d}", text="旧石桥边的归档实验记录。")
-        for n in range(1, 25)
+        for n in range(1, count + 1)
     ])
     for index, row in enumerate(rows):
         row.date_added = start + timedelta(minutes=(index + 1) // 2)
@@ -125,25 +125,39 @@ def measure(author, start):
     return results
 
 
-def browser_notice(endpoint, output, author, start):
+def browser_notice(endpoint, output, author, start, *, late=False):
     import os
     from pathlib import Path
     from playwright.sync_api import sync_playwright
 
-    rows = seed(author, start)
+    rows = seed(author, start, count=36 if late else 24)
+    viewport = {"width": 320 if late else 390, "height": 844}
     with sync_playwright() as playwright:
         edge = Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe"
         opts = {"executable_path": edge} if edge.is_file() else {"channel": "msedge"}
         browser = playwright.chromium.launch(headless=True, **opts)
-        page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True,
+        page = browser.new_page(viewport=viewport, is_mobile=True,
                                 has_touch=True, device_scale_factor=1, java_script_enabled=False)
-        page.goto(endpoint + START_URL)
+        page.goto(endpoint + START_URL + ("&month=2026-12" if late else ""))
+        next_page = page.get_by_role("link", name="下一页")
+        if late:
+            next_page.tap()
+            assert page.locator(".post-list article").first.get_attribute("id") == f"post-{rows[12].pk}"
         with ThreadPoolExecutor(max_workers=1) as executor:
-            _, inserted = executor.submit(mutate, "insert_before", rows, author, start).result()
+            if late:
+                inserted = executor.submit(
+                    BlogPost.objects.create, owner=author, title="河岸 · 第二页补录 X",
+                    text="补在已读的 R18 与 R19 之间。",
+                    date_added=rows[17].date_added + timedelta(seconds=30),
+                ).result()
+            else:
+                _, inserted = executor.submit(mutate, "insert_before", rows, author, start).result()
         page.get_by_role("link", name="下一页").tap()
         page.get_by_role("heading", name="已读区有 1 篇新补录").wait_for()
         primary = page.locator(".post-list article").evaluate_all("(nodes) => nodes.map(n => n.id)")
-        assert primary[0] == f"post-{rows[12].pk}"
+        assert primary[0] == f"post-{rows[24 if late else 12].pk}"
+        assert f"post-{inserted.pk}" not in primary
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         page.screenshot(path=output / "notice-mobile.png")
         page.get_by_role("link", name="查看补录").tap()
         page.get_by_role("link", name=inserted.title).wait_for()
@@ -154,11 +168,16 @@ def browser_notice(endpoint, output, author, start):
         page.get_by_role("link", name="返回搜索结果").first.tap()
         page.wait_for_url(lambda url: urlsplit(url).fragment == f"post-{inserted.pk}")
         page.get_by_role("link", name=inserted.title).wait_for()
+        if late:
+            assert "month=2026-12" in page.url
         page.screenshot(path=output / "returned-mobile.png")
         page.get_by_role("link", name="收起补录，继续阅读").tap()
         page.wait_for_url(lambda url: urlsplit(url).fragment == "archive")
         assert page.locator(".post-list article").evaluate_all("(nodes) => nodes.map(n => n.id)") == primary
         version = browser.version
         browser.close()
-        return {"viewport": [390, 844], "touch_emulation": True, "javascript": False,
-                "browser": version, "returned_to_post": True, "same_primary_ids": True}
+        return {"viewport": list(viewport.values()), "touch_emulation": True, "javascript": False,
+                "browser": version, "original_articles": len(rows),
+                "inserted_between": ["R18", "R19"] if late else None,
+                "opened_from_notice": True, "no_horizontal_overflow": True,
+                "returned_to_post": True, "same_primary_ids": True}

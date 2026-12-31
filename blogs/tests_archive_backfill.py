@@ -70,7 +70,7 @@ class BackfillNoticeTests(TestCase):
         self.assertEqual(list(remaining.context["backfill_page"]), inserts[12:])
         self.assertEqual(list(remaining.context["posts"]), self.items[12:])
 
-    def test_second_page_backfill_requires_restarting_the_search(self):
+    def test_second_page_backfill_can_be_opened_without_restarting_the_search(self):
         filters = {"q": "河岸", "month": "2026-12", "kind": "normal", "scope": "mine"}
         self.client.force_login(self.author)
         BlogPost.objects.bulk_create([
@@ -93,8 +93,14 @@ class BackfillNoticeTests(TestCase):
         third = self.client.get("/" + next_link(second))
         self.assertEqual(len(third.context["posts"]), 12)
         self.assertEqual(third.context["posts"][0].title, "河岸记录 24")
-        self.assertNotContains(third, item.title)
-        self.assertEqual(third.context["backfill_count"], 0)
+        self.assertNotIn(item, third.context["posts"])
+        self.assertEqual(third.context["backfill_count"], 1)
+        shown = self.client.get("/" + third.context["backfill_url"].split("#")[0])
+        self.assertEqual(list(shown.context["backfill_page"]), [item])
+        detail = self.client.get(item.get_absolute_url(), {"archive": shown.context["backfill_query"]})
+        returned = self.client.get(detail.context["archive_return_url"].split("#")[0])
+        self.assertEqual(list(returned.context["backfill_page"]), [item])
+        self.assertEqual(list(returned.context["posts"]), list(third.context["posts"]))
 
         self.assertContains(third, "重新搜索当前条件")
         link = re.search(r'class="archive-restart" href="([^"]+)"', third.content.decode())

@@ -13,7 +13,7 @@
 .\.venv\Scripts\python.exe -X utf8 tools/verify_reading_continuity.py . backfill-mobile --out .\backfill-mobile-run
 ```
 
-提示的时间范围固定在首批文章末尾，移动的主游标照常向前读。这样，第二页已读到的新文不会在第三页被误报为补录。此机制没有为每位读者保存长期阅读状态，也不捕捉之后插入到第二页或更后已跨过区间的文章。
+以下为报告提交 `cef318e` 的原始边界记录。该提交的提示时间范围固定在首批文章末尾，移动的主游标照常向前读。这样，第二页已读到的新文不会在第三页被误报为补录。此机制没有为每位读者保存长期阅读状态，也不捕捉之后插入到第二页或更后已跨过区间的文章。
 
 ## 第二批之后的覆盖边界
 
@@ -23,4 +23,12 @@
 .\.venv\Scripts\python.exe manage.py test blogs.tests_archive_backfill.BackfillNoticeTests.test_second_page_backfill_requires_restarting_the_search --verbosity 2
 ```
 
-[单项运行输出](second-page-boundary.txt)
+[旧版单项运行输出](second-page-boundary.txt)
+
+## 36 篇补录直达复验
+
+在当前实现中，读完第 2 页后于 R18 和 R19 之间补入 X，第 3 页仍从 R25 开始。点击「查看补录」即可进入 X 的详情，返回时定位到 X，收起提示后主列表顺序一致。320 × 844 的 Edge 触控视口在关闭 JavaScript 时完成了这条路径，页面无横向溢出。
+
+- [结构化验收结果](direct-mobile-observations.json)
+- [展开补录截图](direct-mobile-expanded.png)
+- [详情返回截图](direct-mobile-returned.png)
