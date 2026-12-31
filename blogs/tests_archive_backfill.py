@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from html import unescape
+from urllib.parse import parse_qs, urlsplit
 import re
 
 from django.contrib.auth import get_user_model
@@ -70,7 +71,8 @@ class BackfillNoticeTests(TestCase):
         self.assertEqual(list(remaining.context["posts"]), self.items[12:])
 
     def test_second_page_backfill_requires_restarting_the_search(self):
-        start_url = "/?q=河岸"
+        filters = {"q": "河岸", "month": "2026-12", "kind": "normal", "scope": "mine"}
+        self.client.force_login(self.author)
         BlogPost.objects.bulk_create([
             BlogPost(owner=self.author, title=f"河岸记录 {i:02d}", text="原文",
                      date_added=self.date + timedelta(days=1))
@@ -80,7 +82,8 @@ class BackfillNoticeTests(TestCase):
         BlogPost.objects.filter(pk__in=[post.pk for post in self.items[18:]]).update(
             date_added=self.date + timedelta(hours=1)
         )
-        first = self.client.get(start_url)
+        first = self.client.get("/", filters)
+        self.assertNotContains(first, "重新搜索当前条件")
         second = self.client.get("/" + next_link(first))
         self.assertEqual([p.pk for p in second.context["posts"]], [p.pk for p in self.items[12:]])
         item = BlogPost.objects.create(
@@ -93,6 +96,13 @@ class BackfillNoticeTests(TestCase):
         self.assertNotContains(third, item.title)
         self.assertEqual(third.context["backfill_count"], 0)
 
-        restarted = self.client.get(start_url)
+        self.assertContains(third, "重新搜索当前条件")
+        link = re.search(r'class="archive-restart" href="([^"]+)"', third.content.decode())
+        self.assertIsNotNone(link)
+        restart_url = urlsplit(unescape(link[1]))
+        self.assertEqual(restart_url.fragment, "archive")
+        self.assertEqual(parse_qs(restart_url.query), {key: [value] for key, value in filters.items()})
+
+        restarted = self.client.get(restart_url._replace(fragment="").geturl())
         fresh_second = self.client.get("/" + next_link(restarted))
         self.assertIn(item, fresh_second.context["posts"])

@@ -370,3 +370,6 @@ main { border-radius:15px; box-shadow:0 8px 28px #193b5212; }
   .archive-heading { padding:12px; }
   .archive-source { font-size:11px; }
 }
+
+.archive-restart-row { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
+.archive-restart { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; }

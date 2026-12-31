@@ -30,6 +30,9 @@
   {% if has_filters %}<span>按当前条件查找</span>{% endif %}
 </p>
 {% endif %}
+{% if show_archive_restart %}
+<p class="archive-notice archive-restart-row"><a class="archive-restart" href="{{ cursor_home }}#archive">重新搜索当前条件</a><span>从第 1 页重新查阅补录的旧文。</span></p>
+{% endif %}
 {% if backfill_count %}
 <section id="archive-backfill" class="archive-backfill" aria-labelledby="backfill-title">
   <h2 id="backfill-title">已读区有 {{ backfill_count }} 篇新补录</h2>

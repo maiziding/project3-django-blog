@@ -114,6 +114,7 @@ def index(request):
         'filter_form': form, 'has_filters': active, 'needs_login': needs_login,
         'offset_paging': offset, 'archive_query': current.urlencode(),
         'previous_url': previous_url, 'next_url': next_url,
+        'show_archive_restart': bool(current.get('cursor') and selected),
         'invalid_cursor': invalid_cursor, 'lost_position': lost_position,
         'backfill_count': backfill_count, 'backfill_page': backfill_page,
         'backfill_url': backfill_url, 'backfill_query': backfill_query,
