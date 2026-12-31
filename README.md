@@ -42,9 +42,20 @@ Edge 与 Chrome 的独立会话已实测跨浏览器收藏同步、不同账号�
 | 19-5 作者权限 | 登录 B，访问 A 的编辑地址，然后重新打开文章详情。 | 编辑地址返回 403，原文仍可公开阅读。直接提交编辑请求的拒绝行为由后端测试覆盖。 |
 | 补录后的重新搜索 | 保留关键词和月份，翻到下一页后点「重新搜索当前条件」。 | 回到该组筛选的第 1 页，可重新翻页查阅后补入已读区的文章。 |
 
-当前代码包含 101 项后端测试，运行入口为 `.\.venv\Scripts\python.exe manage.py test blogs accounts`。下方「作业复验」锁定的是报告中的实验提交。
+## 最新版验收
 
-## 作业复验
+先按「本机运行」克隆并安装锁定依赖，在项目根目录执行以下命令。浏览器验收另需安装 Microsoft Edge 和 Google Chrome。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install playwright==1.66.0
+.\.venv\Scripts\python.exe -X utf8 tools/verify_submission.py --out .\submission-check --browser
+```
+
+去掉 `--browser` 可运行迁移一致性检查、102 项 Django 测试、27 组分页对照与 48 篇跨页反例。完整命令还会跑 320 × 844 模拟触屏验收，以及 Edge、Chrome 独立会话中的草稿和收藏验收。脚本使用临时数据库，输出每步日志、原始 JSON 和浏览器截图。任一步失败时返回非零退出码。再次运行请使用新的输出目录。
+
+48 篇反例中，读完第 2 页后于 R18、R19 之间补录 X。跳过第 3 页的提示后，第 4 页的未读补录数从旧版的 0 变为新版的 1。两种模式的主列表均完整返回原有 48 篇。打开 X 后返回原位，X 从未读计数中移除。同一筛选和浏览器会话可保留未打开的补录，新查阅另计。升级已有数据库时，先执行 `manage.py migrate` 应用 0009。见[实测证据](evidence/backfill_retention/README.md)。
+
+## 作业复验（历史基线）
 
 下面的命令在 Windows PowerShell 下运行，使用 Python 3.14.6。从尚未包含 `blog-review` 的目录开始。
 

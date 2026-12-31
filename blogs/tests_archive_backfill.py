@@ -99,7 +99,8 @@ class BackfillNoticeTests(TestCase):
         self.assertEqual(list(shown.context["backfill_page"]), [item])
         detail = self.client.get(item.get_absolute_url(), {"archive": shown.context["backfill_query"]})
         returned = self.client.get(detail.context["archive_return_url"].split("#")[0])
-        self.assertEqual(list(returned.context["backfill_page"]), [item])
+        self.assertEqual(returned.context["opened_supplement"], item)
+        self.assertEqual(returned.context["backfill_count"], 0)
         self.assertEqual(list(returned.context["posts"]), list(third.context["posts"]))
 
         self.assertContains(third, "重新搜索当前条件")
@@ -112,3 +113,11 @@ class BackfillNoticeTests(TestCase):
         restarted = self.client.get(restart_url._replace(fragment="").geturl())
         fresh_second = self.client.get("/" + next_link(restarted))
         self.assertIn(item, fresh_second.context["posts"])
+
+    def test_unopened_backfill_survives_another_page_and_opening_clears_it(self):
+        from tools.backfill_cases import measure_retention
+
+        previous, current = measure_retention(self.author, self.date)["comparison"]
+        self.assertEqual(previous["page_4_unopened"], 0)
+        self.assertEqual(current["page_4_unopened"], 1)
+        self.assertEqual(current["unopened_after_open"], 0)

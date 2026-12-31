@@ -6,25 +6,27 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.signing import BadSignature
 from django.core.paginator import Paginator
 from django.http import Http404, HttpResponseBadRequest, QueryDict
 from django.urls import reverse
 from django.db import IntegrityError, transaction
 from django.db.models import Q, F
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 from .forms import BlogPostForm, BlogSearchForm, BlogDeleteForm
 from .forms import article_version
-from .archive import after_position, before_position, cursor_page
-from .models import AccountDraft, BlogPost, PublishRequest, SavedArticle
+from .archive import after_position, before_position, cursor_page, read_cursor
+from .models import AccountDraft, ArchiveSupplement, BlogPost, PublishRequest, SavedArticle
 
 LOG = logging.getLogger('blog.events')
 ARCHIVE_PAGE_SIZE = 12
 
 ARCHIVE_FILTER_KEYS = ('q', 'kind', 'scope', 'month')
-ARCHIVE_NAVIGATION_KEYS = (*ARCHIVE_FILTER_KEYS, 'paging', 'page', 'cursor', 'backfill')
+ARCHIVE_NAVIGATION_KEYS = (*ARCHIVE_FILTER_KEYS, 'paging', 'page', 'cursor', 'backfill', 'backfill_seen')
 
 
 def archive_params(query, keys):
@@ -33,6 +35,20 @@ def archive_params(query, keys):
         if query.get(key):
             params[key] = query[key]
     return params
+
+
+def archive_scope(params, user):
+    scope = [params.get(key, '') for key in ARCHIVE_FILTER_KEYS]
+    if params.get('scope') == 'mine':
+        scope.append(user.pk)
+    return scope
+
+
+def archive_reader(request, *, create=False):
+    secret = request.session.get('archive_reader')
+    if not secret and create:
+        secret = request.session['archive_reader'] = uuid4().hex
+    return salted_hmac('blogs.archive-reader', secret).hexdigest() if secret else None
 
 
 @require_GET
@@ -71,6 +87,7 @@ def index(request):
     invalid_cursor = False
     lost_position = False
     backfill_count = 0
+    opened_supplement = None
     backfill_page = None
     backfill_query = ""
     backfill_url = ""
@@ -87,11 +104,13 @@ def index(request):
             current['page'] = page.number
     else:
         token = request.GET.get('cursor', '')
-        cursor_scope = [filters.get(key, '') for key in ARCHIVE_FILTER_KEYS]
-        if scope == 'mine':
-            cursor_scope.append(request.user.pk)
-        window = cursor_page(posts, token, cursor_scope, ARCHIVE_PAGE_SIZE, filters,
-                             notice_enabled=getattr(settings, 'BLOG_ARCHIVE_BACKFILL', True))
+        notice_enabled = getattr(settings, 'BLOG_ARCHIVE_BACKFILL', True)
+        keep_supplements = getattr(settings, 'BLOG_ARCHIVE_RETAIN_SUPPLEMENTS', True)
+        reader = None
+        if notice_enabled and keep_supplements and form.is_valid() and not needs_login:
+            reader = archive_reader(request, create=True)
+        window = cursor_page(posts, token, archive_scope(filters, request.user), ARCHIVE_PAGE_SIZE, filters,
+                             notice_enabled=notice_enabled, reader=reader)
         selected, previous_url, next_url = window.articles, window.previous_url, window.next_url
         invalid_cursor = window.invalid
         lost_position = bool(token and not invalid_cursor and not selected and form.is_valid() and not needs_login)
@@ -100,11 +119,16 @@ def index(request):
         if window.backfill is not None:
             notices = Paginator(window.backfill, ARCHIVE_PAGE_SIZE)
             backfill_count = notices.count
+            notice_query = current.copy()
+            notice_query['backfill'] = 1
             if backfill_count:
-                notice_query = current.copy()
-                notice_query['backfill'] = 1
                 backfill_url = '?' + notice_query.urlencode() + '#archive-backfill'
-                if 'backfill' in request.GET:
+            if 'backfill' in request.GET:
+                seen = request.GET.get('backfill_seen', '')
+                if window.trail and seen.isascii() and seen.isdecimal() and len(seen) <= 18:
+                    opened_supplement = posts.filter(pk__in=ArchiveSupplement.objects.filter(
+                        trail=window.trail, opened=True, article_id=int(seen)).values('article_id')).first()
+                if backfill_count:
                     backfill_page = notices.get_page(request.GET.get('backfill'))
                     notice_query['backfill'] = backfill_page.number
                     backfill_query = notice_query.urlencode()
@@ -148,6 +172,7 @@ def index(request):
         'show_archive_restart': bool(current.get('cursor') and selected),
         'invalid_cursor': invalid_cursor, 'lost_position': lost_position,
         'backfill_count': backfill_count, 'backfill_page': backfill_page,
+        'opened_supplement': opened_supplement,
         'backfill_url': backfill_url, 'backfill_query': backfill_query,
         'cursor_home': start_url + ('?' + filters.urlencode() if filters else ''),
         'offset_home': start_url + '?' + (filters.urlencode() + '&' if filters else '') + 'paging=offset',
@@ -170,7 +195,16 @@ def detail(request, pk):
     neighbour_query = ''
     if 'archive' in request.GET:
         # 只重建站内归档查询，回传值不能指定跳转地址。
-        params = archive_params(QueryDict(request.GET.get('archive', '')[:2048]), ARCHIVE_NAVIGATION_KEYS)
+        params = archive_params(QueryDict(request.GET.get('archive', '')[:4096]), ARCHIVE_NAVIGATION_KEYS)
+        params.pop('backfill_seen', None)
+        if params.get('backfill') and params.get('cursor'):
+            try:
+                position = read_cursor(params['cursor'], archive_scope(params, request.user), archive_reader(request))
+            except (BadSignature, ValueError, OverflowError, TypeError, KeyError):
+                position = None
+            if position and position[6] and ArchiveSupplement.objects.filter(
+                    trail=position[6], article=post).update(opened=True):
+                params['backfill_seen'] = str(post.pk)
         query = '?' + params.urlencode() if params else ''
         origin = request.GET.get("archive_origin", "")
         if not (len(origin) <= 19 and origin.isascii() and origin.isdecimal() and not origin.startswith("0")):

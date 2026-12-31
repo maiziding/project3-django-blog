@@ -1,0 +1,29 @@
+{
+  "original_articles": 48,
+  "inserted_between": [
+    "R18",
+    "R19"
+  ],
+  "comparison": [
+    {
+      "mode": "previous",
+      "page_3_unopened": 1,
+      "page_4_unopened": 0,
+      "primary_articles": 48,
+      "duplicates": 0,
+      "missing": 0,
+      "opened_on_page_4": null,
+      "unopened_after_open": null
+    },
+    {
+      "mode": "retained",
+      "page_3_unopened": 1,
+      "page_4_unopened": 1,
+      "primary_articles": 48,
+      "duplicates": 0,
+      "missing": 0,
+      "opened_on_page_4": true,
+      "unopened_after_open": 0
+    }
+  ]
+}

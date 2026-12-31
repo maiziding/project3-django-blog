@@ -54,12 +54,13 @@
 {% if show_archive_restart %}
 <p class="archive-notice archive-restart-row"><a class="archive-restart" href="{{ cursor_home }}#archive">重新搜索当前条件</a><span>从第 1 页重新查阅补录的旧文。</span></p>
 {% endif %}
-{% if backfill_count %}
+{% if backfill_count or opened_supplement %}
 <section id="archive-backfill" class="archive-backfill" aria-labelledby="backfill-title">
-  <h2 id="backfill-title">已读区有 {{ backfill_count }} 篇新补录</h2>
+  <h2 id="backfill-title">{% if backfill_count %}已读区有 {{ backfill_count }} 篇新补录{% else %}本次补录已查看{% endif %}</h2>
   <p>这些旧文在查阅期间补录，发布时间落在已翻过的范围内。</p>
-  {% if backfill_page %}
+  {% if opened_supplement or backfill_page %}
   <ol>
+    {% if opened_supplement %}<li id="post-{{ opened_supplement.pk }}" tabindex="-1"><a href="{{ opened_supplement.get_absolute_url }}">{{ opened_supplement.title }}</a> <span class="muted">刚打开</span></li>{% endif %}
     {% for entry in backfill_page %}
     <li id="post-{{ entry.pk }}" tabindex="-1">
       <a href="{{ entry.get_absolute_url }}?archive={{ backfill_query|urlencode:'' }}">{{ entry.title }}</a>

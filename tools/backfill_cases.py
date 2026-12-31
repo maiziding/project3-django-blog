@@ -125,12 +125,61 @@ def measure(author, start):
     return results
 
 
-def browser_notice(endpoint, output, author, start, *, late=False):
+
+def insert_second_page_supplement(rows, author):
+    return BlogPost.objects.create(
+        owner=author, title="河岸 · 第二页补录 X", text="补在已读的 R18 与 R19 之间。",
+        date_added=rows[17].date_added + timedelta(seconds=30),
+    )
+
+
+def measure_retention(author, start):
+    results = []
+    for mode, retain in (("previous", False), ("retained", True)):
+        rows = seed(author, start, count=48)
+        client = Client()
+        with override_settings(BLOG_ARCHIVE_RETAIN_SUPPLEMENTS=retain):
+            def onwards(response):
+                return "/" + extract_link(response.content.decode(), r'<a rel="next" href="([^"]+)"')
+
+            first = client.get(START_URL + "&month=2026-12")
+            second = client.get(onwards(first))
+            item = insert_second_page_supplement(rows, author)
+            third = client.get(onwards(second))
+            fourth_url = onwards(third)
+            fourth = client.get(fourth_url)
+            primary = [post.pk for page in (first, second, third, fourth) for post in page.context["posts"]]
+            assert primary == [row.pk for row in rows]
+            assert third.context["backfill_count"] == 1
+            assert fourth.context["backfill_count"] == int(retain)
+            opened = unread_after_open = None
+            if retain:
+                shown = client.get(urljoin(fourth_url, fourth.context["backfill_url"]))
+                assert list(shown.context["backfill_page"]) == [item]
+                detail = client.get(item.get_absolute_url(), {"archive": shown.context["backfill_query"]})
+                returned = client.get(detail.context["archive_return_url"].split("#")[0])
+                opened = returned.context["opened_supplement"] == item
+                unread_after_open = returned.context["backfill_count"]
+                assert opened and unread_after_open == 0
+                assert client.get(fourth_url).context["backfill_count"] == 0
+                assert client.get(START_URL + "&month=2026-12&kind=normal").context["backfill_count"] == 0
+                # A copied cursor cannot access the current browser's pending list.
+                assert Client().get(fourth_url).context["backfill_count"] == 0
+            results.append({
+                "mode": mode, "page_3_unopened": third.context["backfill_count"],
+                "page_4_unopened": fourth.context["backfill_count"], "primary_articles": len(primary),
+                "duplicates": 0, "missing": 0, "opened_on_page_4": opened,
+                "unopened_after_open": unread_after_open,
+            })
+    return {"original_articles": 48, "inserted_between": ["R18", "R19"], "comparison": results}
+
+
+def browser_notice(endpoint, output, author, start, *, late=False, retain_test=False):
     import os
     from pathlib import Path
     from playwright.sync_api import sync_playwright
 
-    rows = seed(author, start, count=36 if late else 24)
+    rows = seed(author, start, count=48 if retain_test else (36 if late else 24))
     viewport = {"width": 320 if late else 390, "height": 844}
     with sync_playwright() as playwright:
         edge = Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)")) / "Microsoft/Edge/Application/msedge.exe"
@@ -145,17 +194,17 @@ def browser_notice(endpoint, output, author, start, *, late=False):
             assert page.locator(".post-list article").first.get_attribute("id") == f"post-{rows[12].pk}"
         with ThreadPoolExecutor(max_workers=1) as executor:
             if late:
-                inserted = executor.submit(
-                    BlogPost.objects.create, owner=author, title="河岸 · 第二页补录 X",
-                    text="补在已读的 R18 与 R19 之间。",
-                    date_added=rows[17].date_added + timedelta(seconds=30),
-                ).result()
+                inserted = executor.submit(insert_second_page_supplement, rows, author).result()
             else:
                 _, inserted = executor.submit(mutate, "insert_before", rows, author, start).result()
         page.get_by_role("link", name="下一页").tap()
         page.get_by_role("heading", name="已读区有 1 篇新补录").wait_for()
+        if retain_test:
+            page.screenshot(path=output / "page-3-unopened.png")
+            next_page.tap()
+            page.get_by_role("heading", name="已读区有 1 篇新补录").wait_for()
         primary = page.locator(".post-list article").evaluate_all("(nodes) => nodes.map(n => n.id)")
-        assert primary[0] == f"post-{rows[24 if late else 12].pk}"
+        assert primary[0] == f"post-{rows[36 if retain_test else (24 if late else 12)].pk}"
         assert f"post-{inserted.pk}" not in primary
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         page.screenshot(path=output / "notice-mobile.png")
@@ -170,6 +219,8 @@ def browser_notice(endpoint, output, author, start, *, late=False):
         page.get_by_role("link", name=inserted.title).wait_for()
         if late:
             assert "month=2026-12" in page.url
+        if retain_test:
+            assert page.get_by_role("heading", name="本次补录已查看").is_visible()
         page.screenshot(path=output / "returned-mobile.png")
         page.get_by_role("link", name="收起补录，继续阅读").tap()
         page.wait_for_url(lambda url: urlsplit(url).fragment == "archive")
@@ -180,4 +231,5 @@ def browser_notice(endpoint, output, author, start, *, late=False):
                 "browser": version, "original_articles": len(rows),
                 "inserted_between": ["R18", "R19"] if late else None,
                 "opened_from_notice": True, "no_horizontal_overflow": True,
+                "skipped_page_3_and_opened_page_4": retain_test,
                 "returned_to_post": True, "same_primary_ids": True}

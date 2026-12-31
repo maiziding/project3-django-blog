@@ -85,3 +85,16 @@ class SavedArticle(models.Model):
         constraints = [
             models.UniqueConstraint(fields=['reader', 'article'], name='unique_saved_article_per_reader'),
         ]
+
+
+class ArchiveSupplement(models.Model):
+    """A supplement discovered in one signed archive traversal."""
+
+    trail = models.UUIDField()
+    article = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name='+')
+    opened = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['trail', 'article'], name='unique_archive_supplement_in_trail'),
+        ]

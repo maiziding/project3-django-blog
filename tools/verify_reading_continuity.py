@@ -18,7 +18,7 @@ import time
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("project", type=Path)
-parser.add_argument("phase", choices=["mobile-before", "mobile-after", "mutations", "backfill", "backfill-mobile", "backfill-direct-mobile"])
+parser.add_argument("phase", choices=["mobile-before", "mobile-after", "mutations", "backfill", "backfill-mobile", "backfill-direct-mobile", "backfill-retention", "backfill-retention-mobile", "submission-mobile"])
 parser.add_argument("--out", type=Path, required=True)
 args = parser.parse_args()
 root = args.project.resolve()
@@ -49,6 +49,11 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
 
     call_command("migrate", verbosity=0, interactive=False)
     author = get_user_model().objects.create_user("archive_demo")
+    if args.phase == "submission-mobile":
+        from submission_browser import DEMO_PASSWORD
+        author.set_password(DEMO_PASSWORD)
+        author.save(update_fields=["password"])
+        get_user_model().objects.create_user("other_reader", password=DEMO_PASSWORD)
     start = datetime(2026, 12, 1, 2, tzinfo=timezone.utc)
 
     def mobile_seed():
@@ -179,8 +184,13 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
     elif args.phase == "backfill":
         from backfill_cases import measure
         result = {"cases": measure(author, start), "fixture_size": 24, "page_size": 12}
+    elif args.phase == "backfill-retention":
+        from django.test.utils import setup_test_environment
+        from backfill_cases import measure_retention
+        setup_test_environment()
+        result = measure_retention(author, start)
     else:
-        notice_phases = ("backfill-mobile", "backfill-direct-mobile")
+        notice_phases = ("backfill-mobile", "backfill-direct-mobile", "backfill-retention-mobile")
         target = None if args.phase in notice_phases else mobile_seed()
         with closing(socket.socket()) as sock:
             sock.bind(("127.0.0.1",0))
@@ -202,7 +212,11 @@ with tempfile.TemporaryDirectory(prefix="reading-proof-", ignore_cleanup_errors=
                 if args.phase in notice_phases:
                     from backfill_cases import browser_notice
                     result = browser_notice(endpoint, output, author, start,
-                                            late=args.phase == "backfill-direct-mobile")
+                                            late=args.phase != "backfill-mobile",
+                                            retain_test=args.phase == "backfill-retention-mobile")
+                elif args.phase == "submission-mobile":
+                    from submission_browser import verify_browser_accounts
+                    result = verify_browser_accounts(endpoint, target, output)
                 else:
                     result = browser_task(endpoint, target, args.phase=="mobile-after")
             finally:
