@@ -308,3 +308,65 @@ summary { cursor:pointer; min-height:44px; display:list-item; padding:8px 0; }
 .archive-backfill ol { margin:.65rem 0; padding-inline-start:1.45rem; }
 .archive-backfill time { color:var(--muted); font-size:.85rem; margin-inline-start:.65rem; }
 .archive-backfill li:target { outline:2px solid var(--link); outline-offset:4px; }
+
+/* 归档与补录沿用折页标志，强调阅读位置和可操作入口。 */
+:root {
+  --outside:#edf2f5; --page:#fffefa; --ink:#172b3d; --muted:#4c6272;
+  --green:#174c58; --link:#17616a; --line:#d4dfe4; --accent:#885b23;
+  --navy:#172f43; --gold:#e4ba75;
+}
+.site-header { background:linear-gradient(110deg,#152c41,#214457); }
+.site-header a:focus-visible,.site-header button:focus-visible { outline-color:var(--gold); }
+.header-inner { gap:32px; }
+.brand { flex-direction:row; align-items:center; gap:11px; }
+.brand .brand-mark {
+  position:relative; display:block; width:40px; height:40px; flex:none;
+  margin:0; border:1px solid #7694a2; border-radius:11px; background:#264c5f;
+}
+.brand-mark::before {
+  content:""; position:absolute; inset:8px 11px 8px 10px;
+  border:1.5px solid #f9fbfc; border-radius:3px 3px 6px 3px;
+  background:linear-gradient(#f9fbfc,#f9fbfc) 4px 6px/7px 1px no-repeat,
+             linear-gradient(#f9fbfc,#f9fbfc) 4px 10px/5px 1px no-repeat;
+}
+.brand-mark::after {
+  content:""; position:absolute; top:7px; right:8px; width:6px; height:12px;
+  background:var(--gold); clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+.brand strong { display:block; }
+.brand small { display:block; color:#d9e7ec; font-size:11px; line-height:1.45; }
+.site-header nav a[aria-current] { border-color:var(--gold); }
+main { border-radius:15px; box-shadow:0 8px 28px #193b5212; }
+.archive-heading {
+  padding:16px 18px; border:1px solid #d6e4eb; border-radius:12px;
+  background:radial-gradient(ellipse at top right,#dbedf0,transparent 68%),#f2f7fa;
+}
+.archive-source {
+  min-height:36px; padding:0 10px; border:1px solid #b8ced8; border-radius:20px;
+  background:#fffefa; text-decoration:none;
+}
+.archive-source::after { content:""; width:6px; height:6px; margin-left:7px; border-top:1px solid; border-right:1px solid; }
+.blog-search input[type="search"],.blog-search input[type="month"] { border-color:#829ca8; background:#fff; border-radius:7px; }
+.blog-search .button { border-radius:7px; }
+.archive .day-heading { color:#28636b; }
+.archive-backfill {
+  padding:.8rem 1rem; border:1px solid #bad9d7; border-inline-start:4px solid #347e78;
+  border-radius:10px; background:#eaf6f3;
+}
+.archive-backfill h2::before {
+  content:""; display:inline-block; width:8px; height:10px; margin-inline-end:8px;
+  background:#347e78; clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+.archive-backfill li:target { border-radius:3px; }
+@media(max-width:760px) {
+  .header-inner { gap:8px 18px; }
+  .account-nav { border-color:#537585; }
+}
+@media(max-width:480px) {
+  .header-inner { padding-inline:14px; gap:7px 12px; }
+  .brand { gap:8px; }
+  .brand .brand-mark { transform:scale(.9); margin-inline:-2px; }
+  .brand small { font-size:10px; }
+  .archive-heading { padding:12px; }
+  .archive-source { font-size:11px; }
+}
