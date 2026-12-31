@@ -166,16 +166,25 @@ def detail(request, pk):
         snapshot = {'userId': request.user.pk, 'postId': post.pk, 'title': post.title, 'text': post.text}
     return_url = reverse('blogs:index') + '#archive'
     return_label = '返回全部文章'
+    neighbour_query = ''
     if 'archive' in request.GET:
         # 只重建站内归档查询，回传值不能指定跳转地址。
         params = archive_params(QueryDict(request.GET.get('archive', '')[:2048]), ARCHIVE_NAVIGATION_KEYS)
         query = '?' + params.urlencode() if params else ''
-        return_url = reverse('blogs:index') + query + f'#post-{post.pk}'
+        origin = request.GET.get("archive_origin", "")
+        if not (len(origin) <= 19 and origin.isascii() and origin.isdecimal() and not origin.startswith("0")):
+            origin = str(post.pk)
+        return_url = reverse("blogs:index") + query + f"#post-{origin}"
+        trail = QueryDict(mutable=True)
+        trail["archive"] = params.urlencode()
+        trail["archive_origin"] = origin
+        neighbour_query = trail.urlencode()
         return_label = '返回搜索结果' if (params.get('q') or params.get('month')
             or params.get('kind') in ('demo', 'normal') or params.get('scope') == 'mine') else '返回归档位置'
     return render(request, 'blogs/detail.html', {
         'post': post, 'previous_post': previous, 'next_post': following, 'draft_snapshot': snapshot,
-        'archive_return_url': return_url, 'archive_return_label': return_label})
+        'archive_return_url': return_url, 'archive_return_label': return_label,
+        'archive_neighbour_query': neighbour_query})
 
 def publish_once(article, owner, key):
     """先在事务中登记请求，文章和登记记录一起提交。"""

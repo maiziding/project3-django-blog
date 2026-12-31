@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load blog_extras static %}{% block scripts %}{% if share_filters_url %}<script src="{% static 'js/archive-share.js' %}" defer></script>{% endif %}{% endblock %}{% block content %}
-<section id="archive" class="archive" aria-labelledby="archive-title">
+<section id="archive" class="archive" aria-labelledby="archive-title" tabindex="-1">
 <header class="archive-heading">
   <div>
     <h1 id="archive-title">博文归档</h1>
@@ -7,6 +7,7 @@
   </div>
   <a class="archive-source" href="https://github.com/maiziding/project3-django-blog">项目源码 · GitHub</a>
 </header>
+{% if posts and not needs_login %}<a class="skip-link" href="#archive-posts">跳到文章列表</a>{% endif %}
 <form class="blog-search" method="get" action="{% url 'blogs:index' %}" role="search" aria-label="搜索和筛选博文">
 {% if offset_paging %}<input type="hidden" name="paging" value="offset">{% endif %}
 <div class="search-query">{{ filter_form.q.label_tag }}{{ filter_form.q }}</div>
@@ -60,7 +61,7 @@
   {% if backfill_page %}
   <ol>
     {% for entry in backfill_page %}
-    <li id="post-{{ entry.pk }}">
+    <li id="post-{{ entry.pk }}" tabindex="-1">
       <a href="{{ entry.get_absolute_url }}?archive={{ backfill_query|urlencode:'' }}">{{ entry.title }}</a>
       <time datetime="{{ entry.date_added|date:'c' }}">{{ entry.date_added|date:'Y年n月j日' }}</time>
     </li>
@@ -79,10 +80,10 @@
   {% endif %}
 </section>
 {% endif %}
-<div class="post-list">
+<div id="archive-posts" class="post-list" tabindex="-1">
 {% for post in posts %}
 {% ifchanged post.date_added|date:'Y年n月j日' %}<h2 class="day-heading"><time datetime="{{ post.date_added|date:'Y-m-d' }}"><span>{{ post.date_added|date:'n月j日' }}</span><small>{{ post.date_added|date:'Y年' }}</small></time></h2>{% endifchanged %}
-<article id="post-{{ post.pk }}" class="post-entry"><h3><a href="{{ post.get_absolute_url }}?archive={{ archive_query|urlencode:'' }}">{{ post.title }}</a></h3>
+<article id="post-{{ post.pk }}" class="post-entry" tabindex="-1"><h3><a href="{{ post.get_absolute_url }}?archive={{ archive_query|urlencode:'' }}">{{ post.title }}</a></h3>
 <p class="byline"><span>{{ post.owner.username }}</span><time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:'H:i' }}</time>{% if post.is_demo %}<span class="demo-label">实验示例</span>{% endif %}</p>
 <div class="post-text">{{ post.text|article_excerpt|linebreaks }}</div>
 <div class="post-actions"><a href="{{ post.get_absolute_url }}?archive={{ archive_query|urlencode:'' }}">{% if post.text|length > 280 %}阅读全文{% else %}打开文章{% endif %}</a>{% if user == post.owner %}<a href="{% url 'blogs:edit' post.pk %}">编辑文章</a>{% endif %}</div></article>

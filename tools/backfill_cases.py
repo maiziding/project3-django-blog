@@ -70,14 +70,14 @@ def follow_notice(client, url, html, inserted):
     assert inserted is not None
     ids, _, panel, _ = read(client, urljoin(url, link))
     assert ids == [int(value) for value in re.findall(r'<article id="post-(\d+)"', html)]
-    detail_link = extract_link(panel, rf'<li id="post-{inserted.pk}">\s*<a href="([^"]+)"')
+    detail_link = extract_link(panel, rf'<li id="post-{inserted.pk}"[^>]*>\s*<a href="([^"]+)"')
     assert detail_link
     _, _, detail, _ = read(client, detail_link)
     assert inserted.title in detail
     back = extract_link(detail, r'<a[^>]*href="([^"]+)"[^>]*>返回搜索结果</a>')
     assert back and urlsplit(back).fragment == f"post-{inserted.pk}"
     _, _, returned, _ = read(client, back)
-    assert f'<li id="post-{inserted.pk}">' in returned
+    assert re.search(rf'<li id="post-{inserted.pk}"[^>]*>', returned)
     return True, True
 
 

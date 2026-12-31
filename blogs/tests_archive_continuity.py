@@ -64,3 +64,15 @@ class ArchiveContinuityTests(TestCase):
         detail = self.client.get(post.get_absolute_url(), {"archive": query})
         self.assertEqual(detail.context["archive_return_url"], f"{self.home}?{query}#post-{post.pk}")
         self.assertContains(detail, "返回搜索结果")
+        returned = self.client.get(self.home + "?" + query)
+        self.assertContains(returned, f'id="post-{post.pk}" class="post-entry" tabindex="-1"')
+        self.assertContains(returned, 'href="#archive-posts"')
+        self.assertContains(returned, 'id="archive-posts" class="post-list" tabindex="-1"')
+
+        # Adjacent articles may fall outside the current results. Return to the article
+        # that the reader originally chose from that result page.
+        next_article = self.posts[13]
+        next_url = next_article.get_absolute_url() + "?" + detail.context["archive_neighbour_query"]
+        self.assertContains(detail, f'href="{next_article.get_absolute_url()}?')
+        neighbour = self.client.get(next_url)
+        self.assertEqual(neighbour.context["archive_return_url"], detail.context["archive_return_url"])
