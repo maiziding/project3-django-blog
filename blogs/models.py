@@ -61,11 +61,11 @@ class PublishRequest(models.Model):
 
 
 class AccountDraft(models.Model):
-    """One unpublished new article for each account."""
+    """An unpublished article owned by an account."""
 
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
-    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
-                                 related_name='article_draft')
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                              related_name='article_drafts')
     title = models.CharField('标题', max_length=160, blank=True)
     text = models.TextField('正文', max_length=20000, blank=True)
     revision = models.PositiveBigIntegerField(default=1, editable=False)

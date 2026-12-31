@@ -18,9 +18,10 @@
     <label class="conflict-confirm"><input type="checkbox" name="reviewed_version" value="{{ reviewed_version }}" required form="article-editor">我已核对最新版本，并已整理下方要保存的内容。</label>
   </section>
   {% endif %}
-  {% if available_draft %}
-  <p class="account-draft-note"><a href="{% url 'blogs:account_draft' draft_id=available_draft.pk %}">继续编辑账号草稿</a></p>
-  {% elif account_draft %}
+  {% if not post %}
+  <p class="account-draft-note"><a href="{% url 'blogs:account_drafts' %}">查看账号草稿列表</a>{% if saved_draft %} · <a href="{% url 'blogs:account_draft' draft_id=saved_draft.pk %}">打开此草稿的已保存版本</a>{% endif %}</p>
+  {% endif %}
+  {% if account_draft %}
   <p class="account-draft-note">账号草稿仅你可见。上次保存于 <time datetime="{{ account_draft.updated_at|date:'c' }}">{{ account_draft.updated_at|date:'Y年n月j日 H:i' }}</time>。</p>
   {% endif %}
   <div class="editor-meta"><span>作者 <strong>{{ user.username }}</strong></span><span>支持分段，正文最多 20,000 字符</span></div>

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}账号草稿 · 随手记{% endblock %}
+{% block content %}
+<section class="archive" aria-labelledby="account-drafts-title">
+  <header class="archive-heading">
+    <div><h1 id="account-drafts-title">账号草稿</h1><p>最近保存的草稿排在前面。</p></div>
+    <a class="button button-light" href="{% url 'blogs:new' %}">新写文章</a>
+  </header>
+  {% for draft in draft_page %}
+  <article class="post-entry">
+    <h3><a href="{% url 'blogs:account_draft' draft_id=draft.pk %}">{{ draft.title|default:"未命名草稿" }}</a></h3>
+    <p class="byline"><span>最后保存于 <time datetime="{{ draft.updated_at|date:'c' }}">{{ draft.updated_at|date:'Y年n月j日 H:i' }}</time></span></p>
+  </article>
+  {% empty %}
+  <div class="empty-state"><p>还没有保存到账号的草稿。</p></div>
+  {% endfor %}
+  {% if draft_page.has_other_pages %}
+  <nav class="archive-pagination" aria-label="草稿分页">
+    {% if draft_page.has_previous %}<a rel="prev" href="?page={{ draft_page.previous_page_number }}">上一页</a>{% endif %}
+    <span>第 {{ draft_page.number }} 页 / 共 {{ draft_page.paginator.num_pages }} 页</span>
+    {% if draft_page.has_next %}<a rel="next" href="?page={{ draft_page.next_page_number }}">下一页</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}
