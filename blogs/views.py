@@ -109,9 +109,39 @@ def index(request):
                     backfill_query = notice_query.urlencode()
 
     start_url = reverse('blogs:index')
+    active_filters = []
+    clear_filters_url = start_url
+    share_filters_url = ''
+    if active and not needs_login and form.is_valid():
+        labels = {}
+        if query:
+            labels['q'] = f'关键词 {query}'
+        if month:
+            labels['month'] = f'{month.year} 年 {month.month} 月'
+        if kind != 'all':
+            labels['kind'] = dict(form.fields['kind'].choices)[kind]
+        if scope == 'mine':
+            labels['scope'] = '我的文章'
+        selected_filters = archive_params(filters, labels)
+        if query:
+            selected_filters['q'] = query
+        if month:
+            selected_filters['month'] = month.strftime('%Y-%m')
+        if offset:
+            selected_filters['paging'] = 'offset'
+            clear_filters_url += '?paging=offset'
+        for key, label in labels.items():
+            remaining = selected_filters.copy()
+            del remaining[key]
+            remove_url = start_url + ('?' + remaining.urlencode() if remaining else '')
+            active_filters.append({'label': label, 'remove_url': remove_url})
+        if scope != 'mine':
+            share_filters_url = request.build_absolute_uri(start_url + '?' + selected_filters.urlencode())
     return render(request, 'blogs/index.html', {
         'posts': selected, 'archive_page': page,
         'filter_form': form, 'has_filters': active, 'needs_login': needs_login,
+        'active_filters': active_filters, 'clear_filters_url': clear_filters_url,
+        'share_filters_url': share_filters_url,
         'offset_paging': offset, 'archive_query': current.urlencode(),
         'previous_url': previous_url, 'next_url': next_url,
         'show_archive_restart': bool(current.get('cursor') and selected),

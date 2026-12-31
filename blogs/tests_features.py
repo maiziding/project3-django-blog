@@ -1,4 +1,5 @@
 from datetime import timedelta
+from urllib.parse import parse_qs, urlsplit
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -48,6 +49,39 @@ class ReadingAndSearchTests(TestCase):
         response = self.client.get(reverse('blogs:index'), {'q': '<script>alert(1)</script>'})
         self.assertNotContains(response, '<script>alert(1)</script>')
         self.assertContains(response, '没有找到匹配的文章')
+
+
+    def test_filter_summary_removes_only_one_filter_and_restarts_offset(self):
+        month = timezone.localdate().strftime('%Y-%m')
+        response = self.client.get(reverse('blogs:index'), {
+            'q': 'search', 'month': month, 'kind': 'demo', 'page': 2, 'paging': 'offset',
+        })
+        filters = response.context['active_filters']
+        self.assertEqual(len(filters), 3)
+        self.assertContains(response, '移除筛选')
+        month_filter = next(item for item in filters if item['label'].endswith('月'))
+        dropped = self.client.get(month_filter['remove_url'])
+        self.assertEqual(dropped.wsgi_request.GET.dict(), {'q': 'search', 'kind': 'demo', 'paging': 'offset'})
+        self.assertEqual(list(dropped.context['posts']), [self.second])
+        self.assertContains(response, 'href="/?paging=offset#archive"')
+
+    def test_public_filter_link_uses_cleaned_values_without_navigation_state(self):
+        response = self.client.get(reverse('blogs:index'), {
+            'q': '  search  ', 'kind': 'demo', 'cursor': 'invalid-cursor', 'backfill': '2',
+        })
+        shared = urlsplit(response.context['share_filters_url'])
+        self.assertContains(response, '分享筛选')
+        self.assertEqual(parse_qs(shared.query), {'q': ['search'], 'kind': ['demo']})
+        from_link = self.client.get(shared.path + '?' + shared.query)
+        self.assertEqual(list(from_link.context['posts']), [self.second])
+
+    def test_my_articles_and_invalid_filters_hide_share_link(self):
+        self.client.force_login(self.alice)
+        for filters in ({'scope': 'mine'}, {'q': 'search', 'month': 'invalid'}):
+            with self.subTest(filters=filters):
+                response = self.client.get(reverse('blogs:index'), filters)
+                self.assertNotContains(response, '分享筛选')
+                self.assertEqual(response.context['share_filters_url'], '')
 
     def test_neighbours_use_id_when_creation_times_match(self):
         BlogPost.objects.update(date_added=timezone.now())

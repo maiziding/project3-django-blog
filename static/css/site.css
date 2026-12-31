@@ -373,3 +373,21 @@ main { border-radius:15px; box-shadow:0 8px 28px #193b5212; }
 
 .archive-restart-row { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; }
 .archive-restart { display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; }
+
+.archive-filters { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; margin:0 0 16px; }
+.archive-filter-list { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0; min-width:0; }
+.archive-filter-list li { max-width:100%; min-width:0; }
+.archive-filter-list a {
+  display:inline-flex; align-items:center; gap:8px; min-height:44px; max-width:100%;
+  padding:6px 12px; border:1px solid #bfd7d6; border-radius:22px; background:#edf6f5;
+  font-size:13px; overflow-wrap:anywhere;
+}
+.archive-filter-list a span { flex:none; font-size:16px; }
+.archive-filter-reset,.archive-share summary { display:inline-flex; align-items:center; min-height:44px; font-size:13px; }
+.archive-share { min-width:0; }
+.archive-share[open] { flex-basis:100%; }
+.archive-share summary { color:var(--link); cursor:pointer; text-decoration:underline; }
+.archive-share-panel { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding:12px; border:1px solid var(--line); border-radius:8px; }
+.archive-share-panel label { flex-basis:100%; font-size:13px; }
+.archive-share-panel input { flex:1 1 15rem; min-width:0; }
+.archive-share-panel [role="status"] { color:var(--muted); font-size:13px; }
