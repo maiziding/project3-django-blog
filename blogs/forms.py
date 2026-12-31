@@ -24,8 +24,16 @@ class BlogPostForm(forms.ModelForm):
     version = forms.CharField(widget=forms.HiddenInput, required=False)
     publish_key = forms.UUIDField(widget=forms.HiddenInput, required=False, initial=uuid4)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, allow_incomplete=False, draft_revision=None, **kwargs):
         super().__init__(*args, **kwargs)
+        if allow_incomplete:
+            self.fields['title'].required = False
+            self.fields['text'].required = False
+        if draft_revision is not None:
+            self.fields['draft_revision'] = forms.IntegerField(
+                min_value=1, initial=draft_revision, widget=forms.HiddenInput,
+                error_messages={'required': '缺少草稿版本，请重新打开草稿。'},
+            )
         if self.instance.pk:
             self.fields.pop('publish_key')
             self.fields['version'].required = True
@@ -33,6 +41,8 @@ class BlogPostForm(forms.ModelForm):
             self.initial['version'] = article_version(self.instance)
         else:
             self.fields.pop('version')
+            if draft_revision is not None:
+                self.fields.pop('publish_key')
 
     def clean_version(self):
         return read_version(self.cleaned_data['version'], self.instance)

@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.http import QueryDict
+from django.http import Http404, QueryDict
 from django.urls import reverse
 from django.db import IntegrityError, transaction
 from django.db.models import Q, F
@@ -17,7 +17,7 @@ from django.views.decorators.http import require_GET, require_http_methods
 from .forms import BlogPostForm, BlogSearchForm, BlogDeleteForm
 from .forms import article_version
 from .archive import after_position, before_position, cursor_page
-from .models import BlogPost, PublishRequest
+from .models import AccountDraft, BlogPost, PublishRequest
 
 LOG = logging.getLogger('blog.events')
 ARCHIVE_PAGE_SIZE = 12
@@ -216,7 +216,7 @@ def compare_lines(saved, submitted):
     return left, right
 
 
-def post_form(request, *, post=None):
+def post_form(request, *, post=None, available_draft=None):
     """新建走 ModelForm；编辑用数据库条件更新阻止旧版本覆盖。"""
     original = (post.title, post.text) if post else None
     data = request.POST if request.method == 'POST' else None
@@ -260,7 +260,7 @@ def post_form(request, *, post=None):
         if status == 200:
             LOG.warning('post.form_invalid', extra=event_context(
                 request, post.pk if post else None, invalid_fields=sorted(form.errors)))
-    context = {'form': form, 'post': post, 'conflict_post': conflict_post}
+    context = {'form': form, 'post': post, 'conflict_post': conflict_post, 'available_draft': available_draft}
     if conflict_post:
         saved, submitted = compare_lines(conflict_post.text, article.text)
         context.update(saved_lines=saved, submitted_lines=submitted,
@@ -270,7 +270,75 @@ def post_form(request, *, post=None):
 @login_required
 @require_http_methods(['GET', 'POST'])
 def new_post(request):
-    return post_form(request)
+    draft = AccountDraft.objects.filter(owner=request.user).first()
+    if request.method == 'POST' and 'save_account_draft' in request.POST:
+        form = BlogPostForm(request.POST, allow_incomplete=True)
+        status = 200
+        if form.is_valid():
+            if form.cleaned_data['title'] or form.cleaned_data['text']:
+                draft, created = AccountDraft.objects.get_or_create(owner=request.user, defaults={
+                    'title': form.cleaned_data['title'], 'text': form.cleaned_data['text'],
+                })
+                if created or (draft.title == form.cleaned_data['title'] and draft.text == form.cleaned_data['text']):
+                    messages.success(request, '账号草稿已保存。')
+                    return redirect('blogs:account_draft', draft_id=draft.pk)
+                status = 409
+                form.add_error(None, '账号已有一篇草稿。本页输入仍保留，可先复制文字，再打开已有草稿核对。')
+            else:
+                form.add_error(None, '请填写标题或正文后再保存草稿。')
+        return render(request, 'blogs/form.html', {'form': form, 'available_draft': draft}, status=status)
+    return post_form(request, available_draft=draft)
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def account_draft(request, draft_id):
+    owned = AccountDraft.objects.filter(owner=request.user, pk=draft_id)
+    draft = owned.first()
+    if draft is None:
+        if request.method == 'POST':
+            receipt = PublishRequest.objects.filter(owner=request.user, key=draft_id).first()
+            if receipt is not None and receipt.post_id is not None:
+                return redirect('blogs:detail', pk=receipt.post_id)
+        raise Http404
+
+    bound_data = request.POST if request.method == 'POST' else None
+    saving = request.method == "POST" and "save_account_draft" in request.POST
+    discarding = request.method == "POST" and "discard_account_draft" in request.POST
+    form = BlogPostForm(bound_data, initial={'title': draft.title, 'text': draft.text},
+                        allow_incomplete=saving or discarding, draft_revision=draft.revision)
+    status = 200
+    if request.method == 'POST' and form.is_valid():
+        current = owned.filter(revision=form.cleaned_data['draft_revision'])
+        if discarding:
+            removed, _ = current.delete()
+            if removed:
+                messages.success(request, "账号草稿已丢弃。")
+                return redirect("blogs:new")
+        elif saving:
+            if current.update(title=form.cleaned_data['title'], text=form.cleaned_data['text'],
+                              revision=F('revision') + 1, updated_at=timezone.now()):
+                messages.success(request, '账号草稿已保存。')
+                return redirect('blogs:account_draft', draft_id=draft_id)
+        else:
+            with transaction.atomic():
+                if current.update(revision=F('revision') + 1):
+                    article, _ = publish_once(form.save(commit=False), request.user, draft_id)
+                    if article is None:
+                        transaction.set_rollback(True)
+                        form.add_error(None, '此草稿对应的已发布文章已删除。请保留输入后另写新文。')
+                        return render(request, 'blogs/form.html', {
+                            'form': form, 'account_draft': draft,
+                        }, status=410)
+                    owned.delete()
+                    messages.success(request, '文章已发布。')
+                    return redirect(article)
+            receipt = PublishRequest.objects.filter(owner=request.user, key=draft_id).first()
+            if receipt is not None and receipt.post_id is not None:
+                return redirect('blogs:detail', pk=receipt.post_id)
+        status = 409
+        form.add_error(None, '账号草稿已在别处修改或发布。请先保留当前输入，再打开最新草稿核对。')
+    return render(request, 'blogs/form.html', {'form': form, 'account_draft': draft}, status=status)
+
 
 @login_required
 @require_http_methods(['GET', 'POST'])

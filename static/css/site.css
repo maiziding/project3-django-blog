@@ -391,3 +391,7 @@ main { border-radius:15px; box-shadow:0 8px 28px #193b5212; }
 .archive-share-panel label { flex-basis:100%; font-size:13px; }
 .archive-share-panel input { flex:1 1 15rem; min-width:0; }
 .archive-share-panel [role="status"] { color:var(--muted); font-size:13px; }
+
+.account-draft-note { margin:12px 0; color:var(--muted); }
+.account-draft-note a { text-decoration:underline; }
+.account-draft-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }

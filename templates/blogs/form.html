@@ -1,8 +1,8 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}{% if post %}编辑文章{% else %}写文章{% endif %} · 随手记{% endblock %}
-{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-8" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/editor.js' %}?v=blog-9" defer></script>{% endblock %}
 {% block content %}
-<section class="writing-space" data-editor data-user-id="{{ user.pk }}" data-post-id="{{ post.pk|default:'new' }}" data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
+<section class="writing-space" data-editor data-user-id="{{ user.pk }}" data-post-id="{% if account_draft %}account-draft{% else %}{{ post.pk|default:'new' }}{% endif %}" data-has-errors="{% if form.errors %}true{% else %}false{% endif %}" data-existing="{% if post %}true{% else %}false{% endif %}">
   <header class="editor-toolbar">
     <div class="editor-location"><a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blogs:index' %}{% endif %}">返回{% if post %}文章{% else %}首页{% endif %}</a><h1>{% if post %}编辑文章{% else %}写文章{% endif %}</h1></div>
     <div class="editor-commands"><span class="save-status" role="status" aria-live="polite">{% if conflict_post %}尚未保存这次修改{% elif form.errors %}请检查填写内容{% elif post %}与已发布版本一致{% else %}尚未发布{% endif %}</span><button class="button" type="submit" form="article-editor">{% if post %}{% if conflict_post %}保存核对后的内容{% else %}保存修改{% endif %}{% else %}发布文章{% endif %}</button></div>
@@ -18,12 +18,25 @@
     <label class="conflict-confirm"><input type="checkbox" name="reviewed_version" value="{{ reviewed_version }}" required form="article-editor">我已核对最新版本，并已整理下方要保存的内容。</label>
   </section>
   {% endif %}
+  {% if available_draft %}
+  <p class="account-draft-note"><a href="{% url 'blogs:account_draft' draft_id=available_draft.pk %}">继续编辑账号草稿</a></p>
+  {% elif account_draft %}
+  <p class="account-draft-note">账号草稿仅你可见。上次保存于 <time datetime="{{ account_draft.updated_at|date:'c' }}">{{ account_draft.updated_at|date:'Y年n月j日 H:i' }}</time>。</p>
+  {% endif %}
   <div class="editor-meta"><span>作者 <strong>{{ user.username }}</strong></span><span>支持分段，正文最多 20,000 字符</span></div>
   <section class="draft-offer" data-draft-offer hidden aria-labelledby="draft-offer-title"><h2 id="draft-offer-title">发现本机草稿</h2><p data-draft-date></p><p data-draft-conflict hidden>这篇文章后来有过修改，恢复草稿会替换当前输入，请先核对。</p><div><button type="button" class="button button-light" data-restore-draft>恢复草稿</button><button type="button" class="text-action" data-discard-draft>删除这份草稿</button></div></section>
-  <div class="draft-meta"><span data-draft-status role="status" aria-live="polite">尚无本机草稿。</span><button type="button" class="text-action" data-delete-draft hidden>删除本机草稿</button></div>
+  <div class="draft-meta"{% if account_draft %} hidden{% endif %}><span data-draft-status role="status" aria-live="polite">尚无本机草稿。</span><button type="button" class="text-action" data-delete-draft hidden>删除本机草稿</button></div>
   <div class="editor-switch" hidden aria-label="切换编辑和预览"><button type="button" data-mode="write" aria-pressed="true">编辑</button><button type="button" data-mode="preview" aria-pressed="false">预览</button></div>
   <form id="article-editor" class="editor-form writing-paper" method="post" action="{{ request.path }}">{% csrf_token %}
     {% include 'shared/form_fields.html' %}
+    {% if not post %}
+    <div class="account-draft-actions">
+      <button class="button button-light" type="submit" name="save_account_draft" formnovalidate>保存到账号</button>
+      {% if account_draft %}
+      <button class="text-action" type="submit" name="discard_account_draft" formnovalidate>丢弃账号草稿</button>
+      {% endif %}
+    </div>
+    {% endif %}
     <div class="editor-bottom"><span data-word-count>正文最多 20,000 个字符</span><span class="keyboard-hint">Ctrl + Enter 保存</span></div>
   </form>
   <section class="writing-paper reading-preview" data-preview hidden aria-label="文章预览"><p class="preview-note">阅读预览</p><h2 data-preview-title></h2><div class="preview-text" data-preview-text></div></section>

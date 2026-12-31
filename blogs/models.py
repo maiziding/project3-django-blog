@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
@@ -56,3 +58,15 @@ class PublishRequest(models.Model):
         constraints = [
             models.UniqueConstraint(fields=['owner', 'key'], name='unique_blog_publish_request'),
         ]
+
+
+class AccountDraft(models.Model):
+    """One unpublished new article for each account."""
+
+    id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                 related_name='article_draft')
+    title = models.CharField('标题', max_length=160, blank=True)
+    text = models.TextField('正文', max_length=20000, blank=True)
+    revision = models.PositiveBigIntegerField(default=1, editable=False)
+    updated_at = models.DateTimeField(auto_now=True)

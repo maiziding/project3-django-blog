@@ -14,7 +14,7 @@
   const controls = editor.querySelector('.editor-switch');
   const submitButton = editor.querySelector('[type="submit"]');
   const submitLabel = submitButton.textContent;
-  const pendingLabel = editor.dataset.existing === 'true' ? '正在保存…' : '正在发布…';
+  let pendingLabel = editor.dataset.existing === 'true' ? '正在保存…' : '正在发布…';
   let submitting = false;
   let draftTimer;
   let offerPending = false;
@@ -167,6 +167,9 @@
       return;
     }
     saveDraftNow();
+    if (event.submitter?.name === "save_account_draft") pendingLabel = "正在保存账号草稿…";
+    else if (event.submitter?.name === "discard_account_draft") pendingLabel = "正在丢弃草稿…";
+    else pendingLabel = editor.dataset.existing === "true" ? "正在保存…" : "正在发布…";
     setSubmitting(true);
   });
   // 浏览器后退恢复表单时，解除上一次导航留下的提交状态。
