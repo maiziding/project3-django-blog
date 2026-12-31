@@ -2,6 +2,10 @@
 
 随手记可以公开阅读，注册后可以发布文章，登录作者可以编辑自己的文章。首页按首次发布时间从早到晚分组，每页至多 12 篇。读者可以按标题、正文、月份和文章类型查找，翻页会沿用当前筛选。默认使用连续翻页，保留显示页码的普通分页入口。从搜索结果打开文章后，可以回到原结果与文章位置。首页标题旁有「项目源码 · GitHub」，可直接打开[本仓库](https://github.com/maiziding/project3-django-blog)。
 
+当前界面使用深蓝页眉、折页徽标和青绿色补录提示。下面的移动端截图取自新版页面实际运行，图中的文章是实验数据。
+
+![新版界面的移动端补录提示](evidence/reading_continuity/current-interface.png)
+
 | 手机月份查找 | 编辑冲突 |
 | --- | --- |
 | ![手机宽度下按月份查找](evidence/reading_continuity/new-month.png) | ![同页核对两份文字](evidence/writing_flow/latest/after-conflict.png) |
