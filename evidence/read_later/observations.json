@@ -1,0 +1,14 @@
+{
+  "edge_version": "159.0.4402.72",
+  "chrome_version": "159.0.8154.113",
+  "viewport": [
+    320,
+    844
+  ],
+  "cross_browser_visible": true,
+  "different_account_isolated": true,
+  "duplicate_saves_count": 1,
+  "other_account_removal_isolated": true,
+  "mobile_javascript": false,
+  "mobile_no_horizontal_overflow": true
+}

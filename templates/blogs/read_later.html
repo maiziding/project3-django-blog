@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}稍后读 · 随手记{% endblock %}
+{% block content %}
+<section class="archive" aria-labelledby="read-later-title">
+  <header class="archive-heading">
+    <div><h1 id="read-later-title">稍后读</h1><p>由你收藏，按最近收藏排序。</p></div>
+  </header>
+  {% for entry in saved_page %}
+  <article class="post-entry read-later-item">
+    <div>
+      <h3><a href="{{ entry.article.get_absolute_url }}">{{ entry.article.title }}</a></h3>
+      <p class="byline"><span>{{ entry.article.owner.username }}</span><time datetime="{{ entry.saved_at|date:'c' }}">{{ entry.saved_at|date:'Y年n月j日' }}收藏</time></p>
+    </div>
+    <form method="post" action="{% url 'blogs:update_read_later' entry.article_id %}">
+      {% csrf_token %}
+      <input type="hidden" name="from_list" value="1">
+      <input type="hidden" name="page" value="{{ saved_page.number }}">
+      <button class="button button-light" type="submit" name="action" value="remove" aria-label="移除《{{ entry.article.title }}》">移除</button>
+    </form>
+  </article>
+  {% empty %}
+  <div class="empty-state"><p>你还没有收藏文章。</p><a class="button button-light" href="{% url 'blogs:index' %}">浏览文章</a></div>
+  {% endfor %}
+  {% if saved_page.has_other_pages %}
+  <nav class="archive-pagination" aria-label="稍后读分页">
+    {% if saved_page.has_previous %}<a rel="prev" href="?page={{ saved_page.previous_page_number }}">上一页</a>{% endif %}
+    <span>第 {{ saved_page.number }} 页 / 共 {{ saved_page.paginator.num_pages }} 页</span>
+    {% if saved_page.has_next %}<a rel="next" href="?page={{ saved_page.next_page_number }}">下一页</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

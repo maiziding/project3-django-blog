@@ -395,3 +395,10 @@ main { border-radius:15px; box-shadow:0 8px 28px #193b5212; }
 .account-draft-note { margin:12px 0; color:var(--muted); }
 .account-draft-note a { text-decoration:underline; }
 .account-draft-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+
+.read-later-actions { margin-top:14px; }
+.read-later-actions form,.read-later-item { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
+.read-later-item { justify-content:space-between; }
+.read-later-item > div { min-width:0; flex:1 1 220px; }
+.read-later-actions a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; }
+.account-nav a[aria-current] { text-decoration:underline; text-decoration-color:var(--gold); }

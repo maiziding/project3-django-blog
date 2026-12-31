@@ -70,3 +70,18 @@ class AccountDraft(models.Model):
     text = models.TextField('正文', max_length=20000, blank=True)
     revision = models.PositiveBigIntegerField(default=1, editable=False)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class SavedArticle(models.Model):
+    """A reader's private entry in the account reading list."""
+
+    reader = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                               related_name='saved_articles')
+    article = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name='saved_by')
+    saved_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-saved_at', '-pk']
+        constraints = [
+            models.UniqueConstraint(fields=['reader', 'article'], name='unique_saved_article_per_reader'),
+        ]

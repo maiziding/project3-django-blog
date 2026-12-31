@@ -7,17 +7,18 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
-from django.http import Http404, QueryDict
+from django.http import Http404, HttpResponseBadRequest, QueryDict
 from django.urls import reverse
 from django.db import IntegrityError, transaction
 from django.db.models import Q, F
 from django.utils import timezone
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_GET, require_http_methods
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_GET, require_POST, require_http_methods
 from .forms import BlogPostForm, BlogSearchForm, BlogDeleteForm
 from .forms import article_version
 from .archive import after_position, before_position, cursor_page
-from .models import AccountDraft, BlogPost, PublishRequest
+from .models import AccountDraft, BlogPost, PublishRequest, SavedArticle
 
 LOG = logging.getLogger('blog.events')
 ARCHIVE_PAGE_SIZE = 12
@@ -184,7 +185,47 @@ def detail(request, pk):
     return render(request, 'blogs/detail.html', {
         'post': post, 'previous_post': previous, 'next_post': following, 'draft_snapshot': snapshot,
         'archive_return_url': return_url, 'archive_return_label': return_label,
-        'archive_neighbour_query': neighbour_query})
+        'archive_neighbour_query': neighbour_query,
+        'saved_for_later': request.user.is_authenticated and SavedArticle.objects.filter(
+            reader=request.user, article=post).exists()})
+
+@login_required
+@require_GET
+@never_cache
+def read_later(request):
+    saved = SavedArticle.objects.filter(reader=request.user).select_related('article', 'article__owner')
+    page = Paginator(saved, ARCHIVE_PAGE_SIZE).get_page(request.GET.get('page'))
+    return render(request, 'blogs/read_later.html', {'saved_page': page})
+
+
+@login_required
+@require_POST
+def update_read_later(request, pk):
+    post = get_object_or_404(BlogPost, pk=pk)
+    action = request.POST.get('action')
+    if action == 'save':
+        SavedArticle.objects.get_or_create(reader=request.user, article=post)
+    elif action == 'remove':
+        SavedArticle.objects.filter(reader=request.user, article=post).delete()
+    else:
+        return HttpResponseBadRequest('稍后读操作无效。')
+
+    if request.POST.get('from_list') == '1':
+        page_url = reverse('blogs:read_later')
+        page = request.POST.get('page', '')
+        if len(page) <= 10 and page.isascii() and page.isdecimal():
+            page_url += '?page=' + page
+        return redirect(page_url)
+
+    detail_url = post.get_absolute_url()
+    tail = archive_params(request.GET, ('archive', 'archive_origin'))
+    if 'archive' in tail:
+        tail['archive'] = tail['archive'][:2048]
+    if 'archive_origin' in tail:
+        tail['archive_origin'] = tail['archive_origin'][:19]
+    return redirect(detail_url + ('?' + tail.urlencode() if tail else ''))
+
+
 
 def publish_once(article, owner, key):
     """先在事务中登记请求，文章和登记记录一起提交。"""
